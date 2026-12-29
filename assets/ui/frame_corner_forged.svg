@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="fgBronze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6d88b"/>
+      <stop offset="32%" stop-color="#cfa152"/>
+      <stop offset="70%" stop-color="#8b652b"/>
+      <stop offset="100%" stop-color="#4e3615"/>
+    </linearGradient>
+    <linearGradient id="fgGoldRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4cc"/>
+      <stop offset="55%" stop-color="#e5b863"/>
+      <stop offset="100%" stop-color="#7d5924"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer forged bronze L-bracket with riveted corner bevel -->
+  <path d="M2 37V8.5L8.5 2H37L32.5 6.8H11.2L6.8 11.2V32.5L2 37Z" fill="url(#fgBronze)" stroke="#080706" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Inner hammered filigree brace -->
+  <path d="M6.8 29.5V12.5L12.5 6.8H29.5L26 9.8H14.2L9.8 14.2V26L6.8 29.5Z" fill="#231c15" stroke="url(#fgGoldRim)" stroke-width="1.15" stroke-linejoin="round"/>
+  <!-- Top-left specular edge -->
+  <path d="M3.6 33.4V9.2L9.2 3.6H33.4" stroke="#fff4cc" stroke-opacity="0.55" stroke-width="1" stroke-linecap="round"/>
+  <!-- Diagonal corner rivet stud -->
+  <polygon points="8.5,5.1 11.9,8.5 8.5,11.9 5.1,8.5" fill="url(#fgGoldRim)" stroke="#080706" stroke-width="1.2"/>
+  <circle cx="8.5" cy="8.5" r="1.15" fill="#fff7d6"/>
+  <!-- Side rivets -->
+  <circle cx="20.5" cy="4.8" r="1.45" fill="url(#fgGoldRim)" stroke="#080706" stroke-width="0.9"/>
+  <circle cx="4.8" cy="20.5" r="1.45" fill="url(#fgGoldRim)" stroke="#080706" stroke-width="0.9"/>
+</svg>

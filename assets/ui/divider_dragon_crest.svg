@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="16" viewBox="0 0 320 16" fill="none" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="dragonDividerBrass" x1="0" y1="8" x2="320" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cfa152" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#cfa152" stop-opacity="0.62"/>
+      <stop offset="50%" stop-color="#f2cf7e" stop-opacity="0.96"/>
+      <stop offset="78%" stop-color="#cfa152" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#cfa152" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Dark ink base rail + antique brass filigree line -->
+  <line x1="6" y1="8" x2="314" y2="8" stroke="#080706" stroke-width="3.4" stroke-opacity="0.82"/>
+  <line x1="6" y1="8" x2="314" y2="8" stroke="url(#dragonDividerBrass)" stroke-width="1.35"/>
+  <!-- Swept filigree wing-spurs -->
+  <path d="M126 8L137 4.2L144 8L137 11.8Z" fill="#181614" stroke="#080706" stroke-width="1.4"/>
+  <path d="M128.5 8L137 5.3L142 8L137 10.7Z" fill="#cfa152"/>
+  <path d="M194 8L183 4.2L176 8L183 11.8Z" fill="#181614" stroke="#080706" stroke-width="1.4"/>
+  <path d="M191.5 8L183 5.3L178 8L183 10.7Z" fill="#cfa152"/>
+  <polygon points="112,8 116,5.8 120,8 116,10.2" fill="#cfa152" stroke="#080706" stroke-width="1"/>
+  <polygon points="200,8 204,5.8 208,8 204,10.2" fill="#cfa152" stroke="#080706" stroke-width="1"/>
+  <!-- Central Horned Draconic Crest Medallion -->
+  <path d="M148 5.2L153.5 1.8L157 5.2L160 1.4L163 5.2L166.5 1.8L172 5.2L168.4 9.5L160 14.6L151.6 9.5Z" fill="#181614" stroke="#080706" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M149.8 5.6L154 2.8L157.2 5.8L160 2.5L162.8 5.8L166 2.8L170.2 5.6L167.2 9.1L160 13.4L152.8 9.1Z" fill="#cfa152" stroke="#f2cf7e" stroke-width="0.75" stroke-linejoin="round"/>
+  <!-- Draconic inner brow & amber eye slits -->
+  <polygon points="160,5 162.5,8.2 160,11.2 157.5,8.2" fill="#181614"/>
+  <polygon points="154.6,7.6 157.2,8.5 155.3,9.5" fill="#fff3cc"/>
+  <polygon points="165.4,7.6 162.8,8.5 164.7,9.5" fill="#fff3cc"/>
+</svg>

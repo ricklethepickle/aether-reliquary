@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090807" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Aether Reliquary" />
+  <meta name="description" content="Collect elemental guardians, forge Relics, conquer Colossal World Bosses, climb the Aether Spire, and battle in the 6v6 tactical Arena." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ricklethepickle.github.io/aether-reliquary/" />
+  <meta property="og:title" content="Aether Reliquary — Tactical Creature RPG" />
+  <meta property="og:description" content="Collect 30 elemental guardians, forge Relics, shatter Colossal World Bosses, and command 6v6 tactical battles right in your browser or iPhone Home Screen." />
+  <meta property="og:image" content="https://ricklethepickle.github.io/aether-reliquary/assets/backdrops/hub_reliquary_sanctum.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aether Reliquary — Tactical Creature RPG" />
+  <meta name="twitter:description" content="6v6 Tactical Creature RPG — play offline-ready on desktop or iPhone landscape." />
+  <meta name="twitter:image" content="https://ricklethepickle.github.io/aether-reliquary/assets/backdrops/hub_reliquary_sanctum.webp" />
+  <title>Aether Reliquary — Tactical Creature RPG</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="css/tailwind.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- ==================== SLIM LEFT NAVIGATION RAIL (64px) ==================== -->
+    <nav id="nav-rail" aria-label="Primary Navigation">
+      <!-- Brand Crest (Forged Dragon Emblem with SVG fallback) -->
+      <div class="nav-brand-crest shrink-0 mb-1.5" title="Aether Reliquary">
+        <img src="assets/ui/crest_dragon_emblem.webp" alt="Aether Reliquary" class="nav-brand-crest-img" width="44" height="44" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+        <div class="hidden nav-brand-crest-fallback" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 text-amber-300" fill="currentColor">
+            <path d="M12 2L14.8 8.8L22 12L14.8 15.2L12 22L9.2 15.2L2 12L9.2 8.8L12 2Z"/>
+          </svg>
+        </div>
+      </div>
+
+      <button data-tab="campaign" class="nav-btn is-active-tab flex flex-col items-center justify-center py-2 transition text-amber-300" title="Campaign Realms">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 mb-0.5" aria-hidden="true" focusable="false">
+          <polygon fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" points="3.2 6.2 9 3.6 15 6.2 20.8 3.6 20.8 17.8 15 20.4 9 17.8 3.2 20.4"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M9 3.6v14.2M15 6.2v14.2"/>
+        </svg>
+        <span class="text-[10px] font-bold tracking-wide">Realms</span>
+        <span id="badge-campaign" class="hidden notif-dot-alive absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-[#0b1022]"></span>
+      </button>
+
+      <button data-tab="squad" class="nav-btn flex flex-col items-center justify-center py-2 transition text-slate-400 hover:text-slate-100" title="Squad Formation & Upgrades">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 mb-0.5" aria-hidden="true" focusable="false">
+          <path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.6 19.5 5.5v6.2c0 4.8-3.2 8.2-7.5 9.8-4.3-1.6-7.5-5-7.5-9.8V5.5L12 2.6Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 6.2v11.2M8.8 10.2h6.4"/>
+        </svg>
+        <span class="text-[10px] font-bold tracking-wide">Squad</span>
+        <span id="badge-squad" class="hidden notif-dot-alive absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-[#0b1022]"></span>
+      </button>
+
+      <button data-tab="summon" class="nav-btn flex flex-col items-center justify-center py-2 transition text-slate-400 hover:text-slate-100" title="Aether Summon">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 mb-0.5" aria-hidden="true" focusable="false">
+          <polygon fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" points="12 2.6 14.9 8.6 21.4 9.5 16.7 14 17.8 20.5 12 17.4 6.2 20.5 7.3 14 2.6 9.5 9.1 8.6"/>
+        </svg>
+        <span class="text-[10px] font-bold tracking-wide">Summon</span>
+        <span id="badge-summon" class="hidden notif-dot-alive absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-[#0b1022]"></span>
+      </button>
+    </nav>
+
+    <!-- ==================== RIGHT WORKSPACE SHELL ==================== -->
+    <div id="app-workspace">
+      <!-- ==================== COMPACT TOP HEADER & UTILITY STRIP ==================== -->
+      <header class="rpg-top-header shrink-0 px-4 flex items-center justify-between gap-3 z-20">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="font-display text-sm font-extrabold tracking-widest text-amber-200 drop-shadow truncate">AETHER RELIQUARY</div>
+          <span class="rq-header-crest shrink-0" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm rq-icon-brass" aria-hidden="true" focusable="false">
+              <path fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4.5 6.5 9 9l3-4.8L15 9l4.5-2.5-1.6 6.2L20 15.4l-4.2 1.6L12 20.8 8.2 17 4 15.4l2.1-2.7L4.5 6.5Z"/>
+              <polygon fill="#fff3cc" points="12 9.4 13.8 12 12 14.6 10.2 12"/>
+            </svg>
+          </span>
+          <div id="header-power" class="rq-power-plaque px-2.5 py-0.5 rounded-md text-xs text-amber-200 font-extrabold tabular-nums shrink-0">PWR 0</div>
+        </div>
+
+        <!-- Unified Compact Top-Right Utility Strip -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="rpg-currency-socket rpg-currency-gold" title="Gold">
+            <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><polygon fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" points="8 3 16 3 21 8 21 16 16 21 8 21 3 16 3 8"/><polygon fill="currentColor" points="12 7.2 16 12 12 16.8 8 12"/></svg>
+            <span id="res-gold">0</span>
+          </div>
+          <div class="rpg-currency-socket rpg-currency-xp" title="Aether XP">
+            <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-emerald-300" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.4 14.4 9.6 21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4L12 2.4Z"/><circle fill="currentColor" cx="18.5" cy="5.5" r="1.4"/><circle fill="currentColor" cx="5.5" cy="18.5" r="1.2"/></svg>
+            <span id="res-xp">0</span>
+          </div>
+          <div class="rpg-currency-socket rpg-currency-gems" title="Aether Gems">
+            <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-sky-300" aria-hidden="true" focusable="false"><polygon fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" points="12 2.2 19.2 8.2 16.4 21.4 7.6 21.4 4.8 8.2"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4.8 8.2h14.4M12 2.2 8.8 8.2 12 21.4l3.2-13.2L12 2.2Z"/></svg>
+            <span id="res-gems">0</span>
+          </div>
+
+          <span class="h-4 w-px bg-amber-400/25 mx-0.5"></span>
+
+          <button id="btn-sfx-toggle" type="button" aria-expanded="false" aria-controls="audio-mixer-popover" class="btn-steel w-8 h-8 rounded-lg flex items-center justify-center" title="Audio &amp; Volume Controls">
+            <span id="sfx-icon" class="inline-flex items-center justify-center text-amber-200"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-md" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4.2 9.4h3.6l4.7-4v13.2l-4.7-4H4.2V9.4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.8 8.6a4.8 4.8 0 0 1 0 6.8M18.4 6.2a8 8 0 0 1 0 11.6"/></svg></span>
+          </button>
+
+          <button id="btn-open-utility-drawer" type="button" class="btn-steel relative h-8 px-2.5 rounded-lg flex items-center gap-1.5 text-xs font-extrabold text-amber-200" title="Utilities, Missions, Guide & Settings">
+            <svg viewBox="0 0 24 24" class="rq-icon rq-icon-md" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4.5 6.5h15M4.5 12h15M4.5 17.5h15"/></svg>
+            <span class="hidden sm:inline">Menu</span>
+            <span id="badge-utility-summary" class="hidden utility-summary-badge notif-dot-alive absolute min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center ring-2 ring-[#0b1021]">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================== MAIN TAB VIEWPORT ==================== -->
+      <main id="main-content" class="flex-1 min-h-0 relative overflow-hidden">
+        <!-- Lightweight GPU-Composited Drifting Golden Ember Atmosphere (Paused & Hidden in Full-Screen Battle) -->
+        <div id="hub-ember-layer" class="hub-ember-layer" aria-hidden="true">
+          <span class="rq-ember-mote" style="--ex: 4%; --ed: 11s; --edelay: -2s; --esize: 2.5px; --edrift: 16px;"></span>
+          <span class="rq-ember-mote" style="--ex: 11%; --ed: 14s; --edelay: -7s; --esize: 3px; --edrift: -14px;"></span>
+          <span class="rq-ember-mote" style="--ex: 19%; --ed: 12.5s; --edelay: -4s; --esize: 2px; --edrift: 12px;"></span>
+          <span class="rq-ember-mote" style="--ex: 28%; --ed: 15.5s; --edelay: -11s; --esize: 2.5px; --edrift: -18px;"></span>
+          <span class="rq-ember-mote" style="--ex: 38%; --ed: 13s; --edelay: -6s; --esize: 2px; --edrift: 10px;"></span>
+          <span class="rq-ember-mote" style="--ex: 49%; --ed: 16s; --edelay: -13s; --esize: 2.5px; --edrift: -12px;"></span>
+          <span class="rq-ember-mote" style="--ex: 58%; --ed: 12s; --edelay: -3s; --esize: 2px; --edrift: 14px;"></span>
+          <span class="rq-ember-mote" style="--ex: 67%; --ed: 14.5s; --edelay: -9s; --esize: 3px; --edrift: -16px;"></span>
+          <span class="rq-ember-mote" style="--ex: 76%; --ed: 11.5s; --edelay: -5s; --esize: 2.5px; --edrift: 15px;"></span>
+          <span class="rq-ember-mote" style="--ex: 84%; --ed: 15s; --edelay: -12s; --esize: 3px; --edrift: -12px;"></span>
+          <span class="rq-ember-mote" style="--ex: 91%; --ed: 13.5s; --edelay: -8s; --esize: 2.5px; --edrift: 10px;"></span>
+          <span class="rq-ember-mote" style="--ex: 96%; --ed: 10.5s; --edelay: -1s; --esize: 2px; --edrift: -14px;"></span>
+        </div>
+
+        <!-- ==================== TAB 1: 6v6 LANDSCAPE BATTLE SCREEN ==================== -->
+        <section id="view-battle" class="hidden h-full flex flex-col arena-bg relative">
+          <!-- Single Top-Edge Strip: Stage Info (Left) + Turn-Order Strip (Center) + Compact Battle Controls (Right) -->
+          <div id="battle-top-hud" class="shrink-0 w-full max-w-full min-w-0 px-3 flex items-center justify-between gap-2.5">
+            <div class="battle-stage-cluster flex items-center gap-1.5 min-w-0 shrink">
+              <button id="btn-battle-return-realms" type="button" class="btn-steel px-2 py-1 rounded-lg text-xs font-extrabold shrink-0" title="Return to Realms Hub">
+                <span>←</span><span class="battle-return-label"> Realms</span>
+              </button>
+              <span id="battle-stage-tag" class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold tracking-wide shrink-0">1-1</span>
+              <span id="battle-stage-name" class="text-xs font-bold text-slate-100 truncate">Cinder Outskirts</span>
+              <span id="battle-round-badge" class="text-xs font-bold text-slate-400 shrink-0 tabular-nums">Rd 1</span>
+              <span class="hidden lg:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-950/85 border border-amber-400/25 text-[11px] font-extrabold shrink-0 tabular-nums" title="Alive Units (Squad vs Enemies)">
+                <span id="player-alive-count" class="text-sky-300">0/6</span>
+                <span class="text-slate-600">:</span>
+                <span id="enemy-alive-count" class="text-rose-300">0/6</span>
+              </span>
+              <span id="enemy-side-label" class="hidden">Enemy Vanguard</span>
+            </div>
+
+            <!-- Single Top-Edge Turn-Order Strip -->
+            <div class="flex items-center justify-center min-w-0 flex-1 overflow-hidden">
+              <div id="turn-order-bar" class="flex items-center justify-center gap-1 overflow-hidden py-0.5 min-w-0">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Compact Top-Right Battle Controls -->
+            <div class="battle-controls-cluster flex items-center gap-1.5 shrink-0">
+              <button id="battle-anomaly-pill" type="button" class="hidden battle-anomaly-pill" aria-expanded="false" aria-controls="battle-anomaly-popover" title="Active Weekly Reliquary Anomaly"></button>
+              <span id="battle-weather-pill" class="hidden px-2 py-1 rounded-lg border text-[11px] font-extrabold shrink-0"></span>
+              <button id="btn-battle-skip" type="button" class="hidden btn-gold px-2.5 py-1 rounded-lg text-xs font-extrabold inline-flex items-center gap-1" title="Instantly Resolve Battle">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><polygon fill="currentColor" points="4.5 6 12.5 12 4.5 18"/><polygon fill="currentColor" points="12.5 6 18.8 12 12.5 18"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M19.8 6v12"/></svg>
+                <span>Skip</span>
+              </button>
+              <button id="btn-auto-toggle" type="button" class="btn-emerald px-2.5 py-1 rounded-lg text-xs font-extrabold tracking-wide flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-100 inline-block"></span>
+                AUTO
+              </button>
+              <button id="btn-speed-toggle" type="button" class="btn-steel px-2 py-1 rounded-lg text-xs font-extrabold text-amber-200">
+                1x
+              </button>
+              <button id="btn-battle-log-toggle" type="button" aria-expanded="false" aria-controls="battle-log-drawer" class="btn-steel px-2 py-1 rounded-lg text-xs font-extrabold text-amber-200 flex items-center gap-1" title="Toggle Detailed Combat Log">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7.5 4h10a2.5 2.5 0 0 1 0 5h-1v9a2.5 2.5 0 0 1-2.5 2.5h-7a2.5 2.5 0 0 1 0-5h1V6.5A2.5 2.5 0 0 1 7.5 4Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M10.5 9h3.5M10.5 12.5h3.5"/></svg>
+                <span id="battle-log-count" class="text-[10px] text-slate-200 font-extrabold tabular-nums">0</span>
+              </button>
+              <button id="btn-battle-sfx-toggle" type="button" aria-expanded="false" aria-controls="audio-mixer-popover" class="btn-steel w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center" title="Audio &amp; Volume Controls">
+                <span id="battle-sfx-icon" class="inline-flex items-center justify-center text-amber-200"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4.2 9.4h3.6l4.7-4v13.2l-4.7-4H4.2V9.4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.8 8.6a4.8 4.8 0 0 1 0 6.8M18.4 6.2a8 8 0 0 1 0 11.6"/></svg></span>
+              </button>
+              <button id="btn-battle-restart" type="button" class="btn-steel w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center" title="Restart Stage">
+                ↻
+              </button>
+            </div>
+          </div>
+
+          <!-- Unobstructed 6v6 Battlefield Arena -->
+          <div id="battle-arena" class="flex-1 min-h-0 flex flex-col justify-center relative overflow-hidden">
+            <!-- Pinned Top Raid HUD for Colossal World Boss Mode -->
+            <div id="world-boss-hud" class="hidden" role="button" tabindex="0" title="Click to inspect World Boss"></div>
+
+            <div id="battle-stage" class="flex-1 min-h-0 items-center">
+              <!-- Player Side (Left 3x2: Back [3,4,5] outer-left, Front [0,1,2] inner-left) -->
+              <div id="player-grid">
+                <!-- 6 Player Slots rendered here -->
+              </div>
+
+              <!-- Clean Center Clash Lane -->
+              <div class="h-full flex items-center justify-center pointer-events-none">
+                <div class="w-px h-[78%] bg-gradient-to-b from-transparent via-amber-400/25 to-transparent"></div>
+              </div>
+
+              <!-- Enemy Side (Right 3x2: Front [0,1,2] inner-right, Back [3,4,5] outer-right) -->
+              <div id="enemy-grid">
+                <!-- 6 Enemy Slots rendered here -->
+              </div>
+            </div>
+
+            <!-- Floating Translucent Auto-Battle Ticker Pill (shown while bottom dock is collapsed) -->
+            <div id="battle-floating-ticker" class="hidden pointer-events-none" aria-live="polite"></div>
+
+            <!-- Floating Skill Cut-in Banner -->
+            <div id="skill-banner-container" class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"></div>
+          </div>
+
+          <!-- Translucent Floating Manual/Idle Action Overlay (overlays arena without shrinking unit sprites) -->
+          <div id="battle-bottom-bar" class="w-full max-w-full min-w-0 px-3 pb-2 pt-3 flex items-end justify-between gap-3">
+            <div id="battle-ticker" class="battle-overlay-pill min-w-0 max-w-[40%] text-xs font-bold text-slate-100 whitespace-nowrap truncate">
+              Select a stage in Campaign to begin
+            </div>
+            <div id="battle-action-dock" class="battle-overlay-dock flex items-center justify-end gap-2.5 shrink-0">
+              <!-- Dynamically populated depending on battle state -->
+            </div>
+          </div>
+
+          <!-- Collapsible Detailed Combat Log Drawer (Collapsed by Default) -->
+          <div id="battle-log-drawer" class="hidden absolute right-3 w-[380px] max-w-[92%] z-[34] pointer-events-auto">
+            <div class="battle-log-card rounded-2xl bg-[#141210]/96 border border-amber-400/40 backdrop-blur-md shadow-2xl overflow-hidden">
+              <div class="px-3.5 py-2.5 border-b border-slate-800/90 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7.5 4h10a2.5 2.5 0 0 1 0 5h-1v9a2.5 2.5 0 0 1-2.5 2.5h-7a2.5 2.5 0 0 1 0-5h1V6.5A2.5 2.5 0 0 1 7.5 4Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M10.5 9h3.5M10.5 12.5h3.5"/></svg>
+                  <span class="font-display text-xs font-extrabold tracking-wider text-amber-200 uppercase">Detailed Combat Log</span>
+                </div>
+                <button id="btn-close-battle-log" type="button" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800/90 text-slate-300 hover:text-white flex items-center justify-center text-xs font-bold">✕</button>
+              </div>
+              <div id="battle-log-list" class="max-h-[260px] overflow-y-auto scroll-area px-3.5 py-2.5 space-y-1.5 text-xs">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Tap-to-Inspect Unit / Boss / Status Popover -->
+          <div id="battle-unit-inspector" class="hidden absolute right-3 w-[400px] max-w-[92%] z-[35] pointer-events-auto"></div>
+
+          <!-- Compact Viewport-Clamped Weekly Anomaly Popover (Spire & World Boss Only) -->
+          <div id="battle-anomaly-popover" class="hidden battle-anomaly-popover" role="dialog" aria-label="Weekly Anomaly Details"></div>
+
+          <!-- Unmounted Battle Staging Panel -->
+          <div id="battle-staging-panel" class="hidden absolute inset-0 z-[38] bg-[#0b0a09]/95 backdrop-blur-sm flex items-center justify-center p-6">
+            <!-- Populated dynamically by renderBattleStagingPanel() -->
+          </div>
+
+          <!-- Brief Realm-Entry Loading Overlay -->
+          <div id="realm-entry-overlay" class="hidden absolute inset-0 z-[45] flex flex-col items-center justify-center p-6 cursor-pointer">
+            <!-- Populated dynamically by enterRealmBattle() -->
+          </div>
+
+          <!-- Battle Result Overlay -->
+          <div id="battle-result-overlay" class="hidden absolute inset-0 z-40 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="rpg-panel rpg-panel-gold w-full max-w-[490px] max-h-[92%] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+              <div class="flex-1 min-h-0 overflow-y-auto scroll-area p-4 pb-3 text-center space-y-2">
+                <div id="result-crest-wrap" class="rpg-crest-wrap hidden">
+                  <img id="result-crest-img" class="rpg-crest-img" alt="Battle Outcome Crest" />
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                  <div id="result-badge" class="inline-block px-3 py-0.5 rounded-full text-[11px] font-extrabold tracking-widest uppercase"></div>
+                  <div id="result-stars" class="flex items-center justify-center gap-1 text-xl leading-none"></div>
+                </div>
+                <h2 id="result-title" class="font-display text-2xl font-extrabold tracking-wide text-amber-200 leading-tight drop-shadow">VICTORY</h2>
+                <p id="result-subtitle" class="text-xs text-slate-300"></p>
+                <div id="result-rewards" class="grid grid-cols-3 gap-2 bg-slate-950/70 rounded-xl p-2.5 border border-amber-400/25"></div>
+                <div id="result-battle-stats" class="text-left"></div>
+              </div>
+              <div id="result-actions" class="shrink-0 px-4 py-3 border-t border-amber-400/20 bg-slate-950/65 flex gap-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: SQUAD TWO-COLUMN SPLIT VIEW ==================== -->
+        <section id="view-squad" class="hidden h-full p-3 hub-sanctum-bg overflow-hidden">
+          <div class="split-pane">
+            <!-- Left Pane: Compact Icon-Only Formation Strip + Element Filters + Owned Roster -->
+            <div id="squad-left-pane" class="split-col rpg-panel rounded-2xl">
+              <div class="squad-formation-header shrink-0 px-3 py-2 border-b border-amber-400/20 bg-gradient-to-r from-[#1c1a15]/75 via-[#141210]/85 to-[#221b12]/70 space-y-1.5">
+                <div class="squad-header-top">
+                  <div class="squad-header-left flex items-center gap-1.5 min-w-0">
+                    <h2 class="squad-title-heading font-display text-xs font-bold text-amber-200 tracking-wide shrink-0">SQUAD FORMATION</h2>
+                    <span id="squad-count-label" class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-extrabold text-emerald-200 truncate">3/6 Active</span>
+                    <span id="squad-swap-pill" class="hidden px-1.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/50 text-[10px] font-extrabold text-amber-200 shrink-0">Swap</span>
+                  </div>
+                  <div id="squad-presets-host" class="squad-presets-host"></div>
+                  <div class="squad-header-actions flex items-center gap-1.5 shrink-0">
+                    <button id="btn-auto-equip-squad-relics" type="button" class="btn-steel shrink-0 px-2 py-1 rounded-lg text-[11px] font-extrabold text-amber-200 inline-flex items-center justify-center gap-1" title="Auto-equip best available Relics across all deployed Squad guardians">
+                      <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 9h16l-2.4 4.5H6.4L4 9Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 13.5 7 19.5h10l-1.5-6M9 5.5h6M12 5.5V9"/></svg>
+                      <span>Relics</span>
+                    </button>
+                    <button id="btn-autofill-squad" type="button" class="btn-steel shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-amber-200 inline-flex items-center justify-center gap-1">
+                      <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 2.5 13.1 8.9 19.5 11l-6.4 2.1L11 19.5l-2.1-6.4L2.5 11l6.4-2.1L11 2.5Z"/><path fill="currentColor" d="M18.6 14.8 19.4 17l2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg>
+                      <span>Auto-Best</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Compact Icon-Only Formation Strip (F1–F3 | B1–B3) -->
+                <div id="squad-formation-grid" class="squad-formation-strip">
+                  <!-- 6 Formation Icon Tiles -->
+                </div>
+              </div>
+
+              <!-- Roster Element Filter Pills -->
+              <div class="squad-filter-bar shrink-0 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-slate-800/70 bg-slate-950/45" id="roster-element-filters">
+                <!-- Element filter chips -->
+              </div>
+
+              <!-- Scrollable Owned Roster Grid -->
+              <div class="squad-roster-scroll flex-1 min-h-0 scroll-area p-2.5">
+                <div id="squad-roster-grid" class="grid grid-cols-4 gap-2 pb-2">
+                  <!-- Owned creature cards -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Pane: Inline Guardian Inspector & Progressive-Disclosure Upgrades + Primary CTA -->
+            <div id="squad-inspector-pane" class="split-col rpg-panel rpg-panel-gold rounded-2xl">
+              <div id="squad-inspector-header" class="banner-hero shrink-0 px-4 py-3 border-b border-amber-400/25 flex items-center justify-between gap-2">
+                <div class="banner-art-layer" style="background-image: url('assets/ui/banner_sanctuary.webp');"></div>
+                <div class="banner-scrim-layer"></div>
+                <div id="squad-inspector-fx" class="banner-fx-layer banner-fx-brass"></div>
+                <div class="banner-content min-w-0">
+                  <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300/90 drop-shadow">Guardian Sanctuary</div>
+                  <div id="squad-inspector-title" class="font-display text-sm font-extrabold text-white drop-shadow truncate">Select a Guardian</div>
+                </div>
+                <button id="btn-go-battle-from-squad" type="button" class="banner-content btn-cta-sheen shrink-0 px-4 py-1.5 rounded-xl text-xs font-extrabold btn-gold inline-flex items-center gap-1.5">
+                  <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4.5 4.5 15.5 15.5M19.5 4.5 8.5 15.5M13.5 17.5 17.5 13.5M6.5 13.5 10.5 17.5M16.2 16.2 19.5 19.5M7.8 16.2 4.5 19.5M4.5 4.5l3.8.6M19.5 4.5l-3.8.6"/></svg>
+                  <span>Fight →</span>
+                </button>
+              </div>
+              <div id="squad-inline-inspector" class="flex-1 min-h-0 scroll-area p-3.5 space-y-3">
+                <!-- Populated dynamically by renderSquadInspector() -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: SUMMON TWO-COLUMN SPLIT VIEW ==================== -->
+        <section id="view-summon" class="hidden h-full p-3 summon-altar-bg overflow-hidden">
+          <div class="split-pane">
+            <!-- Left Pane: Banner Selector + Hero Showcase + Pity Progress -->
+            <div id="summon-left-pane" class="split-col gap-2.5">
+              <!-- Banner Switcher -->
+              <div id="summon-banner-tabs" class="shrink-0 grid grid-cols-2 gap-1.5 bg-slate-950/90 p-1 rounded-2xl border border-amber-400/25 shadow-inner">
+                <button type="button" data-summon-banner="standard" class="summon-banner-tab py-2 rounded-xl text-xs font-extrabold transition bg-amber-500/20 border border-amber-400/50 text-amber-200 inline-flex items-center justify-center gap-1.5">
+                  <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><polygon fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" points="12 2.6 14.9 8.6 21.4 9.5 16.7 14 17.8 20.5 12 17.4 6.2 20.5 7.3 14 2.6 9.5 9.1 8.6"/></svg>
+                  <span>Standard Reliquary</span>
+                </button>
+                <button type="button" data-summon-banner="apex" class="summon-banner-tab py-2 rounded-xl text-xs font-extrabold transition border border-transparent text-slate-400 hover:text-slate-200 inline-flex items-center justify-center gap-1.5">
+                  <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.2 17.2 5 7.8l4.4 4L12 5.4l2.6 6.4 4.4-4 1.8 9.4H3.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4.5 20.2h15"/></svg>
+                  <span>Apex Rate-Up</span>
+                </button>
+              </div>
+
+              <!-- Standard Reliquary Banner Showcase (Obsidian Monolith Altar Backdrop with GPU Ambient Pan) -->
+              <div id="summon-standard-banner" class="rpg-panel rpg-panel-gold banner-hero flex-1 min-h-0 relative rounded-2xl shadow-xl flex flex-col">
+                <div class="banner-art-layer summon-monolith-art"></div>
+                <div class="banner-scrim-layer is-vertical-showcase is-monolith-scrim"></div>
+                <div class="banner-fx-layer banner-fx-arcane"></div>
+                <div class="summon-shrine-arch" aria-hidden="true"></div>
+                <div class="summon-banner-scroll scroll-area p-4 flex flex-col justify-between gap-2">
+                  <div class="banner-content text-center space-y-1.5">
+                    <div class="ui-sheen ui-sheen-slow inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-950/80 border border-amber-300/55 text-amber-200 text-[11px] font-extrabold tracking-widest uppercase shadow">
+                      ★ Celestial Reliquary Banner ★
+                    </div>
+                    <h2 class="font-display text-2xl font-extrabold text-white tracking-wide drop-shadow">AETHER CONJURATION</h2>
+                    <p id="summon-guarantee-hint" class="text-xs text-slate-200 drop-shadow">Summon elemental guardians. 0%-dead 10× pulls guaranteed Epic+!</p>
+                  </div>
+
+                  <!-- Featured Mythic Lineup -->
+                  <div id="summon-featured-preview" class="banner-content flex items-center justify-center gap-2.5 flex-wrap py-2">
+                    <!-- Populated dynamically -->
+                  </div>
+
+                  <!-- Rates & Pity Bar -->
+                  <div class="banner-content pt-2.5 border-t border-amber-300/20 space-y-2 bg-slate-950/60 rounded-xl p-2.5 backdrop-blur-[2px]">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                      <span class="text-amber-300">MYTHIC PITY PROGRESS</span>
+                      <span id="summon-pity-text" class="text-slate-100 tabular-nums">0 / 50</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-900/95 border border-amber-400/35 overflow-hidden">
+                      <div id="summon-pity-bar" class="h-full bg-gradient-to-r from-purple-500 via-amber-400 to-yellow-200 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-slate-200">
+                      <span><b class="text-sky-300">Rare</b> 60%</span>
+                      <span><b class="text-purple-300">Epic</b> 30%</span>
+                      <span><b class="text-amber-300">Mythic</b> 10%</span>
+                      <span id="summon-pity-remain" class="text-amber-200 font-bold">50 to Mythic</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Featured Apex Rate-Up Banner -->
+              <div id="summon-apex-banner" class="hidden rpg-panel rpg-panel-crimson banner-hero flex-1 min-h-0 relative rounded-2xl shadow-xl flex flex-col">
+                <!-- Populated dynamically by renderSummonScreen() -->
+              </div>
+            </div>
+
+            <!-- Right Pane: Pinned Summon CTAs + Progressive-Disclosure Details (Wishlist / Milestones / History) -->
+            <div id="summon-right-pane" class="split-col rpg-panel rpg-panel-aether rounded-2xl p-3.5 gap-3">
+              <!-- Pinned Primary CTAs -->
+              <div class="summon-cta-header shrink-0 space-y-2.5">
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button id="btn-summon-1" type="button" class="btn-aether rounded-2xl py-3 px-3 flex flex-col items-center justify-center gap-0.5">
+                    <span class="font-extrabold text-sm tracking-wide">SUMMON 1×</span>
+                    <span class="text-xs font-bold opacity-90 inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><polygon fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" points="12 2.2 19.2 8.2 16.4 21.4 7.6 21.4 4.8 8.2"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4.8 8.2h14.4M12 2.2 8.8 8.2 12 21.4l3.2-13.2L12 2.2Z"/></svg>100 Gems</span>
+                  </button>
+                  <div class="summon-10-wrap relative">
+                    <button id="btn-summon-10" type="button" class="btn-gold btn-cta-sheen w-full h-full rounded-2xl py-3 px-3 flex flex-col items-center justify-center gap-0.5">
+                      <span class="font-extrabold text-sm tracking-wide">SUMMON 10×</span>
+                      <span class="text-xs font-bold opacity-90 inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><polygon fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" points="12 2.2 19.2 8.2 16.4 21.4 7.6 21.4 4.8 8.2"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4.8 8.2h14.4M12 2.2 8.8 8.2 12 21.4l3.2-13.2L12 2.2Z"/></svg>900 Gems</span>
+                    </button>
+                    <span class="summon-discount-badge">-10%</span>
+                  </div>
+                </div>
+
+                <!-- Compact Roster & Shard Yield Strip -->
+                <div class="rounded-xl bg-slate-900/75 border border-slate-800 px-3 py-2 flex items-center justify-between text-xs">
+                  <div class="text-slate-300 truncate">
+                    <span class="font-bold text-slate-200">Roster:</span>
+                    <span id="summon-roster-progress" class="font-extrabold text-amber-300 ml-1">3 / 18</span>
+                  </div>
+                  <span id="summon-total-pulls" class="text-slate-400 font-bold shrink-0">Total: 0</span>
+                </div>
+
+                <!-- Progressive Disclosure Sub-Tabs -->
+                <div id="summon-detail-tabs" class="grid grid-cols-3 gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800/90">
+                  <button type="button" data-summon-detail="wishlist" class="summon-detail-tab py-1.5 rounded-lg text-xs font-extrabold border transition bg-amber-500/20 border-amber-400/50 text-amber-200 inline-flex items-center justify-center gap-1">
+                    <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.8" cx="12" cy="12" r="7.5"/><polygon fill="currentColor" points="12 9 15 12 12 15 9 12"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.2v3M12 18.8v3M2.2 12h3M18.8 12h3"/></svg>
+                    <span>Wishlist</span>
+                  </button>
+                  <button type="button" data-summon-detail="milestones" class="summon-detail-tab py-1.5 rounded-lg text-xs font-extrabold border border-transparent text-slate-400 hover:text-slate-200 transition inline-flex items-center justify-center gap-1">
+                    <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 9.5 6 5.5h12l2.5 4v9a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-9Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3.5 10.5h17"/><rect fill="currentColor" x="10.2" y="9.2" width="3.6" height="4.2" rx="0.8"/></svg>
+                    <span>Milestones</span>
+                  </button>
+                  <button type="button" data-summon-detail="history" class="summon-detail-tab py-1.5 rounded-lg text-xs font-extrabold border border-transparent text-slate-400 hover:text-slate-200 transition inline-flex items-center justify-center gap-1">
+                    <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7.5 4h10a2.5 2.5 0 0 1 0 5h-1v9a2.5 2.5 0 0 1-2.5 2.5h-7a2.5 2.5 0 0 1 0-5h1V6.5A2.5 2.5 0 0 1 7.5 4Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M10.5 9h3.5M10.5 12.5h3.5"/></svg>
+                    <span>History</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Progressive Disclosure Panel Body -->
+              <div class="summon-detail-scroll flex-1 min-h-0 scroll-area space-y-2.5 pr-0.5">
+                <div id="summon-wishlist-panel" class="rounded-xl bg-slate-900/75 border border-purple-400/35 p-3 space-y-2.5">
+                  <!-- Populated dynamically -->
+                </div>
+
+                <div id="summon-pull-milestones" class="hidden rounded-xl bg-slate-900/75 border border-amber-400/35 p-3 space-y-2.5">
+                  <!-- Populated dynamically -->
+                </div>
+
+                <div id="summon-history-panel" class="hidden space-y-2.5">
+                  <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 text-xs text-slate-300">
+                    <div class="font-bold text-slate-100">Duplicate Shard Conversion</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Rare +20 • Epic +30 • Mythic +50 Shards</div>
+                  </div>
+                  <div id="summon-history-list" class="space-y-1.5">
+                    <!-- History rows -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: CAMPAIGN / REALMS TWO-COLUMN SPLIT VIEW ==================== -->
+        <section id="view-campaign" class="h-full flex flex-col hub-sanctum-bg overflow-hidden">
+          <!-- Compact Realms Top Header + 4-Mode Switcher -->
+          <div id="realms-top-bar" class="shrink-0 px-4 py-2 rq-bar-obsidian grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+            <div class="flex items-center gap-3 min-w-0 justify-self-start">
+              <div class="min-w-0">
+                <h2 id="realms-header-title" class="font-display text-sm font-bold text-amber-200 tracking-wide truncate">CAMPAIGN REALMS</h2>
+                <p id="realms-header-subtitle" class="text-[11px] text-slate-400 truncate">Clear stages to earn Gold, XP &amp; Aether Gems</p>
+              </div>
+            </div>
+
+            <!-- 4-Mode Realms Switcher -->
+            <div class="rq-realms-switcher flex items-center gap-1 p-1 rounded-xl shrink-0 justify-self-center">
+              <button data-realms-sub="campaign" class="realms-sub-btn rq-tab-forged is-active relative px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-500/20 border border-amber-400/50 text-amber-200 inline-flex items-center gap-1">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><polygon fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" points="3.2 6.2 9 3.6 15 6.2 20.8 3.6 20.8 17.8 15 20.4 9 17.8 3.2 20.4"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M9 3.6v14.2M15 6.2v14.2"/></svg>
+                <span>Story</span>
+              </button>
+              <button data-realms-sub="spire" class="realms-sub-btn rq-tab-forged relative px-3 py-1.5 rounded-lg text-xs font-extrabold transition border border-transparent text-slate-400 hover:text-slate-200 inline-flex items-center gap-1">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.2 15.6 8l-1.1 13H9.5L8.4 8 12 2.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M6.5 21h11M9.4 12.2h5.2M9.2 16.5h5.6"/><circle fill="currentColor" cx="12" cy="7.5" r="1.2"/></svg>
+                <span>Spire</span>
+                <span id="badge-sub-spire" class="hidden realms-sub-dot notif-dot-alive absolute w-2 h-2 rounded-full bg-rose-500"></span>
+              </button>
+              <button data-realms-sub="worldboss" class="realms-sub-btn rq-tab-forged relative px-3 py-1.5 rounded-lg text-xs font-extrabold transition border border-transparent text-slate-400 hover:text-slate-200 inline-flex items-center gap-1">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 5.5 9 8.2 12 4l3 4.2 4-2.7-1.6 6.4L20 15l-4.2 1.8L12 21l-3.8-4.2L4 15l2.6-3.1L5 5.5Z"/><path fill="currentColor" d="M9.6 12.2 11.4 13l-1.3 1.1-.5-1.9Zm4.8 0-.5 1.9-1.3-1.1 1.8-.8Z"/></svg>
+                <span>Boss</span>
+                <span id="badge-sub-boss" class="hidden realms-sub-dot notif-dot-alive absolute w-2 h-2 rounded-full bg-rose-500"></span>
+              </button>
+              <button data-realms-sub="arena" class="realms-sub-btn rq-tab-forged relative px-3 py-1.5 rounded-lg text-xs font-extrabold transition border border-transparent text-slate-400 hover:text-slate-200 inline-flex items-center gap-1">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4.5 4.5 15.5 15.5M19.5 4.5 8.5 15.5M13.5 17.5 17.5 13.5M6.5 13.5 10.5 17.5M16.2 16.2 19.5 19.5M7.8 16.2 4.5 19.5M4.5 4.5l3.8.6M19.5 4.5l-3.8.6"/></svg>
+                <span>Arena</span>
+                <span id="badge-sub-arena" class="hidden realms-sub-dot notif-dot-alive absolute w-2 h-2 rounded-full bg-rose-500"></span>
+              </button>
+            </div>
+
+            <div id="campaign-header-badges" class="flex items-center gap-2 shrink-0 justify-self-end">
+              <div class="rq-well-pill px-2.5 py-1 rounded-full text-amber-200 text-xs font-extrabold tabular-nums inline-flex items-center gap-1" title="Daily 3★ Sweep Tickets (resets at midnight)">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 7.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.4a2.1 2.1 0 0 0 0 4.2v2.4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.4a2.1 2.1 0 0 0 0-4.2V7.5Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2.2" d="M9.5 6.2v11.6"/><polygon fill="currentColor" points="14.8 9.2 16.8 12 14.8 14.8 12.8 12"/></svg>
+                <span id="campaign-sweep-count">10/10</span>
+              </div>
+              <div class="rq-well-pill px-2.5 py-1 rounded-full text-amber-300 text-xs font-extrabold tabular-nums inline-flex items-center gap-1">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><polygon fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" points="12 2.6 14.9 8.6 21.4 9.5 16.7 14 17.8 20.5 12 17.4 6.2 20.5 7.3 14 2.6 9.5 9.1 8.6"/></svg>
+                <span id="campaign-total-stars">0</span> / <span id="campaign-total-stars-max">45</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Single-Line Next Goal Hub Compass (FTUE Steps 1-4 + Post-FTUE Smart Nudge, Session-Dismissible) -->
+          <div id="hub-next-goal-bar" class="hidden shrink-0" aria-live="polite"></div>
+
+          <!-- Split-Pane Mode Containers -->
+          <div id="campaign-list" class="flex-1 min-h-0 p-3 overflow-hidden">
+            <!-- Campaign Split Pane rendered dynamically -->
+          </div>
+          <div id="spire-view" class="hidden flex-1 min-h-0 p-3 overflow-hidden">
+            <!-- Aether Spire Split Pane rendered dynamically -->
+          </div>
+          <div id="worldboss-view" class="hidden flex-1 min-h-0 p-3 overflow-hidden">
+            <!-- Weekly World Boss Split Pane rendered dynamically -->
+          </div>
+          <div id="arena-view" class="hidden flex-1 min-h-0 p-3 overflow-hidden">
+            <!-- Aether Arena Split Pane rendered dynamically -->
+          </div>
+        </section>
+      </main>
+
+      <!-- ==================== SLIDE-OVER UTILITY DRAWER ==================== -->
+      <div id="utility-drawer-backdrop" class="hidden"></div>
+      <aside id="utility-drawer" class="hidden" aria-label="Utilities and Trackers">
+        <div class="shrink-0 px-4 py-3 border-b border-slate-800/90 flex items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display text-sm font-bold text-amber-200 tracking-wider">RELIQUARY MENU</h3>
+            <p class="text-[11px] text-slate-400">Trackers, Codex, Missions &amp; Settings</p>
+          </div>
+          <button id="btn-close-utility-drawer" type="button" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+        </div>
+
+        <div class="flex-1 min-h-0 scroll-area p-3.5 space-y-2.5">
+          <!-- Guided 4-Step FTUE Milestone Tracker (Auto-hidden while Hub Next Goal Bar is showing FTUE) -->
+          <div id="ftue-banner" class="hidden rounded-xl p-3 bg-gradient-to-r from-[#282018] via-[#1c1814] to-[#141210] border border-amber-400/45"></div>
+
+          <!-- Active Battle Synergies & Weather Summary (Shown when a Battle is mounted) -->
+          <div id="utility-battle-section" class="hidden rounded-xl bg-slate-900/80 border border-slate-800 p-3 space-y-2">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Active Battle Modifiers</div>
+            <div id="battle-synergy-drawer-slot" class="flex flex-wrap gap-1.5">
+              <!-- Populated by renderBattleSynergyBadge() -->
+            </div>
+          </div>
+
+          <!-- Primary Utility Destinations (2x2 Zero-Scroll Quick Grid) -->
+          <div class="utility-quick-grid grid grid-cols-2 gap-2">
+            <button id="btn-open-dailies" type="button" class="btn-steel utility-quick-btn relative px-3 py-2.5 rounded-xl flex items-center justify-between gap-1.5 text-xs font-extrabold text-amber-200">
+              <span class="inline-flex items-center gap-1.5 min-w-0 truncate"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300 shrink-0" aria-hidden="true" focusable="false"><rect fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" x="5" y="4.5" width="14" height="16" rx="2"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 4.5V3h6v1.5M8.8 10h6.4M8.8 13.8h6.4M8.8 17.2h4"/></svg><span class="truncate">Dailies</span></span>
+              <span id="badge-dailies" class="hidden notif-dot-alive w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0 relative"></span>
+            </button>
+
+            <button id="btn-open-codex" type="button" class="btn-arcane utility-quick-btn relative px-3 py-2.5 rounded-xl flex items-center justify-between gap-1.5 text-xs font-extrabold">
+              <span class="inline-flex items-center gap-1.5 min-w-0 truncate"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm shrink-0" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 4.2h11.5A2.5 2.5 0 0 1 19 6.7v13.1H7.2A2.2 2.2 0 0 1 5 17.6V4.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M8.2 4.2v15.6M11.5 9h4.5M11.5 12.5h4.5"/></svg><span class="truncate">Codex</span></span>
+              <span id="badge-codex" class="hidden notif-dot-alive w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0 relative"></span>
+            </button>
+
+            <button id="btn-open-relic-forge" type="button" class="btn-steel utility-quick-btn relative px-3 py-2.5 rounded-xl flex flex-col items-start justify-center gap-0.5 text-xs font-extrabold text-amber-200">
+              <span class="inline-flex items-center gap-1.5 min-w-0 max-w-full"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300 shrink-0" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 9h16l-2.4 4.5H6.4L4 9Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 13.5 7 19.5h10l-1.5-6M9 5.5h6M12 5.5V9"/></svg><span class="truncate">Relic Forge</span></span>
+              <span id="utility-relic-dust-pill" class="px-1.5 py-0.2 rounded bg-amber-500/15 border border-amber-400/35 text-[9.5px] font-extrabold text-amber-200 tabular-nums inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs text-amber-300" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9.5 3h5M10.5 3v4.4L5.8 16.8a3 3 0 0 0 2.7 4.2h7a3 3 0 0 0 2.7-4.2L13.5 7.4V3"/><path fill="currentColor" fill-opacity="0.35" d="M7.8 15.2h8.4l1.2 2.4a1.6 1.6 0 0 1-1.4 2.4H8a1.6 1.6 0 0 1-1.4-2.4l1.2-2.4Z"/></svg>0 Dust</span>
+            </button>
+
+            <button id="btn-open-reset-modal" type="button" class="btn-steel utility-quick-btn px-3 py-2.5 rounded-xl flex items-center justify-between gap-1.5 text-xs font-extrabold text-slate-100">
+              <span class="inline-flex items-center gap-1.5 min-w-0 truncate"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300 shrink-0" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.8" cx="12" cy="12" r="3.4"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg><span class="truncate">Settings</span></span>
+              <span class="text-amber-300 shrink-0">→</span>
+            </button>
+          </div>
+
+          <!-- Red-Dot Action Summary -->
+          <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-2.5 space-y-1.5">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Activity &amp; Rewards</div>
+            <div id="utility-red-dot-summary" class="space-y-1.5 text-xs">
+              <!-- Populated dynamically by renderUtilityDrawerSummary() -->
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ==================== MODAL: CREATURE INSPECT & UPGRADE (FALLBACK) ==================== -->
+    <div id="creature-modal" class="hidden absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rq-modal-shell w-full max-w-[540px] max-h-[90%] rounded-2xl flex flex-col overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="modal-el-badge" class="px-2 py-0.5 rounded-md text-xs font-extrabold uppercase"></span>
+            <h3 id="modal-creature-name" class="font-display text-base font-bold text-white truncate"></h3>
+          </div>
+          <button id="btn-close-creature-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold">✕</button>
+        </div>
+
+        <div id="creature-modal-body" class="p-4 scroll-area space-y-3.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: ANIMATED SUMMON REVEAL ==================== -->
+    <div id="summon-reveal-modal" class="hidden absolute inset-0 z-50 bg-[#090807]/95 backdrop-blur-md flex flex-col p-5">
+      <div class="shrink-0 flex items-center justify-between pb-3">
+        <div>
+          <h3 class="font-display text-lg font-extrabold text-amber-200 tracking-wider">CONJURATION REVEAL</h3>
+          <p id="reveal-subtitle" class="text-xs text-slate-400">Channeling Aether...</p>
+        </div>
+        <button id="btn-skip-reveal" class="px-3.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 hover:border-amber-400/50 transition inline-flex items-center gap-1">
+          <span>Skip</span>
+          <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><polygon fill="currentColor" points="4.5 6 12.5 12 4.5 18"/><polygon fill="currentColor" points="12.5 6 18.8 12 12.5 18"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M19.8 6v12"/></svg>
+        </button>
+      </div>
+
+      <div id="summon-reveal-grid" class="flex-1 min-h-0 scroll-area flex items-center justify-center py-2">
+        <!-- Cards injected dynamically -->
+      </div>
+
+      <div id="summon-reveal-footer" class="shrink-0 pt-3 flex justify-center gap-3 max-w-[540px] w-full mx-auto">
+        <!-- Buttons injected once reveal completes -->
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: DAILY MISSIONS ==================== -->
+    <div id="dailies-modal" class="hidden absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rq-modal-shell w-full max-w-[540px] max-h-[88%] rounded-2xl flex flex-col overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h3 class="font-display text-sm font-bold text-amber-200 tracking-wide inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><rect fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" x="5" y="4.5" width="14" height="16" rx="2"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 4.5V3h6v1.5M8.8 10h6.4M8.8 13.8h6.4M8.8 17.2h4"/></svg>DAILY MISSIONS</h3>
+            <p id="dailies-subtitle" class="text-xs text-slate-400">Resets daily at midnight</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-claim-all-dailies" class="hidden px-3 py-1.5 rounded-lg btn-gold btn-cta-sheen text-xs font-extrabold">
+              Claim All
+            </button>
+            <button id="btn-close-dailies-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+          </div>
+        </div>
+        <div id="dailies-modal-body" class="p-4 scroll-area space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: 3★ CAMPAIGN SWEEP RESULTS ==================== -->
+    <div id="sweep-result-modal" class="hidden absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rq-modal-shell w-full max-w-[500px] max-h-[88%] rounded-2xl flex flex-col overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.6 2.4 5.8 12.8h5.2L9.8 21.6l8.4-10.8h-5.1l.5-8.4Z"/></svg>Instant 3★ Sweep</div>
+            <h3 id="sweep-modal-title" class="font-display text-sm font-bold text-amber-200 truncate">Sweep Complete</h3>
+          </div>
+          <button id="btn-close-sweep-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+        </div>
+        <div id="sweep-modal-body" class="p-4 scroll-area space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+        <div id="sweep-modal-footer" class="px-4 pb-4 pt-1 flex gap-2">
+          <!-- Action buttons populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: AETHER SPIRE BLESSING PICKER ==================== -->
+    <div id="spire-buff-modal" class="hidden absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rq-modal-shell w-full max-w-[600px] max-h-[88%] rounded-2xl border-purple-400/45 flex flex-col overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-purple-300 inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.2 15.6 8l-1.1 13H9.5L8.4 8 12 2.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M6.5 21h11M9.4 12.2h5.2M9.2 16.5h5.6"/></svg>Aether Spire Run Buff</div>
+            <h3 class="font-display text-sm font-bold text-amber-200">Choose 1 of 3 Blessings</h3>
+          </div>
+          <button id="btn-close-spire-buff-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+        </div>
+        <div id="spire-buff-modal-body" class="p-4 scroll-area space-y-2.5">
+          <!-- 3 Blessing Cards injected dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: AETHER ARENA TOKEN SHOP ==================== -->
+    <div id="arena-shop-modal" class="hidden absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rq-modal-shell w-full max-w-[540px] max-h-[88%] rounded-2xl flex flex-col overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h3 class="font-display text-sm font-bold text-amber-200 tracking-wide inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 9.5 5.8 4.5h12.4L20 9.5a2.6 2.6 0 0 1-5.2 0 2.6 2.6 0 0 1-5.6 0 2.6 2.6 0 0 1-5.2 0Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5.5 12v7.8h13V12M10 19.8v-4.6h4v4.6"/></svg>ARENA TOKEN SHOP</h3>
+            <p id="arena-shop-tokens" class="text-xs font-extrabold text-amber-300 inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs text-amber-300" aria-hidden="true" focusable="false"><circle fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" cx="12" cy="12" r="8.8"/><polygon fill="currentColor" points="12 6.4 13.7 10 17.6 10.5 14.7 13.1 15.5 17 12 15.1 8.5 17 9.3 13.1 6.4 10.5 10.3 10"/></svg>0 Tokens</p>
+          </div>
+          <button id="btn-close-arena-shop-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+        </div>
+        <div id="arena-shop-modal-body" class="p-4 scroll-area space-y-2">
+          <!-- Shop items injected dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: RELIQUARY CODEX & ELEMENT BONDS ==================== -->
+    <div id="codex-modal" class="hidden absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rq-modal-shell w-full max-w-[680px] max-h-[90%] rounded-2xl border-purple-400/40 flex flex-col overflow-hidden">
+        <div class="shrink-0 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h3 class="font-display text-sm font-bold text-amber-200 tracking-wide inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 4.2h11.5A2.5 2.5 0 0 1 19 6.7v13.1H7.2A2.2 2.2 0 0 1 5 17.6V4.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M8.2 4.2v15.6M11.5 9h4.5M11.5 12.5h4.5"/></svg>RELIQUARY CODEX</h3>
+            <p id="codex-subtitle" class="text-xs text-slate-400">Collect Element Trios for permanent +5% HP &amp; +5% ATK</p>
+          </div>
+          <button id="btn-close-codex-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+        </div>
+        <div id="codex-modal-body" class="flex-1 min-h-0 p-4 scroll-area space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: MYTHIC SELECTOR CHEST (120-PULL MILESTONE) ==================== -->
+    <div id="mythic-selector-modal" class="hidden absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rq-modal-shell w-full max-w-[560px] max-h-[88%] rounded-2xl border-amber-400/55 flex flex-col overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.2 17.2 5 7.8l4.4 4L12 5.4l2.6 6.4 4.4-4 1.8 9.4H3.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4.5 20.2h15"/></svg>120-Pull Milestone Chest</div>
+            <h3 class="font-display text-sm font-bold text-white tracking-wide">Select Any Mythic Guardian</h3>
+          </div>
+          <button id="btn-close-mythic-selector-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+        </div>
+        <div id="mythic-selector-modal-body" class="p-4 scroll-area space-y-2">
+          <!-- Mythic guardian choices injected dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: POST-WIN 3-CARD FLIP ==================== -->
+    <div id="card-flip-modal" class="hidden absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rq-modal-shell w-full max-w-[520px] rounded-2xl border-amber-400/50 overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div>
+            <div id="card-flip-kicker" class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs" aria-hidden="true" focusable="false"><rect fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" x="5.5" y="3" width="13" height="18" rx="2.2"/><polygon fill="currentColor" points="12 7.8 15.2 12 12 16.2 8.8 12"/></svg>Victory Bonus</div>
+            <h3 class="font-display text-sm font-bold text-white">Pick 1 of 3 Aether Cards!</h3>
+          </div>
+          <button id="btn-close-card-flip-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+        </div>
+        <div id="card-flip-modal-body" class="p-4 space-y-3">
+          <!-- 3 Aether Cards injected dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: RELIC FORGE ==================== -->
+    <div id="relic-forge-modal" class="hidden absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rq-modal-shell w-full max-w-[660px] max-h-[92%] rounded-2xl flex flex-col overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+          <div class="min-w-0">
+            <h3 class="font-display text-sm font-bold text-amber-200 tracking-wide inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 9h16l-2.4 4.5H6.4L4 9Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 13.5 7 19.5h10l-1.5-6M9 5.5h6M12 5.5V9"/></svg>AETHER RELIC FORGE</h3>
+            <p class="text-xs text-slate-400">Transmute Salvage Dust into targeted Mechanical &amp; Classic Relic Sets</p>
+          </div>
+          <button id="btn-close-relic-forge-modal" type="button" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+        </div>
+        <div id="relic-forge-modal-body" class="flex-1 min-h-0 p-3.5 scroll-area space-y-2.5">
+          <!-- Populated dynamically by ModesUI.openRelicForgeModal -->
+        </div>
+        <div id="relic-forge-modal-footer" class="shrink-0 px-3.5 py-2.5 border-t border-slate-800 bg-slate-950/90">
+          <!-- Pinned Forge CTA injected dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: OFFLINE FRIEND DUEL ==================== -->
+    <div id="friend-duel-modal" class="hidden absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rq-modal-shell w-full max-w-[580px] max-h-[90%] rounded-2xl flex flex-col overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h3 class="font-display text-sm font-bold text-amber-200 tracking-wide inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 17.5 12 4.2l7.5 13.3H4.5Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M9.5 11.5 14.5 16.5M14.5 11.5 9.5 16.5"/></svg>OFFLINE FRIEND DUEL</h3>
+            <p class="text-xs text-slate-400">Share ARDUEL squad codes &amp; battle offline • 0 Tickets</p>
+          </div>
+          <button id="btn-close-friend-duel-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+        </div>
+        <div id="friend-duel-modal-body" class="p-4 scroll-area space-y-3">
+          <!-- Populated dynamically by ModesUI.openFriendDuelModal -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: DEV BALANCE LAB ==================== -->
+    <div id="balance-lab-modal" class="hidden absolute inset-0 z-50 bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rq-modal-shell w-full max-w-[720px] max-h-[92%] rounded-2xl flex flex-col overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h3 class="font-display text-sm font-bold text-amber-200 tracking-wide inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 3.5h6M10.5 3.5v5L5.8 17.2a2.5 2.5 0 0 0 2.2 3.6h8a2.5 2.5 0 0 0 2.2-3.6L13.5 8.5v-5"/></svg>DEV BALANCE LAB</h3>
+            <p class="text-xs text-slate-400">Headless BattleSession Simulator • Zero External Runtime</p>
+          </div>
+          <button id="btn-close-balance-lab-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+        </div>
+        <div id="balance-lab-modal-body" class="p-4 scroll-area space-y-3">
+          <!-- Populated dynamically by ModesUI.openBalanceLabModal -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: SETTINGS / SAVE TRANSFER ==================== -->
+    <div id="reset-modal" class="hidden absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rq-modal-shell w-full max-w-[500px] max-h-[92%] rounded-2xl p-5 space-y-3.5 flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between gap-2">
+          <div id="settings-dev-trigger" class="text-left select-none cursor-default">
+            <div class="flex items-center gap-2">
+              <h3 class="font-display text-sm font-bold text-amber-200 tracking-wide inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.8" cx="12" cy="12" r="3.4"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>RELIQUARY SETTINGS</h3>
+              <span id="settings-dev-badge" class="hidden px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-[9px] font-extrabold uppercase tracking-wider text-amber-200">DEV</span>
+            </div>
+            <p class="text-xs text-slate-400">Audio, Save Backup &amp; Game Utilities</p>
+          </div>
+          <button id="btn-close-reset-modal-x" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+        </div>
+
+        <div class="scroll-area space-y-3 pr-0.5">
+          <!-- Audio & Volume Controls -->
+          <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-3.5 space-y-2.5 text-left">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300 inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4.2 9.4h3.6l4.7-4v13.2l-4.7-4H4.2V9.4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.8 8.6a4.8 4.8 0 0 1 0 6.8M18.4 6.2a8 8 0 0 1 0 11.6"/></svg>Audio &amp; Volume</span>
+              <span class="text-[10px] font-bold text-slate-500">Saved Locally</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2.5">
+                <button id="btn-settings-bgm-mute" type="button" class="rq-audio-mute-btn shrink-0" title="Mute / Unmute Music" aria-label="Toggle Music Mute"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M10 17.5V6.2l9-1.8v11.2"/><circle fill="currentColor" cx="7.5" cy="17.8" r="2.6"/><circle fill="currentColor" cx="16.5" cy="15.8" r="2.6"/></svg></button>
+                <span class="text-xs font-bold text-slate-200 w-11 shrink-0">Music</span>
+                <input id="slider-settings-bgm" type="range" min="0" max="100" step="1" value="55" class="rq-volume-slider flex-1" aria-label="Music Volume" />
+                <span id="val-settings-bgm" class="text-[11px] font-extrabold text-amber-200 tabular-nums w-9 text-right shrink-0">55%</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <button id="btn-settings-sfx-mute" type="button" class="rq-audio-mute-btn shrink-0" title="Mute / Unmute Sound FX" aria-label="Toggle SFX Mute"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4.2 9.4h3.6l4.7-4v13.2l-4.7-4H4.2V9.4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.8 8.6a4.8 4.8 0 0 1 0 6.8"/></svg></button>
+                <span class="text-xs font-bold text-slate-200 w-11 shrink-0">SFX</span>
+                <input id="slider-settings-sfx" type="range" min="0" max="100" step="1" value="75" class="rq-volume-slider flex-1" aria-label="Sound FX Volume" />
+                <span id="val-settings-sfx" class="text-[11px] font-extrabold text-amber-200 tabular-nums w-9 text-right shrink-0">75%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Save Data Backup (Export / Import) Section -->
+          <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-3.5 space-y-2.5 text-left">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300 inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs" aria-hidden="true" focusable="false"><circle fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" cx="12" cy="11.2" r="7.2"/><polygon fill="currentColor" points="12 7.2 15.4 11.2 12 15.2 8.6 11.2"/></svg>Save Data Backup</span>
+              <span class="text-[10px] font-bold text-slate-500">Base64 • AR2 Checksummed</span>
+            </div>
+
+            <!-- 1-Click Export / Copy Row -->
+            <div class="grid grid-cols-3 gap-2">
+              <button id="btn-export-save-code" type="button" class="py-2 px-2 rounded-lg bg-amber-500/15 border border-amber-400/45 text-amber-200 hover:bg-amber-500/25 text-xs font-extrabold transition inline-flex items-center justify-center gap-1">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs" aria-hidden="true" focusable="false"><rect fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" x="6" y="4" width="12" height="16" rx="2"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9.2 9.5h5.6M9.2 13h5.6"/></svg>Copy Code
+              </button>
+              <button id="btn-download-save-json" type="button" class="py-2 px-2 rounded-lg bg-amber-500/15 border border-amber-400/45 text-amber-200 hover:bg-amber-500/25 text-xs font-extrabold transition inline-flex items-center justify-center gap-1">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs" aria-hidden="true" focusable="false"><circle fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" cx="12" cy="11.2" r="7.2"/><polygon fill="currentColor" points="12 7.2 15.4 11.2 12 15.2 8.6 11.2"/></svg>.JSON
+              </button>
+              <button id="btn-upload-save-json" type="button" class="py-2 px-2 rounded-lg bg-purple-500/20 border border-purple-400/50 text-purple-200 hover:bg-purple-500/30 text-xs font-extrabold transition inline-flex items-center justify-center gap-1">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.8 6.5h5.6l2 2.2h8.8v9.8a1.5 1.5 0 0 1-1.5 1.5H5.3a1.5 1.5 0 0 1-1.5-1.5V6.5Z"/></svg>Load File
+              </button>
+              <input id="input-upload-save-file" type="file" accept=".json,.txt,application/json,text/plain" class="hidden" />
+            </div>
+
+            <!-- Read-Only Export Fallback Box (revealed on Copy for iOS Safari / manual copy) -->
+            <div id="save-export-fallback-wrap" class="hidden space-y-1 rounded-lg bg-slate-900/90 border border-amber-400/35 p-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Backup Code (Tap to Select)</span>
+                <span id="save-export-length" class="text-[10px] font-mono text-slate-400"></span>
+              </div>
+              <input id="save-export-output" type="text" readonly aria-label="Exported Save Code" class="w-full rounded-md bg-slate-950 border border-slate-700/90 px-2.5 py-1.5 text-[11px] font-mono text-amber-100 focus:outline-none focus:border-sky-400" />
+            </div>
+
+            <!-- Import Save Code + Validated Load -->
+            <div class="space-y-1.5 pt-1 border-t border-slate-800/80">
+              <textarea id="save-transfer-input" rows="2" placeholder="Paste save code (AR2:..., Base64, or JSON) to restore progress" class="w-full rounded-lg bg-slate-900 border border-slate-700/90 px-3 py-2 text-xs font-mono text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-400 resize-none"></textarea>
+              <div class="flex items-center justify-between gap-2">
+                <span id="save-transfer-status" class="text-[11px] text-slate-400 truncate">Validated before overwriting local save.</span>
+                <button id="btn-import-save-code" type="button" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/55 text-emerald-200 hover:bg-emerald-500/30 text-xs font-extrabold transition inline-flex items-center gap-1">
+                  <svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v10.5M8.5 11.2 12 14.8l3.5-3.6M5 16.5v2.2a1.3 1.3 0 0 0 1.3 1.3h11.4a1.3 1.3 0 0 0 1.3-1.3v-2.2"/></svg>Load Save
+                </button>
+              </div>
+            </div>
+
+            <!-- 1-Tap Inline Import Confirmation Bar (shown only after valid Base64/JSON check) -->
+            <div id="save-import-confirm-bar" class="hidden rounded-lg bg-amber-500/12 border border-amber-400/55 p-2.5 space-y-2">
+              <div id="save-import-confirm-summary" class="text-[11px] font-bold text-amber-100 leading-snug"></div>
+              <div class="flex items-center gap-2">
+                <button id="btn-confirm-import-save" type="button" class="flex-1 py-1.5 px-3 rounded-lg bg-emerald-500/25 border border-emerald-400/70 text-emerald-100 hover:bg-emerald-500/35 text-xs font-extrabold transition">
+                  ✓ Confirm Load
+                </button>
+                <button id="btn-cancel-import-save" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-bold transition">
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Utilities & Gated Dev Tools -->
+          <div class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-toggle-haptics" class="py-2 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 hover:border-amber-400/50 text-xs font-extrabold transition inline-flex items-center justify-center gap-1.5">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs text-amber-300" aria-hidden="true" focusable="false"><rect fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" x="8.2" y="4" width="7.6" height="16" rx="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M5 8.5v7M19 8.5v7"/></svg>Haptics: ON
+              </button>
+              <button id="btn-replay-ftue" class="py-2 rounded-xl bg-amber-500/15 border border-amber-400/45 text-amber-200 hover:bg-amber-500/25 text-xs font-extrabold transition inline-flex items-center justify-center gap-1.5">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 4.5 21 9l-9 4.5L3 9l9-4.5Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.5 11v5.2c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8V11"/></svg>Starter Guide
+              </button>
+            </div>
+            <div id="settings-dev-tools" class="hidden space-y-2 pt-1 border-t border-amber-500/20">
+              <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300/80 text-left inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 3.5h6M10.5 3.5v5L5.8 17.2a2.5 2.5 0 0 0 2.2 3.6h8a2.5 2.5 0 0 0 2.2-3.6L13.5 8.5v-5"/></svg>Developer Tools</div>
+              <button id="btn-open-balance-lab" class="w-full py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/45 text-amber-200 hover:bg-amber-500/25 text-xs font-extrabold transition inline-flex items-center justify-center gap-1.5">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 3.5h6M10.5 3.5v5L5.8 17.2a2.5 2.5 0 0 0 2.2 3.6h8a2.5 2.5 0 0 0 2.2-3.6L13.5 8.5v-5"/></svg>Open Dev Balance Lab (Headless Simulator)
+              </button>
+              <button id="btn-claim-supply" class="w-full py-2.5 rounded-xl btn-aether text-xs font-extrabold inline-flex items-center justify-center gap-1.5">
+                <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 9.5 6 5.5h12l2.5 4v9a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-9Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3.5 10.5h17"/></svg>Claim Supply (+1000 Gold, +600 XP, +900 Gems)
+              </button>
+            </div>
+            <button id="btn-confirm-reset" class="w-full py-2.5 rounded-xl bg-rose-600/20 border border-rose-500/50 text-rose-300 hover:bg-rose-600/30 text-xs font-extrabold transition">
+              Reset All Progress
+            </button>
+            <button id="btn-close-reset-modal" class="w-full py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">
+              Close
+            </button>
+            <div id="settings-build-stamp" class="pt-1 text-center text-[10px] font-mono tracking-wide text-slate-500">
+              Aether Reliquary v1.8.1 • Cache v53
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== QUICK AUDIO MIXER POPOVER ==================== -->
+    <div id="audio-mixer-popover" class="hidden audio-mixer-popover" role="dialog" aria-label="Audio &amp; Volume Controls">
+      <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-amber-500/20">
+        <span class="font-display text-[11px] font-extrabold uppercase tracking-widest text-amber-200">Audio Mixer</span>
+        <button id="btn-close-audio-popover" type="button" class="w-6 h-6 rounded-md bg-[#201d1a] border border-amber-500/25 text-slate-300 hover:text-amber-200 flex items-center justify-center text-[10px] font-bold" aria-label="Close Audio Mixer">✕</button>
+      </div>
+      <div class="space-y-2.5">
+        <div class="flex items-center gap-2">
+          <button id="btn-popover-bgm-mute" type="button" class="rq-audio-mute-btn shrink-0" title="Mute / Unmute Music" aria-label="Toggle Music Mute"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M10 17.5V6.2l9-1.8v11.2"/><circle fill="currentColor" cx="7.5" cy="17.8" r="2.6"/><circle fill="currentColor" cx="16.5" cy="15.8" r="2.6"/></svg></button>
+          <span class="text-[11px] font-bold text-slate-200 w-10 shrink-0">Music</span>
+          <input id="slider-popover-bgm" type="range" min="0" max="100" step="1" value="55" class="rq-volume-slider flex-1" aria-label="Music Volume" />
+          <span id="val-popover-bgm" class="text-[11px] font-extrabold text-amber-200 tabular-nums w-8 text-right shrink-0">55%</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-popover-sfx-mute" type="button" class="rq-audio-mute-btn shrink-0" title="Mute / Unmute Sound FX" aria-label="Toggle SFX Mute"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4.2 9.4h3.6l4.7-4v13.2l-4.7-4H4.2V9.4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.8 8.6a4.8 4.8 0 0 1 0 6.8"/></svg></button>
+          <span class="text-[11px] font-bold text-slate-200 w-10 shrink-0">SFX</span>
+          <input id="slider-popover-sfx" type="range" min="0" max="100" step="1" value="75" class="rq-volume-slider flex-1" aria-label="Sound FX Volume" />
+          <span id="val-popover-sfx" class="text-[11px] font-extrabold text-amber-200 tabular-nums w-8 text-right shrink-0">75%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div id="toast-container" class="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 z-[60] w-[90%] max-w-[420px] flex flex-col items-center gap-1.5"></div>
+
+    <!-- ==================== PWA UPDATE AVAILABLE BANNER ==================== -->
+    <div id="pwa-update-banner" class="hidden pwa-update-banner" role="status" aria-live="polite">
+      <span class="text-xs font-extrabold text-amber-200 inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.4 14.4 9.6 21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4L12 2.4Z"/></svg>New Version Ready</span>
+      <button id="btn-pwa-reload" type="button" class="btn-gold px-3 py-1 rounded-lg text-[11px] font-extrabold">
+        Reload
+      </button>
+      <button id="btn-close-pwa-banner" type="button" class="w-6 h-6 rounded-md bg-slate-900/90 border border-amber-400/30 text-slate-300 hover:text-white flex items-center justify-center text-[10px] font-bold" aria-label="Dismiss update notice">✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== PORTRAIT ORIENTATION GUARD (MOBILE TOUCH ONLY) ==================== -->
+  <div id="rotate-device-overlay" class="rotate-device-overlay" role="dialog" aria-modal="true" aria-label="Rotate Device to Landscape">
+    <div class="rotate-device-card">
+      <div class="rotate-phone-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" class="w-14 h-14 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="10" width="24" height="44" rx="5" />
+          <line x1="29" y1="47" x2="35" y2="47" />
+          <path d="M50 22a16 16 0 0 1 0 20" stroke="#f2cf7e" stroke-dasharray="3 3" />
+          <polyline points="47 38 50 42 54 39" stroke="#f2cf7e" />
+        </svg>
+      </div>
+      <div class="font-display text-base font-extrabold tracking-widest text-amber-200">AETHER RELIQUARY</div>
+      <h2 class="font-display text-sm font-bold text-slate-100 mt-1">Rotate to Landscape</h2>
+      <p class="text-xs text-slate-300 leading-relaxed max-w-[260px]">
+        Aether Reliquary is crafted for widescreen 6v6 tactical battles. Turn your phone sideways for the best view.
+      </p>
+      <button id="btn-dismiss-rotate-overlay" type="button" class="btn-steel mt-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-200">
+        Continue in Portrait Anyway
+      </button>
+    </div>
+  </div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/modesData.js"></script>
+  <script defer src="js/battleEngine.js"></script>
+  <script defer src="js/economy.js"></script>
+  <script defer src="js/balanceLab.js"></script>
+  <script defer src="js/soundFx.js"></script>
+  <script defer src="js/modesUi.js"></script>
+  <script defer src="js/campaignMap.js"></script>
+  <script defer src="js/battleVfx.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <!-- Seamless lightweight pitted-obsidian & dark basalt stone grain (zero feTurbulence for 60fps iOS Safari) -->
+  <!-- Subtle dark basalt pits -->
+  <g fill="#000000" fill-opacity="0.16">
+    <rect x="4" y="6" width="2" height="1.5" rx="0.5"/>
+    <rect x="19" y="11" width="3" height="1.5" rx="0.5"/>
+    <rect x="37" y="4" width="2.5" height="2" rx="0.5"/>
+    <rect x="53" y="15" width="2" height="1.5" rx="0.5"/>
+    <rect x="11" y="25" width="3" height="2" rx="0.5"/>
+    <rect x="29" y="29" width="2" height="1.5" rx="0.5"/>
+    <rect x="46" y="24" width="2.5" height="1.5" rx="0.5"/>
+    <rect x="6" y="42" width="2.5" height="1.5" rx="0.5"/>
+    <rect x="24" y="48" width="2" height="2" rx="0.5"/>
+    <rect x="41" y="39" width="3" height="1.5" rx="0.5"/>
+    <rect x="57" y="45" width="2" height="1.5" rx="0.5"/>
+    <rect x="15" y="58" width="2.5" height="1.5" rx="0.5"/>
+    <rect x="34" y="56" width="2" height="1.5" rx="0.5"/>
+    <rect x="50" y="60" width="2.5" height="1.5" rx="0.5"/>
+  </g>
+  <!-- Subtle warm antique mineral flecks (6% opacity) -->
+  <g fill="#f2cf7e" fill-opacity="0.055">
+    <rect x="9" y="14" width="1.5" height="1.5"/>
+    <rect x="27" y="7" width="1.5" height="1"/>
+    <rect x="44" y="18" width="1.5" height="1.5"/>
+    <rect x="58" y="8" width="1" height="1.5"/>
+    <rect x="17" y="34" width="1.5" height="1"/>
+    <rect x="35" y="31" width="1" height="1.5"/>
+    <rect x="52" y="35" width="1.5" height="1.5"/>
+    <rect x="3" y="53" width="1.5" height="1"/>
+    <rect x="21" y="55" width="1" height="1.5"/>
+    <rect x="47" y="51" width="1.5" height="1"/>
+  </g>
+  <!-- Hairline chiseled stone cleavage streaks -->
+  <g stroke="#ffffff" stroke-opacity="0.028" stroke-width="0.7" stroke-linecap="round">
+    <path d="M2 18L14 15"/>
+    <path d="M32 12L48 14"/>
+    <path d="M18 44L33 41"/>
+    <path d="M44 58L60 55"/>
+  </g>
+  <g stroke="#000000" stroke-opacity="0.14" stroke-width="0.7" stroke-linecap="round">
+    <path d="M2 19L14 16"/>
+    <path d="M32 13L48 15"/>
+    <path d="M18 45L33 42"/>
+    <path d="M44 59L60 56"/>
+  </g>
+</svg>

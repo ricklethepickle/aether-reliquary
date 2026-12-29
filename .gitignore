@@ -1,0 +1,47 @@
+# Archived single-file backup
+archive/
+
+# Local-only docs, specs, scripts & agent configs (untouched on disk, excluded from public repo)
+docs/
+*.md
+!README.md
+.agent/
+.agents/
+.gemini/
+build_deploy.bat
+
+# Backups & temp files
+*.bak
+*.tmp
+*.orig
+*.rej
+*.log
+*~
+
+# OS metadata
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+*.lnk
+
+# Editor & IDE state
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local deploy / packaging outputs & external CLI binaries
+AetherReliquary_Deploy/
+dist/
+build/
+_site/
+*.zip
+tailwindcss.exe
+
+# Local caches & secrets (defensive)
+node_modules/
+.cache/
+.env
+.env.local
