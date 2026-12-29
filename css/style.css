@@ -1160,12 +1160,13 @@ html, body {
     radial-gradient(ellipse 32% 52% at 50% 52%, rgba(242, 207, 126, 0.07) 0%, transparent 72%),
     linear-gradient(180deg, #12100e 0%, #0d0c0b 48%, #14110f 100%);
   overflow: hidden;
+  overflow: clip;
 }
 
 .arena-bg::before {
   content: '';
   position: absolute;
-  inset: 12% -28% 8% -28%;
+  inset: 12% 0 8% 0;
   pointer-events: none;
   z-index: 0;
   background-image:
@@ -1615,6 +1616,18 @@ html, body {
 #battle-log-drawer {
   max-height: calc(100% - var(--battle-hud-h) - var(--battle-drawer-bottom) - 10px);
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(207, 161, 82, 0.32) transparent;
+}
+#battle-unit-inspector::-webkit-scrollbar,
+#battle-log-drawer::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+#battle-unit-inspector::-webkit-scrollbar-thumb,
+#battle-log-drawer::-webkit-scrollbar-thumb {
+  background: rgba(207, 161, 82, 0.32);
+  border-radius: 999px;
 }
 
 .unit-status-strip {
@@ -9517,18 +9530,6 @@ html, body {
   border-color: rgba(246, 216, 139, 0.85);
 }
 
-#realms-top-bar .realms-sub-btn[data-realms-sub="spire"].is-active {
-  background:
-    linear-gradient(180deg, rgba(243, 232, 255, 0.2) 0%, transparent 48%),
-    linear-gradient(180deg, #7e3fb8 0%, #50227a 56%, #31124e 100%);
-  border-color: rgba(216, 180, 254, 0.82);
-  color: #f5ecff;
-  box-shadow:
-    inset 0 1px 0 rgba(243, 232, 255, 0.4),
-    0 1px 0 var(--ink-outline),
-    0 0 12px rgba(168, 85, 247, 0.36);
-}
-
 #realms-top-bar .realms-sub-btn[data-realms-sub="worldboss"].is-active {
   background:
     linear-gradient(180deg, rgba(255, 228, 230, 0.2) 0%, transparent 48%),
@@ -12093,6 +12094,575 @@ html, body {
 
   .story-dialogue-box.rq-panel-basalt.rq-frame-bronze {
     padding: 9px 13px;
+  }
+}
+
+/* ============================================================================
+   UI REDESIGN PASS 6 (v1.8.5): BATTLE HUD, CALLOUTS, POST-BATTLE OVERLAYS
+   & FINAL SWEEP — Forged Obsidian & Antique Bronze Combat Chrome
+   ============================================================================ */
+
+/* 1. Battle Top HUD, Stage Tag, Speed 3x & Weekly Anomaly Popover */
+#battle-top-hud {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 214, 0.08) 0%, transparent 42%, rgba(0, 0, 0, 0.52) 100%),
+    linear-gradient(90deg, rgba(30, 23, 17, 0.94) 0%, rgba(16, 14, 12, 0.96) 50%, rgba(30, 23, 17, 0.94) 100%),
+    url('../assets/ui/tex_volcanic_basalt.webp') center / 256px 256px repeat;
+  border-bottom: 1.5px solid rgba(207, 161, 82, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.8),
+    0 4px 16px rgba(0, 0, 0, 0.65);
+}
+
+.battle-stage-tag {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 214, 0.14) 0%, transparent 48%),
+    linear-gradient(180deg, rgba(84, 58, 22, 0.92) 0%, rgba(34, 24, 12, 0.96) 100%);
+  border: 1px solid rgba(242, 207, 126, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.24), 0 1px 0 var(--ink-outline);
+}
+
+.btn-speed-3x {
+  background:
+    linear-gradient(180deg, rgba(255, 242, 218, 0.24) 0%, transparent 48%),
+    linear-gradient(180deg, #d96b27 0%, #9b3a12 56%, #5c2008 100%);
+  border: 1px solid rgba(254, 215, 170, 0.82);
+  color: #fff7ed;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 247, 237, 0.42),
+    inset 0 -1px 0 rgba(48, 16, 4, 0.82),
+    0 2px 0 var(--ink-outline),
+    0 4px 12px rgba(217, 107, 39, 0.36);
+}
+
+.battle-anomaly-pill {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 214, 0.14) 0%, transparent 48%),
+    linear-gradient(180deg, rgba(64, 46, 20, 0.94) 0%, rgba(24, 18, 12, 0.97) 100%);
+  border: 1px solid rgba(242, 207, 126, 0.64);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.24),
+    0 2px 0 var(--ink-outline);
+}
+
+#battle-anomaly-popover.battle-anomaly-popover {
+  background:
+    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(242, 207, 126, 0.14) 0%, transparent 66%),
+    var(--surf-panel);
+  border: 1.5px solid rgba(218, 172, 92, 0.68);
+  box-shadow:
+    inset 0 0 0 calc(var(--frame-border-w) - 1px) rgba(32, 24, 15, 0.84),
+    inset 0 1px 0 rgba(255, 248, 224, 0.22),
+    0 3px 0 var(--ink-outline),
+    0 18px 36px rgba(0, 0, 0, 0.9);
+}
+
+#battle-anomaly-popover.battle-anomaly-popover::before,
+#battle-anomaly-popover.battle-anomaly-popover::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  background: url('../assets/ui/frame_corner_forged.svg') top left / 14px 14px no-repeat;
+  pointer-events: none;
+  opacity: 0.88;
+}
+#battle-anomaly-popover.battle-anomaly-popover::before { left: 2px; }
+#battle-anomaly-popover.battle-anomaly-popover::after { right: 2px; transform: scaleX(-1); }
+
+/* 2. Turn-Order Strip Forged Bronze Portrait Plaques */
+.turn-order-chip {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 214, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #2b231b 0%, #14110e 100%);
+  border: 1px solid rgba(182, 128, 54, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.84),
+    0 1.5px 0 var(--ink-outline);
+}
+
+.turn-order-chip.is-current {
+  border-color: rgba(246, 216, 139, 0.95);
+  background:
+    linear-gradient(180deg, rgba(255, 248, 224, 0.2) 0%, transparent 48%),
+    linear-gradient(180deg, #6d4718 0%, #2d1d0c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.36),
+    0 0 10px rgba(245, 165, 42, 0.48),
+    0 1.5px 0 var(--ink-outline);
+}
+
+.turn-order-portrait {
+  background: radial-gradient(circle at 50% 45%, rgba(36, 29, 22, 0.65) 0%, rgba(10, 9, 8, 0.94) 100%);
+}
+
+/* 3. World Boss Raid HUD Forged Basalt & Bronze Plaque (Zero Height Growth) */
+#world-boss-hud {
+  background:
+    url('../assets/ui/hud_pill_filigree.svg') center center / 100% 100% no-repeat,
+    linear-gradient(135deg, rgba(38, 21, 16, 0.92) 0%, rgba(14, 12, 11, 0.96) 100%),
+    url('../assets/ui/tex_volcanic_basalt.webp') center / 256px 256px repeat;
+  border: 1.5px solid rgba(226, 174, 92, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.8),
+    0 2px 0 var(--ink-outline),
+    0 10px 26px rgba(0, 0, 0, 0.86);
+}
+
+#world-boss-hud::before {
+  background-image: url('../assets/ui/frame_corner_forged.svg');
+  background-size: 14px 14px;
+  opacity: 0.9;
+}
+
+.wb-phase-p1 {
+  background: linear-gradient(180deg, rgba(64, 48, 24, 0.88) 0%, rgba(28, 21, 12, 0.96) 100%);
+  border-color: rgba(207, 161, 82, 0.62);
+  color: #f6e1b2;
+}
+
+.wb-phase-p2 {
+  background: linear-gradient(180deg, rgba(120, 68, 16, 0.9) 0%, rgba(52, 28, 10, 0.96) 100%);
+  border-color: rgba(246, 216, 139, 0.78);
+  color: #fef3c7;
+}
+
+.wb-phase-p3 {
+  background: linear-gradient(180deg, rgba(136, 22, 46, 0.92) 0%, rgba(58, 10, 22, 0.97) 100%);
+  border-color: rgba(251, 113, 133, 0.8);
+  color: #ffe4e6;
+}
+
+.wb-dmg-pill {
+  background: var(--surf-well);
+  border: 1px solid rgba(218, 172, 92, 0.54);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.88);
+}
+
+.wb-info-pip {
+  background: linear-gradient(180deg, #32281e 0%, #16120e 100%);
+  border: 1px solid rgba(242, 207, 126, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.2), 0 1px 0 var(--ink-outline);
+}
+
+.wb-hp-track,
+.wb-rage-track,
+.battle-bar-track {
+  background: #0a0807;
+  border: 1px solid rgba(168, 126, 53, 0.42);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.92);
+}
+
+/* 4. Semi-Auto Ult Portrait Dock (Inset Bronze Bevels — Exact Dimensions Preserved) */
+.ult-dock-btn {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(44, 34, 24, 0.85) 0%, rgba(13, 11, 10, 0.98) 100%);
+  border: 1.5px solid rgba(207, 161, 82, 0.58);
+  box-shadow:
+    inset 0 0 0 2px rgba(30, 22, 14, 0.86),
+    inset 0 1px 0 rgba(255, 244, 214, 0.24),
+    0 2px 0 var(--ink-outline),
+    0 6px 14px rgba(0, 0, 0, 0.82);
+}
+
+.ult-dock-btn.is-ult-ready {
+  border-color: #f6d88b;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(128, 86, 26, 0.92) 0%, rgba(24, 17, 10, 0.98) 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(102, 64, 16, 0.72),
+    inset 0 1px 0 rgba(255, 250, 224, 0.48),
+    0 2px 0 var(--ink-outline),
+    0 0 18px rgba(245, 176, 56, 0.75);
+}
+
+.ult-dock-btn.is-pact-link {
+  border-color: #fff3c4;
+  background:
+    radial-gradient(circle at 50% 36%, rgba(154, 102, 28, 0.96) 0%, rgba(30, 20, 10, 0.98) 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(140, 92, 24, 0.78),
+    inset 0 1px 0 rgba(255, 250, 224, 0.6),
+    0 2px 0 var(--ink-outline),
+    0 0 22px rgba(246, 216, 139, 0.9);
+}
+
+.ult-dock-break-pill {
+  background:
+    linear-gradient(180deg, rgba(255, 246, 214, 0.2) 0%, transparent 48%),
+    linear-gradient(180deg, #8b5819 0%, #3d240a 100%);
+  border: 1px solid rgba(255, 236, 176, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 224, 0.4),
+    0 2px 0 var(--ink-outline),
+    0 0 16px rgba(245, 176, 56, 0.52);
+}
+
+/* Desktop Break-Window lane-2 guard when #ult-dock-break-pill lifts above the 52px Ult Dock */
+@media (min-height: 501px) {
+  #battle-arena:has(#ult-portrait-dock.is-break-window:not(.hidden)) #battle-stage.is-world-boss-stage #player-grid {
+    padding-bottom: 54px;
+  }
+}
+
+/* 5. Floating Battle Ticker, Bottom Overlay Dock & Manual Skill Plaques */
+.battle-overlay-pill,
+.battle-overlay-dock,
+#battle-floating-ticker {
+  background:
+    url('../assets/ui/hud_pill_filigree.svg') center center / 100% 100% no-repeat,
+    linear-gradient(180deg, rgba(28, 22, 17, 0.88) 0%, rgba(13, 11, 10, 0.92) 100%);
+  border-color: rgba(218, 172, 92, 0.58);
+}
+
+.battle-manual-skill-btn {
+  min-width: 108px;
+  text-align: center;
+}
+
+@media (pointer: coarse) {
+  .battle-manual-skill-btn {
+    min-height: 44px;
+  }
+}
+
+/* 6. Solid Basalt Battle Inspector, Combat Log Drawer, Status Overflow & Banners */
+.battle-inspector-card.rq-panel-basalt,
+.battle-log-card.rq-panel-basalt {
+  background:
+    radial-gradient(ellipse 90% 36% at 50% 0%, rgba(242, 207, 126, 0.12) 0%, transparent 64%),
+    var(--surf-panel);
+  border: 1.5px solid rgba(218, 172, 92, 0.64);
+  backdrop-filter: none;
+  box-shadow:
+    inset 0 0 0 calc(var(--frame-border-w) - 1px) rgba(32, 24, 15, 0.84),
+    inset 0 1px 0 rgba(255, 244, 214, 0.2),
+    0 3px 0 var(--ink-outline),
+    0 18px 42px rgba(0, 0, 0, 0.94);
+}
+
+.battle-inspector-card.rq-panel-basalt::before,
+.battle-inspector-card.rq-panel-basalt::after,
+.battle-log-card.rq-panel-basalt::before,
+.battle-log-card.rq-panel-basalt::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  background: url('../assets/ui/frame_corner_forged.svg') top left / 16px 16px no-repeat;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.9;
+}
+.battle-inspector-card.rq-panel-basalt::before,
+.battle-log-card.rq-panel-basalt::before { left: 2px; }
+.battle-inspector-card.rq-panel-basalt::after,
+.battle-log-card.rq-panel-basalt::after { right: 2px; transform: scaleX(-1); }
+
+.battle-log-row.is-neutral {
+  color: #e6dcc8;
+  border-color: rgba(168, 126, 53, 0.22);
+  background: rgba(15, 13, 11, 0.84);
+}
+.battle-log-row.is-damage {
+  color: #f6efe2;
+  border-color: rgba(182, 128, 54, 0.34);
+  background: rgba(24, 19, 15, 0.88);
+}
+.battle-log-row.is-crit {
+  color: #fde68a;
+  border-color: rgba(246, 216, 139, 0.52);
+  background: rgba(78, 52, 16, 0.36);
+}
+.battle-log-row.is-heal {
+  color: #a7f3d0;
+  border-color: rgba(52, 211, 153, 0.44);
+  background: rgba(16, 68, 48, 0.34);
+}
+.battle-log-row.is-shield {
+  color: #bae6fd;
+  border-color: rgba(56, 189, 248, 0.44);
+  background: rgba(14, 52, 74, 0.34);
+}
+.battle-log-row.is-taunt {
+  color: #fde68a;
+  border-color: rgba(246, 216, 139, 0.72);
+  background: rgba(120, 74, 18, 0.42);
+  font-weight: 800;
+}
+.battle-log-row.is-status {
+  color: #f6d88b;
+  border-color: rgba(207, 161, 82, 0.44);
+  background: rgba(56, 40, 20, 0.34);
+}
+.battle-log-row.is-boss {
+  color: #fecdd3;
+  border-color: rgba(244, 63, 94, 0.54);
+  background: rgba(92, 18, 32, 0.38);
+  font-weight: 700;
+}
+.battle-log-row.is-ko {
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.65);
+  background: rgba(74, 12, 22, 0.68);
+  font-weight: 800;
+}
+
+.battle-log-round-badge {
+  background: #0a0807;
+  border: 1px solid rgba(168, 126, 53, 0.32);
+  color: #c8b698;
+}
+
+.status-overflow-chip {
+  background: #1b1612;
+  border: 1px solid rgba(207, 161, 82, 0.58);
+  color: #f6e1b2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+.battle-skill-banner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 8px 18px;
+  border-radius: 14px;
+  text-align: center;
+  background: var(--surf-panel);
+  border: 1.5px solid rgba(207, 161, 82, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.2),
+    0 2px 0 var(--ink-outline),
+    0 14px 32px rgba(0, 0, 0, 0.88);
+}
+
+.battle-skill-banner.is-ultimate {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(245, 165, 42, 0.28) 0%, transparent 72%),
+    var(--surf-panel);
+  border-color: rgba(255, 232, 163, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 224, 0.36),
+    0 2px 0 var(--ink-outline),
+    0 0 24px rgba(245, 165, 42, 0.42),
+    0 14px 32px rgba(0, 0, 0, 0.9);
+}
+
+.battle-boss-intro-banner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(88%, 350px);
+  padding: 12px 16px;
+  border-radius: 16px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 88% 55% at 50% 0%, rgba(244, 63, 94, 0.26) 0%, transparent 70%),
+    var(--surf-panel);
+  border: 2px solid rgba(242, 184, 96, 0.84);
+  box-shadow:
+    inset 0 0 0 2px rgba(58, 16, 22, 0.72),
+    inset 0 1px 0 rgba(255, 244, 214, 0.28),
+    0 3px 0 var(--ink-outline),
+    0 0 28px rgba(244, 63, 94, 0.45),
+    0 16px 36px rgba(0, 0, 0, 0.92);
+}
+
+.battle-boss-intro-passive {
+  border-color: rgba(207, 161, 82, 0.38);
+}
+
+.combat-callout-badge {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 214, 0.14) 0%, transparent 46%),
+    linear-gradient(180deg, rgba(36, 28, 20, 0.96) 0%, rgba(14, 12, 10, 0.98) 100%);
+  border-color: rgba(218, 172, 92, 0.82);
+}
+
+.combat-callout-badge.callout-chain {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 214, 0.18) 0%, transparent 46%),
+    linear-gradient(180deg, rgba(64, 46, 20, 0.97) 0%, rgba(24, 17, 11, 0.98) 100%);
+  border-color: rgba(246, 216, 139, 0.86);
+}
+
+.combat-callout-badge.callout-overdrive {
+  background:
+    linear-gradient(180deg, rgba(255, 248, 224, 0.24) 0%, transparent 46%),
+    linear-gradient(180deg, rgba(110, 70, 18, 0.97) 0%, rgba(36, 22, 10, 0.98) 100%);
+  border-color: #fde68a;
+}
+
+.combat-callout-badge.callout-pact-resonance {
+  background:
+    linear-gradient(180deg, rgba(255, 250, 228, 0.26) 0%, transparent 46%),
+    linear-gradient(180deg, rgba(124, 80, 20, 0.98) 0%, rgba(40, 24, 10, 0.98) 100%);
+  border-color: #fff3c4;
+}
+
+.combat-callout-badge.callout-intercept {
+  background:
+    linear-gradient(180deg, rgba(255, 242, 214, 0.2) 0%, transparent 46%),
+    linear-gradient(180deg, rgba(114, 52, 14, 0.97) 0%, rgba(36, 18, 10, 0.98) 100%);
+  border-color: rgba(251, 191, 36, 0.92);
+}
+
+/* 7. Post-Battle Result Overlay, Telemetry, Relic Loot & Smart Defeat Coach */
+.rq-modal-shell.battle-result-card.is-victory {
+  background:
+    radial-gradient(ellipse 88% 42% at 50% 0%, rgba(245, 176, 56, 0.22) 0%, transparent 66%),
+    var(--surf-panel);
+  border-color: rgba(246, 216, 139, 0.8);
+}
+
+.rq-modal-shell.battle-result-card.is-defeat {
+  background:
+    radial-gradient(ellipse 88% 42% at 50% 0%, rgba(244, 63, 94, 0.2) 0%, transparent 66%),
+    var(--surf-panel);
+  border-color: rgba(226, 128, 118, 0.68);
+}
+
+.battle-result-rewards {
+  border-color: rgba(207, 161, 82, 0.36);
+}
+
+.battle-result-actions {
+  border-top: 1px solid rgba(207, 161, 82, 0.34);
+  background: linear-gradient(180deg, rgba(20, 16, 13, 0.94) 0%, rgba(10, 9, 8, 0.98) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.08);
+}
+
+.battle-telemetry-box {
+  border-color: rgba(182, 128, 54, 0.36);
+}
+
+.battle-telemetry-toggle:hover {
+  background: rgba(207, 161, 82, 0.08);
+}
+
+.battle-telemetry-row {
+  background: linear-gradient(180deg, rgba(28, 23, 19, 0.92) 0%, rgba(15, 13, 11, 0.96) 100%);
+  border: 1px solid rgba(168, 126, 53, 0.24);
+}
+
+.battle-telemetry-row.is-mvp {
+  background: linear-gradient(180deg, rgba(66, 46, 18, 0.44) 0%, rgba(22, 17, 12, 0.95) 100%);
+  border-color: rgba(246, 216, 139, 0.54);
+}
+
+.battle-telemetry-track {
+  background: #0a0807;
+  border: 1px solid rgba(168, 126, 53, 0.22);
+}
+
+.battle-inspector-portrait.rq-portrait-stage,
+.battle-telemetry-portrait.rq-portrait-stage {
+  padding: 2px;
+  border-color: rgba(207, 161, 82, 0.42);
+}
+
+.relic-loot-card {
+  background:
+    linear-gradient(180deg, rgba(30, 24, 19, 0.92) 0%, rgba(14, 12, 10, 0.97) 100%);
+}
+
+.defeat-coach-card {
+  background:
+    radial-gradient(ellipse 85% 55% at 0% 0%, rgba(245, 165, 42, 0.14) 0%, transparent 72%),
+    var(--surf-panel);
+  border: 1px solid rgba(218, 172, 92, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.78),
+    0 2px 0 var(--ink-outline);
+}
+
+.defeat-coach-icon {
+  background: linear-gradient(180deg, rgba(68, 48, 20, 0.85) 0%, rgba(24, 18, 12, 0.95) 100%);
+  border-color: rgba(242, 207, 126, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.2), 0 1px 0 var(--ink-outline);
+}
+
+/* 8. Ascension Celebration Modal Basalt & Forged Corner Finish */
+.ascension-card {
+  background:
+    radial-gradient(ellipse 84% 46% at 50% 0%, rgba(245, 176, 56, 0.24) 0%, transparent 68%),
+    var(--surf-panel);
+  border: 1.5px solid rgba(246, 216, 139, 0.82);
+  box-shadow:
+    inset 0 0 0 calc(var(--frame-border-w) - 1px) rgba(36, 26, 15, 0.82),
+    inset 0 1px 0 rgba(255, 248, 224, 0.3),
+    0 3px 0 var(--ink-outline),
+    0 22px 52px rgba(0, 0, 0, 0.94);
+}
+
+.ascension-card::before,
+.ascension-card::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  width: 18px;
+  height: 18px;
+  background: url('../assets/ui/frame_corner_forged.svg') top left / 18px 18px no-repeat;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.ascension-card::before { left: 2px; }
+.ascension-card::after { right: 2px; transform: scaleX(-1); }
+
+/* 9. Mobile-Landscape (852x393) Pass 6 Clearance & Ergonomics Guards */
+@media (max-height: 500px) {
+  /* Restore crisp vertical clearance below #battle-floating-ticker (top: 4px, ~19px tall) */
+  #combat-callout-stack {
+    top: 26px;
+    gap: 3px;
+  }
+
+  /* Compact floating Manual bottom bar with >= 44px touch targets that stay clear of lane-2 bars */
+  #battle-bottom-bar {
+    padding: 1px 8px 3px;
+  }
+
+  #battle-log-list {
+    max-height: 204px;
+  }
+
+  .battle-overlay-dock {
+    padding: 2px 5px 2px 7px;
+    gap: 6px;
+  }
+
+  #battle-action-dock .battle-manual-skill-btn {
+    min-height: 44px;
+    min-width: 92px;
+    padding: 3px 10px;
+    font-size: 11px;
+    line-height: 1.1;
+  }
+
+  /* 3-Button Post-Battle Result Rows: strictly single-row with zero wrapping or wing-endcap clipping */
+  #battle-result-overlay #result-actions {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  #battle-result-overlay #result-actions button {
+    min-height: 36px;
+    padding: 5px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  #battle-result-overlay #result-actions .rq-btn-forged-gold {
+    padding-left: 20px;
+    padding-right: 20px;
+    background-position: left 5px center, right 5px center, center, center;
+    background-size: 9px 68%, 9px 68%, 100% 100%, 100% 100%;
   }
 }
 

@@ -1940,13 +1940,9 @@
     const container = $('skill-banner-container');
     if (!container) return;
     const div = document.createElement('div');
-    div.className = `skill-banner-anim absolute left-1/2 top-1/2 px-4 py-2 rounded-2xl border shadow-2xl text-center backdrop-blur-md ${
-      isUltimate
-        ? 'bg-gradient-to-r from-amber-950/95 via-slate-900/95 to-amber-950/95 border-amber-300/80'
-        : 'bg-slate-950/85 border-slate-600/70'
-    }`;
+    div.className = `skill-banner-anim battle-skill-banner ${isUltimate ? 'is-ultimate' : 'is-basic'}`;
     div.innerHTML = `
-      <div class="text-[9px] font-extrabold uppercase tracking-widest inline-flex items-center justify-center gap-1 ${isUltimate ? 'text-amber-300' : 'text-sky-300'}">
+      <div class="text-[9px] font-extrabold uppercase tracking-widest inline-flex items-center justify-center gap-1 ${isUltimate ? 'text-amber-300' : 'text-amber-200/90'}">
         ${isUltimate ? '★ ULTIMATE UNLEASHED ★' : `${renderElementIcon(element, 'rq-icon-xs')} ${actorName}`}
       </div>
       <div class="font-display text-sm font-extrabold text-white tracking-wide">${isUltimate ? actorName + ' • ' : ''}${skillName}</div>
@@ -1963,7 +1959,7 @@
     if (!container) return;
     const div = document.createElement('div');
     div.id = 'boss-intro-banner';
-    div.className = 'boss-intro-anim absolute left-1/2 top-1/2 w-[88%] max-w-[340px] px-4 py-3 rounded-2xl border-2 border-amber-400/85 bg-gradient-to-b from-rose-950/95 via-[#1b0c18]/95 to-slate-950/95 shadow-[0_0_28px_rgba(244,63,94,0.55)] text-center backdrop-blur-md';
+    div.className = 'boss-intro-anim battle-boss-intro-banner';
     div.innerHTML = `
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/60 text-[9px] font-extrabold uppercase tracking-widest text-amber-300">
         ${renderUiIcon('crown', 'rq-icon-xs')} ${stage.label || (stage.chapter ? `Chapter ${stage.chapter}` : 'Reliquary')} Boss Encounter
@@ -1971,7 +1967,7 @@
       <div class="font-display text-base font-extrabold text-white tracking-wide mt-1 inline-flex items-center justify-center gap-1">
         ${renderElementIcon(bossUnit.element, 'rq-icon-sm')} ${bossUnit.name} <span class="text-amber-300">— ${stage.boss.title}</span>
       </div>
-      <div class="mt-1 px-2 py-1 rounded-lg bg-slate-950/75 border border-amber-400/30 text-[10px] text-rose-200 leading-snug">
+      <div class="rq-well-recessed battle-boss-intro-passive mt-1.5 px-2.5 py-1.5 rounded-lg text-[10px] text-rose-100/95 leading-snug">
         <b class="text-amber-300">${stage.boss.passiveName}:</b> ${stage.boss.passiveDesc}
       </div>
     `;

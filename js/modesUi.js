@@ -967,7 +967,7 @@
           ? `<span class="px-1.5 py-0.5 rounded bg-amber-400/25 border border-amber-300/70 text-amber-100 text-[8.5px] font-black">✦ ACTIVE</span>`
           : bothOwned
             ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 text-[8.5px] font-extrabold">READY</span>`
-            : `<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-400 text-[8.5px] font-bold">${ownedNum}/2 Owned</span>`;
+            : `<span class="rq-well-pill px-1.5 py-0.5 rounded text-amber-100/55 text-[8.5px] font-bold">${ownedNum}/2 Owned</span>`;
 
         return `
           <div class="codex-pact-card ${isActive ? 'is-active' : bothOwned ? 'is-ready' : ''} ${pact.isApexPact ? 'is-apex' : ''}">
@@ -1039,7 +1039,7 @@
         ? `<button data-claim-bond="${bond.element}" class="btn-claim-bond px-2.5 py-1 rounded-lg btn-gold text-[10px] font-extrabold animate-pulse inline-flex items-center gap-1">Claim +${renderUiIcon('gem', 'rq-icon-xs')} ${bond.milestoneGems}</button>`
         : bond.unlocked
           ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 text-[9.5px] font-extrabold">✓ +5% HP &amp; ATK</span>`
-          : `<span class="px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-400 text-[9.5px] font-bold">${bond.ownedCount}/3 Collected</span>`;
+          : `<span class="rq-well-pill px-2 py-0.5 rounded-lg text-amber-100/55 text-[9.5px] font-bold">${bond.ownedCount}/3 Collected</span>`;
 
       const trioCards = bond.creatureIds.map((cid) => {
         const c = CREATURE_MAP[cid];
@@ -1048,10 +1048,10 @@
         const awak = CREATURE_AWAKENINGS?.[cid];
         const starDisplay = owned ? `${'★'.repeat(owned.stars)}` : 'Unowned';
         return `
-          <div class="codex-guardian-card rounded-xl p-2 border ${owned ? 'border-amber-500/30' : 'border-slate-800/80'} bg-slate-950/75 flex flex-col gap-1" data-rarity="${c.rarity.toLowerCase()}">
+          <div class="codex-guardian-card rounded-xl p-2 border ${owned ? 'border-amber-500/35' : 'border-amber-500/15'} flex flex-col gap-1" data-rarity="${c.rarity.toLowerCase()}">
             <div class="codex-guardian-portrait rq-portrait-stage relative w-full aspect-square rounded-lg overflow-hidden ${owned ? (owned.stars >= 5 ? 'awakened-5star-aura' : '') : 'codex-silhouette'}" data-element="${c.element}">
               ${renderCreatureSVG(cid, owned ? owned.stars : 1, { bare: true })}
-              ${!owned ? '<span class="absolute bottom-1 inset-x-1 z-10 text-center py-0.5 rounded bg-slate-950/85 text-[7.5px] font-extrabold text-slate-400 uppercase">Unowned</span>' : ''}
+              ${!owned ? '<span class="rq-well-pill absolute bottom-1 inset-x-1 z-10 text-center py-0.5 rounded text-[7.5px] font-extrabold text-amber-100/60 uppercase">Unowned</span>' : ''}
             </div>
             <div class="leading-tight">
               <div class="text-[10px] font-extrabold ${owned ? 'text-white' : 'text-slate-500'} truncate">${c.name}</div>
@@ -1093,11 +1093,11 @@
         const rStyle = RARITY_STYLES[c.rarity] || RARITY_STYLES[RARITY.EPIC];
         const starDisplay = owned ? '★'.repeat(owned.stars) : 'Locked';
         return `
-          <div class="codex-guardian-card rounded-xl border ${owned ? 'border-amber-500/30' : 'border-slate-800/80'} bg-slate-950/75 p-1.5 flex flex-col gap-1 ${owned ? '' : 'opacity-65'}" data-rarity="${c.rarity.toLowerCase()}">
+          <div class="codex-guardian-card rounded-xl border ${owned ? 'border-amber-500/35' : 'border-amber-500/15'} p-1.5 flex flex-col gap-1 ${owned ? '' : 'opacity-65'}" data-rarity="${c.rarity.toLowerCase()}">
             <div class="codex-guardian-portrait rq-portrait-stage relative w-full aspect-square rounded-lg overflow-hidden ${owned ? '' : 'grayscale'}" data-element="${c.element}">
               ${renderCreatureSVG(c.id, owned?.stars || 1, { bare: true })}
               <span class="absolute top-1 left-1 z-10 px-1 py-0.2 rounded bg-amber-400/90 text-slate-950 text-[7px] font-extrabold">W2</span>
-              ${!owned ? '<span class="absolute bottom-1 inset-x-1 z-10 text-center py-0.5 rounded bg-slate-950/85 text-[7.5px] font-extrabold text-slate-400 uppercase">Unowned</span>' : ''}
+              ${!owned ? '<span class="rq-well-pill absolute bottom-1 inset-x-1 z-10 text-center py-0.5 rounded text-[7.5px] font-extrabold text-amber-100/60 uppercase">Unowned</span>' : ''}
             </div>
             <div class="leading-tight">
               <div class="text-[10px] font-extrabold ${owned ? 'text-white' : 'text-slate-400'} truncate inline-flex items-center gap-0.5">${renderElementIcon(c.element, 'rq-icon-xs')} <span class="truncate">${c.name}</span></div>
@@ -1128,11 +1128,11 @@
                 const rStyle = RARITY_STYLES[c.rarity] || RARITY_STYLES[RARITY.MYTHIC];
                 const starDisplay = owned ? '★'.repeat(owned.stars) : 'Apex';
                 return `
-                  <div class="codex-guardian-card rounded-xl border ${owned ? 'border-amber-400/45' : 'border-amber-500/25'} bg-slate-950/80 p-1.5 flex flex-col gap-1 ${owned ? '' : 'opacity-75'}" data-rarity="${c.rarity.toLowerCase()}">
+                  <div class="codex-guardian-card rounded-xl border ${owned ? 'border-amber-400/45' : 'border-amber-500/25'} p-1.5 flex flex-col gap-1 ${owned ? '' : 'opacity-75'}" data-rarity="${c.rarity.toLowerCase()}">
                     <div class="codex-guardian-portrait rq-portrait-stage relative w-full aspect-square rounded-lg overflow-hidden ${owned ? '' : 'grayscale'}" data-element="${c.element}">
                       ${renderCreatureSVG(c.id, owned?.stars || 5, { bare: true })}
                       <span class="codex-pact-apex-pill">APEX</span>
-                      ${!owned ? '<span class="absolute bottom-1 inset-x-1 z-10 text-center py-0.5 rounded bg-slate-950/85 text-[7.5px] font-extrabold text-slate-400 uppercase">Unowned</span>' : ''}
+                      ${!owned ? '<span class="rq-well-pill absolute bottom-1 inset-x-1 z-10 text-center py-0.5 rounded text-[7.5px] font-extrabold text-amber-100/60 uppercase">Unowned</span>' : ''}
                     </div>
                     <div class="leading-tight">
                       <div class="text-[10px] font-extrabold ${owned ? 'text-amber-200' : 'text-slate-300'} truncate inline-flex items-center gap-0.5">${renderElementIcon(c.element, 'rq-icon-xs')} <span class="truncate">${c.name}</span></div>
@@ -1338,25 +1338,25 @@
     const timeLabel = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
 
     return `
-      <div id="idle-chest-card" class="relative overflow-hidden rounded-xl border ${st.hasRedDot ? 'border-amber-400/65 bg-gradient-to-r from-[#282015] via-[#1c1813] to-[#141210] ready-chest-glow ui-sheen ui-sheen-slow' : 'rq-subcard'} px-2.5 py-1.5" title="Reliquary Yield Chest (${st.goldPerMin}g / ${st.xpPerMin}xp per min, caps at 12h)">
+      <div id="idle-chest-card" class="relative overflow-hidden rounded-xl border ${st.hasRedDot ? 'border-amber-400/65 bg-gradient-to-r from-[#282015] via-[#1c1813] to-[#141210] ready-chest-glow ui-sheen ui-sheen-slow' : 'rq-well-recessed'} px-2.5 py-1.5" title="Reliquary Yield Chest (${st.goldPerMin}g / ${st.xpPerMin}xp per min, caps at 12h)">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 min-w-0">
-            <span class="text-sm leading-none shrink-0">🎁</span>
+            <span class="inline-flex items-center text-amber-300 shrink-0">${renderUiIcon('chest', 'rq-icon-sm')}</span>
             <span class="text-[11px] font-extrabold text-amber-200 shrink-0">Yield</span>
-            <span class="px-1.5 py-[1px] rounded bg-slate-900/90 border border-slate-700 text-[9px] text-amber-200 font-bold tabular-nums shrink-0">${timeLabel}/12h</span>
-            <span class="text-[10.5px] font-bold text-slate-300 truncate tabular-nums">
-              <span class="text-amber-300">+🪙${fmtNum(st.accruedGold)}</span>
-              <span class="text-slate-600 mx-0.5">•</span>
-              <span class="text-emerald-300">+✨${fmtNum(st.accruedXp)}</span>
+            <span class="rq-well-pill px-1.5 py-[1px] rounded text-[9px] text-amber-200 font-bold tabular-nums shrink-0">${timeLabel}/12h</span>
+            <span class="text-[10.5px] font-bold text-amber-100/80 truncate tabular-nums inline-flex items-center gap-1">
+              <span class="text-amber-300 inline-flex items-center gap-0.5">+${renderUiIcon('gold', 'rq-icon-xs')}${fmtNum(st.accruedGold)}</span>
+              <span class="text-amber-200/40">•</span>
+              <span class="text-emerald-300 inline-flex items-center gap-0.5">+${renderUiIcon('xp', 'rq-icon-xs')}${fmtNum(st.accruedXp)}</span>
             </span>
           </div>
           <button id="btn-claim-idle-chest" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold shrink-0 transition ${
-            st.canClaim ? 'btn-gold btn-cta-sheen' : 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed'
+            st.canClaim ? 'btn-gold btn-cta-sheen' : 'rq-btn-disabled'
           }" ${st.canClaim ? '' : 'disabled'}>
             ${st.canClaim ? 'Claim' : 'Accruing'}
           </button>
         </div>
-        <div class="absolute bottom-0 inset-x-0 h-[2.5px] bg-slate-950/90">
+        <div class="battle-bar-track absolute bottom-0 inset-x-0 h-[3px]">
           <div class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all" style="width: ${Math.max(4, st.fillPct)}%"></div>
         </div>
       </div>
@@ -2320,10 +2320,10 @@
       const n = Math.round(Number(nextVal || 0));
       const diff = n - p;
       return `
-        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-950/80 border border-amber-400/20 text-[11px]">
-          <span class="font-bold text-slate-300">${icon} ${label}</span>
+        <div class="rq-well-recessed flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px]">
+          <span class="font-bold text-amber-100/80">${icon} ${label}</span>
           <span class="font-extrabold tabular-nums text-white">
-            <span class="text-slate-400">${fmtNum ? fmtNum(p) : p}</span>
+            <span class="text-amber-100/55">${fmtNum ? fmtNum(p) : p}</span>
             <span class="text-amber-300 mx-1">→</span>
             <span>${fmtNum ? fmtNum(n) : n}</span>
             ${diff > 0 ? `<span class="ml-1.5 text-emerald-300">+${fmtNum ? fmtNum(diff) : diff}</span>` : ''}
@@ -2350,7 +2350,7 @@
           </div>
         `
         : `
-          <div class="rounded-xl px-3 py-2 border border-amber-400/35 bg-slate-950/75 text-center text-[11px] font-bold text-amber-200 inline-flex items-center justify-center gap-1">
+          <div class="rq-well-recessed rounded-xl px-3 py-2 border border-amber-400/35 text-center text-[11px] font-bold text-amber-200 inline-flex items-center justify-center gap-1">
             ${renderUiIcon('xp', 'rq-icon-xs')} Level Cap Expanded +15 • Base Stat Multiplier Upgraded!
           </div>
         `;

@@ -1102,20 +1102,20 @@
     }
 
     const toneCls = {
-      neutral: 'text-slate-200 border-slate-800/80 bg-slate-900/65',
-      damage: 'text-slate-100 border-slate-700/70 bg-slate-900/75',
-      crit: 'text-amber-200 border-amber-400/45 bg-amber-500/12',
-      heal: 'text-emerald-200 border-emerald-400/40 bg-emerald-500/12',
-      shield: 'text-sky-200 border-sky-400/40 bg-sky-500/12',
-      taunt: 'text-amber-200 border-amber-400/65 bg-amber-500/20 font-extrabold',
-      status: 'text-purple-200 border-purple-400/35 bg-purple-500/12',
-      boss: 'text-rose-200 border-rose-400/50 bg-rose-500/15 font-bold',
-      ko: 'text-rose-300 border-rose-500/50 bg-rose-950/60 font-extrabold',
+      neutral: 'battle-log-row is-neutral',
+      damage: 'battle-log-row is-damage',
+      crit: 'battle-log-row is-crit',
+      heal: 'battle-log-row is-heal',
+      shield: 'battle-log-row is-shield',
+      taunt: 'battle-log-row is-taunt',
+      status: 'battle-log-row is-status',
+      boss: 'battle-log-row is-boss',
+      ko: 'battle-log-row is-ko',
     };
 
     listEl.innerHTML = AppState.battleLogEntries.map((entry) => `
       <div class="flex items-start gap-1.5 rounded-lg border px-2 py-1 leading-snug ${toneCls[entry.tone] || toneCls.neutral}">
-        <span class="shrink-0 px-1 py-[0.5px] rounded bg-slate-950/85 text-[9px] font-extrabold text-slate-400 tabular-nums mt-[1px]">R${entry.round}</span>
+        <span class="battle-log-round-badge shrink-0 px-1 py-[0.5px] rounded text-[9px] font-extrabold tabular-nums mt-[1px]">R${entry.round}</span>
         <span class="shrink-0 text-amber-300 leading-snug mt-[1px]">${renderIconGlyph(entry.icon, 'rq-icon-xs')}</span>
         <span class="min-w-0 flex-1 break-words">${entry.text}</span>
       </div>
@@ -1194,7 +1194,7 @@
         <div class="flex items-center justify-center gap-1.5 flex-wrap">
           ${weather ? `<span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold inline-flex items-center gap-1 ${weather.badgeClass}">${renderIconGlyph(weather.icon, 'rq-icon-xs')} ${weather.name}</span>` : ''}
           ${stage.isBoss && stage.boss ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[10px] font-extrabold inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs')} ${stage.boss.title}</span>` : ''}
-          <span class="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-[10px] font-bold text-slate-200">Squad ${activeSquadCount}/6 • PWR ${fmtNum(squadPower)}</span>
+          <span class="rq-well-pill px-2 py-0.5 rounded-full text-[10px] font-bold text-amber-100">Squad ${activeSquadCount}/6 • PWR ${fmtNum(squadPower)}</span>
         </div>
         ${renderElementQuickRefPillHTML(false)}
         ${failStreak >= 2 ? `
@@ -1203,10 +1203,10 @@
           </div>
         ` : ''}
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button id="btn-staging-browse-realms" type="button" class="py-2.5 px-3 rounded-xl bg-slate-800/95 border border-slate-700 text-xs font-extrabold text-slate-200 hover:border-amber-400/50 transition inline-flex items-center justify-center gap-1">
+          <button id="btn-staging-browse-realms" type="button" class="rq-btn-bronze py-2.5 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1">
             ${renderUiIcon('map', 'rq-icon-xs text-amber-300')} Browse Realms
           </button>
-          <button id="btn-staging-enter-stage" type="button" class="py-2.5 px-3 rounded-xl btn-gold text-xs font-extrabold inline-flex items-center justify-center gap-1" ${activeSquadCount > 0 ? '' : 'disabled'}>
+          <button id="btn-staging-enter-stage" type="button" class="rq-btn-forged-gold py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1" ${activeSquadCount > 0 ? '' : 'disabled'}>
             ${renderUiIcon('swords', 'rq-icon-xs')} Enter ${stage.id}
           </button>
         </div>
@@ -1407,7 +1407,7 @@
 
     const subThemeClasses = {
       campaign: ['bg-amber-500/25', 'border-amber-400/70', 'text-amber-200', 'shadow-sm'],
-      spire: ['bg-purple-500/25', 'border-purple-400/70', 'text-purple-200', 'shadow-sm'],
+      spire: ['bg-amber-500/25', 'border-amber-400/70', 'text-amber-200', 'shadow-sm'],
       worldboss: ['bg-rose-500/25', 'border-rose-400/70', 'text-rose-200', 'shadow-sm'],
       arena: ['bg-orange-500/25', 'border-amber-400/75', 'text-amber-100', 'shadow-sm'],
     };
@@ -2094,11 +2094,11 @@
             </div>
           ` : ''}
           <div class="pt-1 space-y-1.5">
-            <div class="w-full h-1.5 rounded-full bg-slate-900/95 border border-slate-700/80 overflow-hidden">
+            <div class="rq-well-recessed w-full h-1.5 rounded-full overflow-hidden">
               <div class="realm-entry-bar-fill h-full rounded-full bg-gradient-to-r from-amber-500 via-amber-300 to-yellow-200"></div>
             </div>
-            <div class="text-[9.5px] font-bold uppercase tracking-widest text-slate-400">
-              Entering Realm… <span class="text-slate-500">(Tap to skip)</span>
+            <div class="text-[9.5px] font-bold uppercase tracking-widest text-amber-100/65">
+              Entering Realm… <span class="text-amber-100/45">(Tap to skip)</span>
             </div>
           </div>
         </div>
@@ -2791,11 +2791,11 @@
 
     const fmtEffStat = (label, eff, base) => {
       const diff = eff - base;
-      const cls = diff > 0 ? 'text-emerald-300' : diff < 0 ? 'text-rose-300' : 'text-slate-100';
+      const cls = diff > 0 ? 'text-emerald-300' : diff < 0 ? 'text-rose-300' : 'text-amber-50';
       const arrow = diff > 0 ? '▲' : diff < 0 ? '▼' : '';
       return `
-        <div class="rounded-lg bg-slate-900/90 border border-slate-800 px-1.5 py-1 text-center">
-          <div class="text-[8px] font-bold text-slate-400 uppercase">${label}</div>
+        <div class="rq-well-recessed rounded-lg px-1.5 py-1 text-center">
+          <div class="text-[8px] font-bold text-amber-100/60 uppercase">${label}</div>
           <div class="text-[11px] font-extrabold tabular-nums ${cls}">${fmtNum(eff)}${arrow ? `<span class="text-[8px] ml-0.5">${arrow}</span>` : ''}</div>
         </div>
       `;
@@ -2866,17 +2866,17 @@
           ${statuses.map((st) => {
             const info = getStatusInspectorDetail(st, unit);
             return `
-              <div class="flex items-center justify-between gap-2 rounded-lg bg-slate-900/85 border border-slate-800/90 px-2 py-1 text-[9.5px]">
+              <div class="rq-well-recessed flex items-center justify-between gap-2 rounded-lg px-2 py-1 text-[9.5px]">
                 <div class="flex items-center gap-1.5 min-w-0">
                   <span class="px-1.5 py-0.5 rounded text-[8.5px] font-extrabold shrink-0 inline-flex items-center gap-1 ${info.badge}">${info.icon} ${info.name}</span>
-                  <span class="text-slate-300 truncate">${info.desc}</span>
+                  <span class="text-amber-50/85 truncate">${info.desc}</span>
                 </div>
                 <span class="text-[9px] font-extrabold text-amber-300 shrink-0 tabular-nums">${st.duration}t</span>
               </div>
             `;
           }).join('')}
         </div>`
-      : `<div class="text-[9.5px] text-slate-400 italic px-1">No active buffs or debuffs</div>`;
+      : `<div class="text-[9.5px] text-amber-100/55 italic px-1">No active buffs or debuffs</div>`;
 
     const teamBadge = unit.isBoss
       ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/25 border border-amber-400/60 text-amber-300 text-[8px] font-extrabold inline-flex items-center gap-0.5">${renderUiIcon('crown', 'rq-icon-2xs')} BOSS</span>`
@@ -2888,23 +2888,23 @@
     const ultDesc = template?.ultimate?.description || '';
 
     const nextMarkup = `
-      <div class="battle-inspector-card rounded-2xl border border-amber-400/45 p-2.5 space-y-2 text-left">
+      <div class="rq-panel-basalt battle-inspector-card rounded-2xl p-2.5 space-y-2 text-left">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
-            <div class="svg-box w-9 h-9 rounded-lg bg-slate-950/90 border border-slate-700/80 p-0.5 shrink-0">
-              ${renderCreatureSVG(unit.templateId, unit.stars)}
+            <div class="rq-portrait-stage battle-inspector-portrait rq-well-recessed svg-box w-9 h-9 rounded-lg overflow-hidden shrink-0" data-element="${unit.element}">
+              ${renderCreatureSVG(unit.templateId, unit.stars, { bare: true })}
             </div>
             <div class="min-w-0 leading-tight">
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${teamBadge}
                 <span class="font-display text-xs font-extrabold text-white truncate inline-flex items-center gap-1">${renderElementIcon(unit.element, 'rq-icon-xs')} ${unit.name}</span>
                 <span class="text-[9.5px] font-bold text-amber-300">Lv${unit.level}</span>
-                ${!unit.alive ? '<span class="px-1 rounded bg-slate-800 text-rose-300 text-[8px] font-extrabold">KO</span>' : ''}
+                ${!unit.alive ? '<span class="px-1 rounded bg-rose-950/90 border border-rose-500/45 text-rose-300 text-[8px] font-extrabold">KO</span>' : ''}
               </div>
-              <div class="text-[9px] text-slate-400 font-semibold">${el.name} • ${unit.role} • ${unit.row === 'FRONT' ? 'Front Row' : 'Back Row'} • ${'★'.repeat(unit.stars)}</div>
+              <div class="text-[9px] text-amber-100/65 font-semibold">${el.name} • ${unit.role} • ${unit.row === 'FRONT' ? 'Front Row' : 'Back Row'} • ${'★'.repeat(unit.stars)}</div>
             </div>
           </div>
-          <button id="btn-close-battle-inspector" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800/95 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xs font-bold shrink-0" title="Close Inspector">✕</button>
+          <button id="btn-close-battle-inspector" class="rq-modal-close rq-btn-bronze w-8 h-8 rounded-lg text-amber-200 hover:text-white flex items-center justify-center text-xs font-bold shrink-0" title="Close Inspector">✕</button>
         </div>
 
         <!-- Live HP / Shield & Rage -->
@@ -2912,9 +2912,9 @@
           <div class="space-y-0.5">
             <div class="flex items-center justify-between text-[9px] font-bold">
               <span class="text-emerald-300">HP${unit.shield > 0 ? ` <span class="text-sky-300 inline-flex items-center gap-0.5">(+${fmtNum(unit.shield)} ${renderUiIcon('shield', 'rq-icon-2xs')})</span>` : ''}</span>
-              <span class="text-slate-200 tabular-nums">${fmtNum(unit.hp)} / ${fmtNum(unit.stats.maxHp)}</span>
+              <span class="text-amber-50/90 tabular-nums">${fmtNum(unit.hp)} / ${fmtNum(unit.stats.maxHp)}</span>
             </div>
-            <div class="relative w-full h-1.5 rounded-full bg-slate-950 border border-slate-700/80 overflow-hidden">
+            <div class="battle-bar-track relative w-full h-1.5 rounded-full overflow-hidden">
               <div class="h-full bg-gradient-to-r from-emerald-400 to-emerald-600" style="width:${hpPct}%"></div>
               <div class="absolute inset-y-0 left-0 bg-sky-300/80" style="width:${shieldPct}%"></div>
             </div>
@@ -2922,9 +2922,9 @@
           <div class="space-y-0.5">
             <div class="flex items-center justify-between text-[9px] font-bold">
               <span class="text-amber-300">Rage</span>
-              <span class="text-slate-200 tabular-nums">${unit.rage} / ${maxRage}</span>
+              <span class="text-amber-50/90 tabular-nums">${unit.rage} / ${maxRage}</span>
             </div>
-            <div class="w-full h-1.5 rounded-full bg-slate-950 border border-slate-700/80 overflow-hidden">
+            <div class="battle-bar-track w-full h-1.5 rounded-full overflow-hidden">
               <div class="h-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-200" style="width:${ragePct}%"></div>
             </div>
           </div>
@@ -2935,12 +2935,12 @@
           ${fmtEffStat('ATK', effAtk, unit.stats.atk)}
           ${fmtEffStat('DEF', effDef, unit.stats.def)}
           ${fmtEffStat('SPD', effSpd, unit.stats.spd)}
-          <div class="rounded-lg bg-slate-900/90 border border-slate-800 px-1.5 py-1 text-center">
-            <div class="text-[8px] font-bold text-slate-400 uppercase">CRIT</div>
+          <div class="rq-well-recessed rounded-lg px-1.5 py-1 text-center">
+            <div class="text-[8px] font-bold text-amber-100/60 uppercase">CRIT</div>
             <div class="text-[11px] font-extrabold text-amber-200 tabular-nums">${critPct}%</div>
           </div>
-          <div class="rounded-lg bg-slate-900/90 border border-slate-800 px-1.5 py-1 text-center">
-            <div class="text-[8px] font-bold text-slate-400 uppercase">CDMG</div>
+          <div class="rq-well-recessed rounded-lg px-1.5 py-1 text-center">
+            <div class="text-[8px] font-bold text-amber-100/60 uppercase">CDMG</div>
             <div class="text-[11px] font-extrabold text-amber-200 tabular-nums">${cdmgPct}%</div>
           </div>
         </div>
@@ -2950,19 +2950,19 @@
 
         <!-- Active Statuses -->
         <div class="space-y-1">
-          <div class="text-[8.5px] font-extrabold uppercase tracking-wider text-slate-400">Active Statuses (${statuses.length})</div>
+          <div class="text-[8.5px] font-extrabold uppercase tracking-wider text-amber-200/75">Active Statuses (${statuses.length})</div>
           ${statusesHTML}
         </div>
 
         <!-- Compact Skills Preview -->
-        <div class="grid grid-cols-2 gap-1.5 pt-0.5 border-t border-slate-800/90 text-[9px]">
-          <div class="rounded-lg bg-slate-900/70 border border-slate-800/80 p-1.5">
-            <div class="font-extrabold text-sky-300 truncate">Basic: ${unit.basicSkill.name}</div>
-            ${basicDesc ? `<div class="text-slate-400 leading-tight line-clamp-2 mt-0.5">${basicDesc}</div>` : ''}
+        <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-amber-500/20 text-[9px]">
+          <div class="rq-well-recessed rounded-lg p-1.5">
+            <div class="font-extrabold text-amber-100 truncate">Basic: ${unit.basicSkill.name}</div>
+            ${basicDesc ? `<div class="text-amber-100/65 leading-tight line-clamp-2 mt-0.5">${basicDesc}</div>` : ''}
           </div>
-          <div class="rounded-lg bg-slate-900/70 border border-amber-500/25 p-1.5">
+          <div class="rq-well-recessed rounded-lg border-amber-400/35 p-1.5">
             <div class="font-extrabold text-amber-300 truncate">★ Ult: ${unit.ultimateSkill.name}</div>
-            ${ultDesc ? `<div class="text-slate-400 leading-tight line-clamp-2 mt-0.5">${ultDesc}</div>` : ''}
+            ${ultDesc ? `<div class="text-amber-100/65 leading-tight line-clamp-2 mt-0.5">${ultDesc}</div>` : ''}
           </div>
         </div>
       </div>
@@ -3026,7 +3026,7 @@
     }).join('');
 
     const overflowHTML = overflow > 0
-      ? `<span class="px-1 rounded bg-slate-800/95 border border-slate-600 text-slate-200 text-[8px] font-extrabold" title="${overflow} more status effect${overflow > 1 ? 's' : ''} (tap to inspect)">+${overflow}</span>`
+      ? `<span class="status-overflow-chip px-1 rounded text-[8px] font-extrabold" title="${overflow} more status effect${overflow > 1 ? 's' : ''} (tap to inspect)">+${overflow}</span>`
       : '';
     return chips + overflowHTML;
   }
@@ -3082,7 +3082,7 @@
         return `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-md border text-[10px] font-extrabold leading-none ${cls}" title="Squad Aura: ${info.title}">${info.short}</span>`;
       }).join('');
     } else {
-      playerHTML = `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-slate-700/70 bg-slate-900/75 text-slate-400 text-[10px] font-bold leading-none" title="Squad Synergies: 2+ same element (+10% ATK), 3+ same element (+15% ATK & +10% Max HP), 4+ distinct elements (+10% SPD)">✦ No Squad Aura</span>`;
+      playerHTML = `<span class="rq-well-pill inline-flex items-center gap-1 px-2 py-1 rounded-md text-amber-100/60 text-[10px] font-bold leading-none" title="Squad Synergies: 2+ same element (+10% ATK), 3+ same element (+15% ATK & +10% Max HP), 4+ distinct elements (+10% SPD)">✦ No Squad Aura</span>`;
     }
 
     let enemyHTML = '';
@@ -3100,7 +3100,7 @@
 
     const runBuffs = session.runBuffs || [];
     const spireBuffHTML = runBuffs.length > 0
-      ? `<span id="battle-spire-buffs-badge" class="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-purple-400/50 bg-purple-500/20 text-purple-200 text-[10px] font-extrabold leading-none" title="Active Spire Blessings: ${runBuffs.map((b) => `${b.name} (${b.description})`).join(' | ')}">${renderUiIcon('xp', 'rq-icon-xs')} ${runBuffs.length} Blessing${runBuffs.length > 1 ? 's' : ''}</span>`
+      ? `<span id="battle-spire-buffs-badge" class="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-amber-400/55 bg-amber-500/20 text-amber-200 text-[10px] font-extrabold leading-none" title="Active Spire Blessings: ${runBuffs.map((b) => `${b.name} (${b.description})`).join(' | ')}">${renderUiIcon('xp', 'rq-icon-xs')} ${runBuffs.length} Blessing${runBuffs.length > 1 ? 's' : ''}</span>`
       : '';
 
     const resolveHTML = session.resolveBuff
@@ -3108,7 +3108,7 @@
       : '';
 
     const pvpHpHTML = (session.hpMultiplier || 1) > 1
-      ? `<span id="battle-pvp-hp-badge" class="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-sky-400/55 bg-sky-500/20 text-sky-200 text-[10px] font-extrabold leading-none" title="PvP Survival Scaling: All guardians have ${session.hpMultiplier}× Max HP for tactical multi-Ult battles!">${renderUiIcon('shield', 'rq-icon-xs')} ${session.hpMultiplier}× PvP HP</span>`
+      ? `<span id="battle-pvp-hp-badge" class="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-emerald-400/55 bg-emerald-500/18 text-emerald-200 text-[10px] font-extrabold leading-none" title="PvP Survival Scaling: All guardians have ${session.hpMultiplier}× Max HP for tactical multi-Ult battles!">${renderUiIcon('shield', 'rq-icon-xs')} ${session.hpMultiplier}× PvP HP</span>`
       : '';
 
     const wbBoss = session.worldBossMode
@@ -3118,7 +3118,7 @@
       ? ((wbBoss.brokenTurns || 0) > 0 ? ` • ${renderUiIcon('spark', 'rq-icon-xs')} BROKEN!` : ` • ${renderUiIcon('spark', 'rq-icon-xs')}${wbBoss.stagger || 0}/${wbBoss.staggerMax || 100}`)
       : '';
     const wbBadgeHTML = session.worldBossMode
-      ? `<span id="battle-boss-damage-badge" class="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-sky-400/65 bg-sky-500/25 text-sky-100 text-[10px] font-extrabold leading-none tabular-nums" title="World Boss Damage & Stagger Progress">${renderUiIcon('dragon', 'rq-icon-xs')} Ph.${session.worldBossPhase || 1} • ${renderUiIcon('spark', 'rq-icon-xs')} ${fmtNum(session.getWorldBossDamage())}${wbStaggerTag}</span>`
+      ? `<span id="battle-boss-damage-badge" class="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-rose-400/60 bg-rose-500/20 text-amber-100 text-[10px] font-extrabold leading-none tabular-nums" title="World Boss Damage & Stagger Progress">${renderUiIcon('dragon', 'rq-icon-xs text-amber-300')} Ph.${session.worldBossPhase || 1} • ${renderUiIcon('spark', 'rq-icon-xs text-amber-300')} ${fmtNum(session.getWorldBossDamage())}${wbStaggerTag}</span>`
       : '';
 
     const activePacts = session.pacts?.A || [];
@@ -3201,10 +3201,10 @@
     const totalDmg = session.getWorldBossDamage();
     const statusSig = getStatusSignature(boss.statuses, false);
     const phaseCls = phaseNum >= 3
-      ? 'bg-rose-500/25 border-rose-400/70 text-rose-200'
+      ? 'wb-phase-p3'
       : phaseNum === 2
-        ? 'bg-amber-500/25 border-amber-400/65 text-amber-200'
-        : 'bg-sky-500/20 border-sky-400/55 text-sky-200';
+        ? 'wb-phase-p2'
+        : 'wb-phase-p1';
 
     const wbIntent = typeof session.getUnitIntent === 'function' ? session.getUnitIntent(boss) : null;
     const wbIntentKey = wbIntent ? `${wbIntent.kind}:${wbIntent.label}` : '';
@@ -3225,24 +3225,24 @@
             <div class="flex items-center gap-1.5 min-w-0">
               <span id="wb-hud-elem" data-el="${boss.element}" class="inline-flex items-center shrink-0" title="${el.name}">${renderElementIcon(boss.element, 'rq-icon-sm')}</span>
               <span class="font-display font-extrabold text-amber-200 truncate inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} <span class="truncate">${boss.name}</span></span>
-              <span class="text-[10px] font-bold text-slate-400 shrink-0">Lv${boss.level}</span>
-              <span id="wb-hud-phase" class="px-1.5 py-[1px] rounded border text-[9px] font-extrabold shrink-0 ${phaseCls}">Ph.${phaseNum}/3</span>
+              <span class="text-[10px] font-bold text-amber-100/65 shrink-0">Lv${boss.level}</span>
+              <span id="wb-hud-phase" class="wb-phase-pill px-1.5 py-[1px] rounded border text-[9px] font-extrabold shrink-0 ${phaseCls}">Ph.${phaseNum}/3</span>
               <span id="wb-hud-intent" data-intent-key="${wbIntentKey}" class="wb-hud-intent-pill ${wbIntentCls} ${wbIntent ? '' : 'hidden'}" title="${wbIntent?.detail || ''}">${wbIntent ? `${renderUiIcon(wbIntent.icon || 'spark', 'rq-icon-2xs')}<span>${wbIntent.label}</span>` : ''}</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <span id="wb-hud-dmg" class="px-1.5 py-[1px] rounded bg-slate-950/85 border border-amber-400/40 text-amber-200 text-[10px] font-extrabold tabular-nums inline-flex items-center gap-0.5">${renderUiIcon('spark', 'rq-icon-2xs text-amber-300')} <span id="wb-hud-dmg-val">${fmtNum(totalDmg)}</span></span>
-              <span class="w-4 h-4 rounded-full bg-slate-900 border border-amber-400/60 text-amber-200 text-[9px] font-black flex items-center justify-center">ⓘ</span>
+              <span id="wb-hud-dmg" class="wb-dmg-pill px-1.5 py-[1px] rounded text-amber-200 text-[10px] font-extrabold tabular-nums inline-flex items-center gap-0.5">${renderUiIcon('spark', 'rq-icon-2xs text-amber-300')} <span id="wb-hud-dmg-val">${fmtNum(totalDmg)}</span></span>
+              <span class="wb-info-pip w-4 h-4 rounded-full text-amber-200 text-[9px] font-black flex items-center justify-center">ⓘ</span>
             </div>
           </div>
 
           <div class="wb-hud-bars-row flex items-center gap-2">
-            <div class="wb-hp-track flex-1 relative h-[7px] rounded-full bg-slate-950 border border-slate-700/85 overflow-hidden" title="Boss HP (Infinite Trial Pool)">
+            <div class="wb-hp-track flex-1 relative h-[7px] rounded-full overflow-hidden" title="Boss HP (Infinite Trial Pool)">
               <div id="wb-hp-trail" class="hp-trail-fill" style="width:${hpPct}%"></div>
-              <div id="wb-hp-fill" class="hp-main-fill h-full bg-gradient-to-r from-sky-400 via-cyan-400 to-amber-300" style="width:${hpPct}%"></div>
+              <div id="wb-hp-fill" class="hp-main-fill h-full bg-gradient-to-r from-rose-500 via-orange-400 to-amber-300" style="width:${hpPct}%"></div>
               <div id="wb-shield-fill" class="hp-shield-fill absolute inset-y-0 left-0 bg-sky-300/85 transition-all duration-300" style="width:${shieldPct}%"></div>
             </div>
             <div id="wb-rage-wrap" class="flex items-center gap-1 shrink-0 w-[86px]" title="Boss Rage ${boss.rage}/${maxRage}">
-              <div id="wb-rage-track" class="flex-1 h-[5px] rounded-full bg-slate-950 border border-slate-800 overflow-hidden ${rageReady ? 'rage-ready' : ''}">
+              <div id="wb-rage-track" class="wb-rage-track flex-1 h-[5px] rounded-full overflow-hidden ${rageReady ? 'rage-ready' : ''}">
                 <div id="wb-rage-fill" class="h-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-200 transition-all duration-300" style="width:${ragePct}%"></div>
               </div>
               <span id="wb-rage-text" class="text-[8.5px] font-extrabold tabular-nums ${rageReady ? 'text-amber-200' : 'text-amber-400/90'}">${boss.rage}/${maxRage}</span>
@@ -3280,7 +3280,7 @@
     if (phaseEl) {
       const nextPhaseText = `Ph.${phaseNum}/3`;
       if (phaseEl.textContent !== nextPhaseText) phaseEl.textContent = nextPhaseText;
-      const nextPhaseClass = `px-1.5 py-[1px] rounded border text-[9px] font-extrabold shrink-0 ${phaseCls}`;
+      const nextPhaseClass = `wb-phase-pill px-1.5 py-[1px] rounded border text-[9px] font-extrabold shrink-0 ${phaseCls}`;
       if (phaseEl.className !== nextPhaseClass) phaseEl.className = nextPhaseClass;
     }
     const dmgValEl = $('wb-hud-dmg-val');
@@ -4147,7 +4147,7 @@
             <div class="text-[11px] text-slate-400">Rec. PWR ${fmtNum(stage.recPower)} • Rewards: ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')}${stage.rewards.gold} ${renderUiIcon('gem', 'rq-icon-xs text-sky-300')}${stage.rewards.gems}</div>
           </div>
         </div>
-        <button id="btn-start-fight" class="btn-gold px-5 py-2 rounded-xl font-extrabold text-xs tracking-wider uppercase shrink-0 inline-flex items-center gap-1" ${hasUnits ? '' : 'disabled'}>
+        <button id="btn-start-fight" class="rq-btn-forged-gold py-2 rounded-xl font-extrabold text-xs tracking-wider uppercase shrink-0 inline-flex items-center gap-1" ${hasUnits ? '' : 'disabled'}>
           ${renderUiIcon('swords', 'rq-icon-sm')} Fight
         </button>
       `;
@@ -4186,11 +4186,11 @@
           <div class="text-[11px] text-slate-400 truncate">${matchupHint}</div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button id="btn-manual-basic" class="btn-aether px-3.5 py-1.5 rounded-xl text-xs font-extrabold leading-tight">
+          <button id="btn-manual-basic" class="rq-btn-bronze battle-manual-skill-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold leading-tight">
             <div>${actor.basicSkill.name}</div>
-            <div class="text-[10px] opacity-85">+${RAGE_CONFIG.ON_ATTACK} Rage</div>
+            <div class="text-[10px] text-amber-200/80">+${RAGE_CONFIG.ON_ATTACK} Rage</div>
           </button>
-          <button id="btn-manual-ult" class="btn-gold px-3.5 py-1.5 rounded-xl text-xs font-extrabold leading-tight ${ultReady ? 'rage-ready' : ''}" ${ultReady ? '' : 'disabled'}>
+          <button id="btn-manual-ult" class="btn-gold battle-manual-skill-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold leading-tight ${ultReady ? 'rage-ready' : ''}" ${ultReady ? '' : 'disabled'}>
             <div>★ ${actor.ultimateSkill.name}</div>
             <div class="text-[10px] opacity-90">${ultReady ? 'READY!' : `${actor.rage}/${maxRage} Rage`}</div>
           </button>
@@ -4440,27 +4440,27 @@
         }
 
         return `
-          <div class="flex items-center gap-2 rounded-lg px-2 py-1 ${
-            isMvp ? 'bg-amber-500/12 border border-amber-400/45' : 'bg-slate-900/75 border border-slate-800/80'
+          <div class="battle-telemetry-row flex items-center gap-2 rounded-lg px-2 py-1 ${
+            isMvp ? 'is-mvp' : ''
           }">
-            <div class="svg-box w-7 h-7 rounded-md bg-slate-950/90 border border-slate-700/80 p-0.5 shrink-0 ${u.alive ? '' : 'opacity-45 grayscale'}">
-              ${renderCreatureSVG(u.templateId, u.stars)}
+            <div class="rq-portrait-stage battle-telemetry-portrait rq-well-recessed svg-box w-7 h-7 rounded-md overflow-hidden shrink-0 ${u.alive ? '' : 'opacity-45 grayscale'}" data-element="${u.element}">
+              ${renderCreatureSVG(u.templateId, u.stars, { bare: true })}
             </div>
             <div class="flex-1 min-w-0 space-y-0.5">
               <div class="flex items-center justify-between gap-1 text-[10px] leading-none">
                 <div class="flex items-center gap-1 min-w-0">
-                  <span class="font-bold text-slate-100 truncate inline-flex items-center gap-1">${renderElementIcon(u.element, 'rq-icon-xs')} <span class="truncate">${u.name}</span></span>
+                  <span class="font-bold text-amber-50 truncate inline-flex items-center gap-1">${renderElementIcon(u.element, 'rq-icon-xs')} <span class="truncate">${u.name}</span></span>
                   ${isMvp ? `<span class="px-1 py-[1px] rounded bg-amber-400 text-slate-950 text-[7.5px] font-black tracking-wide shrink-0 inline-flex items-center gap-0.5">${renderUiIcon('crown', 'rq-icon-xs')} MVP</span>` : ''}
                   ${!u.alive ? '<span class="text-[8px] text-rose-400 font-bold shrink-0">KO</span>' : ''}
                 </div>
-                <span class="font-extrabold tabular-nums text-slate-100 shrink-0">
-                  ${fmtNum(val)}${sharePct > 0 ? `<span class="ml-1 text-[8.5px] font-bold text-slate-400">${sharePct}%</span>` : ''}
+                <span class="font-extrabold tabular-nums text-amber-50 shrink-0">
+                  ${fmtNum(val)}${sharePct > 0 ? `<span class="ml-1 text-[8.5px] font-bold text-amber-100/60">${sharePct}%</span>` : ''}
                 </span>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-slate-950/95 overflow-hidden">
+              <div class="battle-telemetry-track w-full h-1.5 rounded-full overflow-hidden">
                 <div class="telemetry-bar-fill h-full rounded-full bg-gradient-to-r ${barGradient}" style="width:${pct}%"></div>
               </div>
-              ${subHint ? `<div class="text-[8px] font-semibold text-slate-400 leading-none truncate">${subHint}</div>` : ''}
+              ${subHint ? `<div class="text-[8px] font-semibold text-amber-100/60 leading-none truncate">${subHint}</div>` : ''}
             </div>
           </div>
         `;
@@ -4470,33 +4470,29 @@
     const isExpanded = Boolean(AppState.resultStatsExpanded);
     const mvpUnit = summary.units.find((u) => u.unitId === summary.mvpUnitId) || summary.units[0];
     const mvpTag = mvpUnit
-      ? `<span class="text-[10.5px] font-bold text-slate-300 truncate inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} MVP: <b class="text-amber-200">${mvpUnit.name}</b></span>`
+      ? `<span class="text-[10.5px] font-bold text-amber-100/80 truncate inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} MVP: <b class="text-amber-200">${mvpUnit.name}</b></span>`
       : '';
 
     container.innerHTML = `
-      <div class="rounded-xl bg-slate-950/65 border border-slate-800/95 overflow-hidden">
-        <button type="button" id="btn-toggle-battle-report" aria-expanded="${isExpanded ? 'true' : 'false'}" class="w-full px-3 py-2 flex items-center justify-between gap-2 hover:bg-slate-900/70 transition text-left">
+      <div class="rq-well-recessed battle-telemetry-box rounded-xl overflow-hidden">
+        <button type="button" id="btn-toggle-battle-report" aria-expanded="${isExpanded ? 'true' : 'false'}" class="battle-telemetry-toggle w-full px-3 py-2 flex items-center justify-between gap-2 transition text-left">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-200 shrink-0 inline-flex items-center gap-1">${renderUiIcon('telemetry', 'rq-icon-xs text-amber-300')} Telemetry</span>
             ${mvpTag}
           </div>
-          <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700/80 text-[10px] font-extrabold text-sky-300 shrink-0">
+          <span class="rq-btn-bronze px-2 py-0.5 rounded-md text-[10px] font-extrabold text-amber-200 shrink-0">
             ${isExpanded ? 'Hide ▴' : 'Details ▾'}
           </span>
         </button>
         ${isExpanded ? `
-          <div class="px-2.5 pb-2.5 pt-1 border-t border-slate-800/80 space-y-2">
+          <div class="px-2.5 pb-2.5 pt-1.5 border-t border-amber-500/20 space-y-2">
             <div class="flex items-center justify-between gap-1.5 flex-wrap">
-              <span class="text-[9.5px] font-bold text-slate-400 tabular-nums">Team Total: <b class="text-amber-200">${fmtNum(teamMetricTotal)}</b></span>
+              <span class="text-[9.5px] font-bold text-amber-100/65 tabular-nums">Team Total: <b class="text-amber-200">${fmtNum(teamMetricTotal)}</b></span>
               <div class="flex items-center gap-1">
                 ${tabs
                   .map(
                     (t) => `
-                  <button type="button" data-stats-tab="${t.id}" class="result-stats-tab-btn px-2 py-1 rounded-md text-[10px] font-extrabold border transition whitespace-nowrap ${
-                    activeTab === t.id
-                      ? 'bg-amber-400/20 border-amber-300/60 text-amber-200'
-                      : 'bg-slate-900/90 border-slate-700/80 text-slate-400 hover:text-slate-200'
-                  }">${t.label}</button>`
+                  <button type="button" data-stats-tab="${t.id}" class="result-stats-tab-btn rq-tab-forged ${activeTab === t.id ? 'is-active' : ''} px-2 py-1 rounded-md text-[10px] font-extrabold whitespace-nowrap">${t.label}</button>`
                   )
                   .join('')}
               </div>
@@ -4556,8 +4552,8 @@
       crestWrap.classList.remove('hidden');
     }
     if (resultCard) {
-      resultCard.classList.toggle('rpg-panel-gold', useVictoryTheme);
-      resultCard.classList.toggle('rpg-panel-crimson', !useVictoryTheme);
+      resultCard.classList.toggle('is-victory', useVictoryTheme);
+      resultCard.classList.toggle('is-defeat', !useVictoryTheme);
     }
 
     // -------- WORLD BOSS DAMAGE-TRIAL RESULT FLOW --------
@@ -4594,8 +4590,8 @@
         </div>
         <div class="text-center">
           <div class="text-amber-200">${renderUiIcon('trophy', 'rq-icon-sm')}</div>
-          <div class="text-xs font-extrabold text-sky-300">${fmtNum(res.bestDamage)}</div>
-          <div class="text-[9px] text-slate-400">Best Run</div>
+          <div class="text-xs font-extrabold text-amber-200">${fmtNum(res.bestDamage)}</div>
+          <div class="text-[9px] text-amber-100/60">Best Run</div>
         </div>
         ${newlyCount > 0 ? `
           <div class="col-span-3 text-[10.5px] font-extrabold text-amber-200 bg-amber-500/15 border border-amber-400/45 rounded-lg py-1 px-2">
@@ -4604,8 +4600,8 @@
         ` : ''}
       `;
       $('result-actions').innerHTML = `
-        ${res.attemptsRemaining > 0 ? '<button id="btn-res-wb-retry" class="flex-1 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">Retry Trial ↻</button>' : ''}
-        <button id="btn-res-wb-return" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold inline-flex items-center justify-center gap-1.5">${newlyCount > 0 ? `${renderUiIcon('chest', 'rq-icon-sm')} Claim Chests` : '← Realms'}</button>
+        ${res.attemptsRemaining > 0 ? '<button id="btn-res-wb-retry" class="rq-btn-bronze flex-1 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap">Retry Trial ↻</button>' : ''}
+        <button id="btn-res-wb-return" class="rq-btn-forged-gold flex-1 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap inline-flex items-center justify-center gap-1.5">${newlyCount > 0 ? `${renderUiIcon('chest', 'rq-icon-sm')} Claim Chests` : '← Realms'}</button>
       `;
       $('btn-res-wb-retry')?.addEventListener('click', () => {
         SoundFX.playUiFight();
@@ -4625,21 +4621,21 @@
       if (isVictory) SoundFX.victory(); else SoundFX.defeat();
 
       $('result-badge').className = isVictory
-        ? 'inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest uppercase bg-sky-500/25 border border-sky-400/60 text-sky-200'
+        ? 'inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest uppercase bg-amber-500/20 border border-amber-400/60 text-amber-200'
         : 'inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest uppercase bg-rose-500/20 border border-rose-400/50 text-rose-300';
       $('result-badge').innerHTML = isVictory ? `${renderUiIcon('duel', 'rq-icon-xs')} FRIEND DUEL VICTORY` : `${renderUiIcon('duel', 'rq-icon-xs')} FRIEND DUEL DEFEAT`;
       $('result-title').textContent = isVictory ? 'VICTORY' : 'DEFEAT';
       $('result-stars').innerHTML = `<span class="text-sm font-extrabold ${isVictory ? 'text-amber-300' : 'text-rose-300'}">vs ${challenge?.commander || 'Friend Squad'}</span>`;
       $('result-subtitle').textContent = `Completed in ${session.round} rounds • Offline Exhibition (0 Arena Tickets used, Rating unchanged).`;
       $('result-rewards').innerHTML = `
-        <div class="col-span-3 text-[11px] text-slate-300">
+        <div class="col-span-3 text-[11px] text-amber-100/80">
           ${alivePlayers}/${playerUnits.length} of your guardians survived • Opponent PWR: <b class="text-amber-300">${fmtNum(challenge?.power || 0)}</b>
         </div>
       `;
       $('result-actions').innerHTML = `
-        <button id="btn-res-duel-rematch" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold">Rematch ↻</button>
-        <button id="btn-res-duel-change" class="flex-1 py-2.5 rounded-xl btn-aether text-xs font-extrabold inline-flex items-center justify-center gap-1">${renderUiIcon('duel', 'rq-icon-sm')} Change Code</button>
-        <button id="btn-res-duel-arena" class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">Arena</button>
+        <button id="btn-res-duel-rematch" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold whitespace-nowrap">Rematch ↻</button>
+        <button id="btn-res-duel-change" class="flex-1 py-2.5 rounded-xl rq-btn-bronze text-xs font-extrabold whitespace-nowrap inline-flex items-center justify-center gap-1">${renderUiIcon('duel', 'rq-icon-sm text-amber-300')} Change Code</button>
+        <button id="btn-res-duel-arena" class="px-3 py-2.5 rounded-xl rq-btn-bronze text-xs font-extrabold whitespace-nowrap">Arena</button>
       `;
       $('btn-res-duel-rematch')?.addEventListener('click', () => {
         SoundFX.playUiFight();
@@ -4702,14 +4698,14 @@
             <div class="text-[9px] text-slate-400">${isFirstClear ? 'Gems + 1st' : 'Gems'}</div>
           </div>
           ${firstUnivShards > 0 ? `<div class="col-span-3 text-[10.5px] font-extrabold text-amber-200 bg-amber-500/15 border border-amber-400/35 rounded-lg py-1">${renderUiIcon('shard', 'rq-icon-xs text-amber-300')} Boss First Clear: +${firstUnivShards} Universal Shards</div>` : ''}
-          <div class="col-span-3 mt-1 pt-2 border-t border-slate-800/90 text-left">${renderRelicLootCardHTML(droppedRelic)}</div>
+          <div class="col-span-3 mt-1 pt-2 border-t border-amber-500/20 text-left">${renderRelicLootCardHTML(droppedRelic)}</div>
         `;
         const hasNextNm = AppState.selectedNightmareIndex + 1 < nmStages.length;
         $('result-actions').innerHTML = `
-          <button id="btn-res-nm-map" class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">← Realms</button>
-          <button id="btn-res-nm-rematch" class="flex-1 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">Rematch</button>
+          <button id="btn-res-nm-map" class="px-3 py-2.5 rounded-xl rq-btn-bronze text-xs font-extrabold whitespace-nowrap">← Realms</button>
+          <button id="btn-res-nm-rematch" class="flex-1 py-2.5 rounded-xl rq-btn-bronze text-xs font-extrabold whitespace-nowrap">Rematch</button>
           ${hasNextNm
-            ? '<button id="btn-res-nm-next" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold">Next →</button>'
+            ? '<button id="btn-res-nm-next" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold whitespace-nowrap">Next →</button>'
             : ''}
         `;
         $('btn-res-nm-rematch')?.addEventListener('click', () => {
@@ -4747,11 +4743,11 @@
           failStreak,
         });
         $('result-actions').innerHTML = `
-          <button id="btn-res-nm-realms" class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">← Realms</button>
-          <button id="btn-res-nm-squad" class="flex-1 py-2.5 rounded-xl btn-aether text-xs font-extrabold">Squad</button>
+          <button id="btn-res-nm-realms" class="px-3 py-2.5 rounded-xl rq-btn-bronze text-xs font-extrabold whitespace-nowrap">← Realms</button>
+          <button id="btn-res-nm-squad" class="flex-1 py-2.5 rounded-xl rq-btn-bronze text-xs font-extrabold whitespace-nowrap">Squad</button>
           ${failStreak >= 2
-            ? `<button id="btn-res-nm-retry-resolve" class="flex-1 py-2.5 rounded-xl bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 text-xs font-extrabold inline-flex items-center justify-center gap-1">${renderUiIcon('flame', 'rq-icon-xs')} Retry (+10%)</button>`
-            : '<button id="btn-res-nm-retry" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold">Retry ↻</button>'}
+            ? `<button id="btn-res-nm-retry-resolve" class="flex-1 py-2.5 rounded-xl rq-btn-emerald text-xs font-extrabold whitespace-nowrap inline-flex items-center justify-center gap-1">${renderUiIcon('flame', 'rq-icon-xs')} Retry (+10%)</button>`
+            : '<button id="btn-res-nm-retry" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold whitespace-nowrap">Retry ↻</button>'}
         `;
         $('btn-res-nm-realms')?.addEventListener('click', () => {
           SoundFX.playUiClose();
@@ -4785,7 +4781,7 @@
         const starsEarned = casualties === 0 ? 3 : casualties === 1 ? 2 : 1;
         $('result-badge').className = res.isEndless
           ? 'inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest uppercase bg-amber-500/25 border border-amber-300/70 text-amber-200'
-          : 'inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest uppercase bg-purple-500/25 border border-purple-400/60 text-purple-200';
+          : 'inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest uppercase bg-amber-500/20 border border-amber-400/60 text-amber-200';
         $('result-badge').innerHTML = res.unlockedEndlessNow
           ? `${renderUiIcon('infinity', 'rq-icon-xs')} ENDLESS MIRROR SPIRE UNLOCKED! ${renderUiIcon('infinity', 'rq-icon-xs')}`
           : res.isEndless
@@ -4801,7 +4797,7 @@
           ? `<div class="col-span-3 text-[10.5px] font-extrabold text-amber-200 bg-amber-500/15 border border-amber-400/35 rounded-lg py-1">${renderUiIcon('shard', 'rq-icon-xs text-amber-300')} Boss Bonus: +${res.universalShards} Universal Aether Shards</div>`
           : '';
         const relicHTML = res.droppedRelic
-          ? `<div class="col-span-3 mt-1 pt-2 border-t border-slate-800/90 text-left">${renderRelicLootCardHTML(res.droppedRelic)}</div>`
+          ? `<div class="col-span-3 mt-1 pt-2 border-t border-amber-500/20 text-left">${renderRelicLootCardHTML(res.droppedRelic)}</div>`
           : '';
         $('result-rewards').innerHTML = `
           <div class="text-center">
@@ -4827,10 +4823,10 @@
         const isSpireBoss = Boolean(res.floorDef?.isBoss);
         let spireFlipClaimed = !isSpireBoss;
         $('result-actions').innerHTML = `
-          ${isSpireBoss ? `<button id="btn-res-card-flip" class="flex-1 py-2.5 rounded-xl btn-gold btn-cta-sheen arena-flip-primary text-xs font-extrabold"><span class="inline-flex items-center justify-center gap-1.5"><span class="inline-flex items-center gap-1">${renderUiIcon('card', 'rq-icon-sm')} Boss Flip!</span><span class="arena-flip-free-badge">FREE</span></span></button>` : ''}
-          <button id="btn-res-spire-return" class="flex-1 py-2.5 rounded-xl ${isSpireBoss ? 'btn-steel arena-flip-gated text-xs font-bold' : 'bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200'}">Spire Hub</button>
+          ${isSpireBoss ? `<button id="btn-res-card-flip" class="flex-1 py-2.5 rounded-xl btn-gold btn-cta-sheen arena-flip-primary text-xs font-extrabold whitespace-nowrap"><span class="inline-flex items-center justify-center gap-1.5"><span class="inline-flex items-center gap-1">${renderUiIcon('card', 'rq-icon-sm')} Boss Flip!</span><span class="arena-flip-free-badge">FREE</span></span></button>` : ''}
+          <button id="btn-res-spire-return" class="flex-1 py-2.5 rounded-xl rq-btn-bronze ${isSpireBoss ? 'arena-flip-gated' : ''} text-xs font-extrabold whitespace-nowrap">Spire Hub</button>
           ${hasBlessingPick
-            ? `<button id="btn-res-spire-pick" class="flex-1 py-2.5 rounded-xl ${isSpireBoss ? 'btn-steel arena-flip-gated text-xs font-extrabold' : 'btn-arcane text-xs font-extrabold'} inline-flex items-center justify-center gap-1">${renderUiIcon('xp', 'rq-icon-sm')} Pick Blessing</button>`
+            ? `<button id="btn-res-spire-pick" class="flex-1 py-2.5 rounded-xl ${isSpireBoss ? 'rq-btn-bronze arena-flip-gated' : 'btn-gold'} text-xs font-extrabold whitespace-nowrap inline-flex items-center justify-center gap-1">${renderUiIcon('xp', 'rq-icon-sm')} Pick Blessing</button>`
             : ''}
         `;
         const syncSpireResultActions = () => {
@@ -4839,16 +4835,16 @@
           const pickBtn = $('btn-res-spire-pick');
           if (flipBtn && spireFlipClaimed) {
             flipBtn.disabled = true;
-            flipBtn.className = 'flex-1 py-2.5 rounded-xl btn-steel opacity-60 text-xs font-extrabold cursor-default';
+            flipBtn.className = 'flex-1 py-2.5 rounded-xl rq-btn-disabled text-xs font-extrabold whitespace-nowrap cursor-default';
             flipBtn.textContent = '✓ Flipped';
           }
           if (returnBtn && spireFlipClaimed) {
             returnBtn.className = hasBlessingPick
-              ? 'flex-1 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200'
-              : 'flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold';
+              ? 'flex-1 py-2.5 rounded-xl rq-btn-bronze text-xs font-extrabold whitespace-nowrap'
+              : 'flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold whitespace-nowrap';
           }
           if (pickBtn && spireFlipClaimed) {
-            pickBtn.className = 'flex-1 py-2.5 rounded-xl btn-arcane text-xs font-extrabold';
+            pickBtn.className = 'flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold whitespace-nowrap inline-flex items-center justify-center gap-1';
           }
         };
         const launchSpireBossFlip = (proceedToBlessing) => {
@@ -4903,8 +4899,8 @@
           recPower: res.floorDef?.recPower || 0,
         });
         $('result-actions').innerHTML = `
-          <button id="btn-res-spire-squad" class="flex-1 py-2.5 rounded-xl btn-aether text-xs font-extrabold">Swap Bench</button>
-          <button id="btn-res-spire-back" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold">Return to Spire</button>
+          <button id="btn-res-spire-squad" class="flex-1 py-2.5 rounded-xl rq-btn-bronze text-xs font-extrabold whitespace-nowrap">Swap Bench</button>
+          <button id="btn-res-spire-back" class="flex-1 py-2.5 rounded-xl rq-btn-forged-gold text-xs font-extrabold whitespace-nowrap">Return to Spire</button>
         `;
         $('btn-res-spire-squad').addEventListener('click', () => {
           SoundFX.playUiClose();
@@ -4975,9 +4971,9 @@
       }
       let arenaFlipClaimed = !isVictory;
       $('result-actions').innerHTML = `
-        ${isVictory ? `<button id="btn-res-card-flip" class="flex-1 py-2.5 rounded-xl btn-gold btn-cta-sheen arena-flip-primary text-xs font-extrabold"><span class="inline-flex items-center justify-center gap-1.5"><span class="inline-flex items-center gap-1">${renderUiIcon('card', 'rq-icon-sm')} Bonus Flip!</span><span class="arena-flip-free-badge">FREE</span></span></button>` : ''}
-        <button id="btn-res-arena-shop" class="flex-1 py-2.5 rounded-xl ${isVictory ? 'btn-steel arena-flip-gated text-xs font-extrabold' : 'bg-purple-500/20 border border-purple-400/50 text-purple-200 text-xs font-extrabold'} inline-flex items-center justify-center gap-1">${renderUiIcon('shop', 'rq-icon-sm')} Shop</button>
-        <button id="btn-res-arena-back" class="flex-1 py-2.5 rounded-xl ${isVictory ? 'btn-steel arena-flip-gated text-xs font-extrabold' : 'btn-gold text-xs font-extrabold'} inline-flex items-center justify-center gap-1">${renderUiIcon('swords', 'rq-icon-sm')} Arena</button>
+        ${isVictory ? `<button id="btn-res-card-flip" class="flex-1 py-2.5 rounded-xl btn-gold btn-cta-sheen arena-flip-primary text-xs font-extrabold whitespace-nowrap"><span class="inline-flex items-center justify-center gap-1.5"><span class="inline-flex items-center gap-1">${renderUiIcon('card', 'rq-icon-sm')} Bonus Flip!</span><span class="arena-flip-free-badge">FREE</span></span></button>` : ''}
+        <button id="btn-res-arena-shop" class="flex-1 py-2.5 rounded-xl rq-btn-bronze ${isVictory ? 'arena-flip-gated' : ''} text-xs font-extrabold whitespace-nowrap inline-flex items-center justify-center gap-1">${renderUiIcon('shop', 'rq-icon-sm text-amber-300')} Shop</button>
+        <button id="btn-res-arena-back" class="flex-1 py-2.5 rounded-xl ${isVictory ? 'rq-btn-bronze arena-flip-gated' : 'btn-gold'} text-xs font-extrabold whitespace-nowrap inline-flex items-center justify-center gap-1">${renderUiIcon('swords', 'rq-icon-sm')} Arena</button>
       `;
       const syncArenaResultActions = () => {
         const flipBtn = $('btn-res-card-flip');
@@ -4985,14 +4981,14 @@
         const backBtn = $('btn-res-arena-back');
         if (flipBtn && arenaFlipClaimed) {
           flipBtn.disabled = true;
-          flipBtn.className = 'flex-1 py-2.5 rounded-xl btn-steel opacity-60 text-xs font-extrabold cursor-default';
+          flipBtn.className = 'flex-1 py-2.5 rounded-xl rq-btn-disabled text-xs font-extrabold whitespace-nowrap cursor-default';
           flipBtn.textContent = '✓ Flipped';
         }
         if (shopBtn && arenaFlipClaimed) {
-          shopBtn.className = 'flex-1 py-2.5 rounded-xl bg-purple-500/20 border border-purple-400/50 text-purple-200 text-xs font-extrabold';
+          shopBtn.className = 'flex-1 py-2.5 rounded-xl rq-btn-bronze text-xs font-extrabold whitespace-nowrap inline-flex items-center justify-center gap-1';
         }
         if (backBtn && arenaFlipClaimed) {
-          backBtn.className = 'flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold';
+          backBtn.className = 'flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold whitespace-nowrap inline-flex items-center justify-center gap-1';
         }
       };
       const launchArenaBonusFlip = (proceedToShop = false) => {
@@ -5085,17 +5081,17 @@
           <div class="text-xs font-extrabold text-sky-300">+${fmtNum(totalGems)}</div>
           <div class="text-[9px] text-slate-400">${isFirstClear ? 'Gems + Bonus' : 'Gems'}</div>
         </div>
-        <div id="result-relic-drop" class="col-span-3 mt-1 pt-2 border-t border-slate-800/90 text-left">
+        <div id="result-relic-drop" class="col-span-3 mt-1 pt-2 border-t border-amber-500/20 text-left">
           ${renderRelicLootCardHTML(droppedRelic)}
         </div>
       `;
 
       const hasNext = AppState.selectedStageIndex + 1 < CAMPAIGN_STAGES.length;
       $('result-actions').innerHTML = `
-        <button id="btn-res-campaign" class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">← Realms</button>
-        <button id="btn-res-rematch" class="flex-1 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">Rematch</button>
+        <button id="btn-res-campaign" class="px-3 py-2.5 rounded-xl rq-btn-bronze text-xs font-extrabold whitespace-nowrap">← Realms</button>
+        <button id="btn-res-rematch" class="flex-1 py-2.5 rounded-xl rq-btn-bronze text-xs font-extrabold whitespace-nowrap">Rematch</button>
         ${hasNext
-          ? '<button id="btn-res-next" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold">Next Stage →</button>'
+          ? '<button id="btn-res-next" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold whitespace-nowrap">Next Stage →</button>'
           : ''}
       `;
       $('btn-res-campaign')?.addEventListener('click', () => {
@@ -5138,11 +5134,11 @@
         failStreak,
       });
       $('result-actions').innerHTML = `
-        <button id="btn-res-realms" class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">← Realms</button>
-        <button id="btn-res-squad" class="flex-1 py-2.5 rounded-xl btn-aether text-xs font-extrabold">Squad</button>
+        <button id="btn-res-realms" class="px-3 py-2.5 rounded-xl rq-btn-bronze text-xs font-extrabold whitespace-nowrap">← Realms</button>
+        <button id="btn-res-squad" class="flex-1 py-2.5 rounded-xl rq-btn-bronze text-xs font-extrabold whitespace-nowrap">Squad</button>
         ${failStreak >= 2
-          ? `<button id="btn-res-retry-resolve" class="flex-1 py-2.5 rounded-xl bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 hover:bg-emerald-500/35 text-xs font-extrabold transition inline-flex items-center justify-center gap-1">${renderUiIcon('flame', 'rq-icon-xs')} Retry (+10%)</button>`
-          : '<button id="btn-res-retry" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold">Retry ↻</button>'}
+          ? `<button id="btn-res-retry-resolve" class="flex-1 py-2.5 rounded-xl rq-btn-emerald text-xs font-extrabold whitespace-nowrap inline-flex items-center justify-center gap-1">${renderUiIcon('flame', 'rq-icon-xs')} Retry (+10%)</button>`
+          : '<button id="btn-res-retry" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold whitespace-nowrap">Retry ↻</button>'}
       `;
       $('btn-res-realms')?.addEventListener('click', () => {
         SoundFX.playUiClose();
@@ -7465,7 +7461,7 @@
     const name = getRelicName(relic.setId, relic.slot);
 
     return `
-      <div class="flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 bg-slate-900/85 border ${rStyle.border}">
+      <div class="rq-well-recessed relic-loot-card flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 border ${rStyle.border}">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="relic-slot-emblem-stage shrink-0">
             ${renderRelicSetEmblemHTML(relic.setId, 'relic-emblem-md')}
@@ -8024,12 +8020,12 @@
         btn.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-950 inline-block"></span> SEMI';
         btn.title = 'Semi-Auto: Basics auto-play, tap glowing portraits to fire Ultimates in combo order';
       } else if (AppState.autoMode === 'auto') {
-        btn.className = 'btn-emerald px-2.5 py-1 rounded-lg text-xs font-extrabold tracking-wide flex items-center gap-1.5';
-        btn.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-100 inline-block"></span> AUTO';
+        btn.className = 'rq-btn-emerald px-2.5 py-1 rounded-lg text-xs font-extrabold tracking-wide flex items-center gap-1.5';
+        btn.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-200 inline-block"></span> AUTO';
         btn.title = 'Full Auto: Basics and Ultimates auto-play';
       } else {
-        btn.className = 'btn-steel px-2.5 py-1 rounded-lg text-xs font-extrabold tracking-wide flex items-center gap-1.5 text-slate-300';
-        btn.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-500 inline-block"></span> MANUAL';
+        btn.className = 'rq-btn-bronze px-2.5 py-1 rounded-lg text-xs font-extrabold tracking-wide flex items-center gap-1.5 text-amber-100';
+        btn.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400/80 inline-block"></span> MANUAL';
         btn.title = 'Manual: Pause on every player turn';
       }
     };
@@ -8110,7 +8106,7 @@
       pop.innerHTML = `
         <div class="battle-anomaly-pop-head">
           <span class="battle-anomaly-pop-title">${renderUiIcon(anomaly.icon || 'spark', 'rq-icon-xs text-amber-300')} ${anomaly.name}</span>
-          <button type="button" id="btn-close-battle-anomaly-pop" class="battle-anomaly-pop-close" aria-label="Close">✕</button>
+          <button type="button" id="btn-close-battle-anomaly-pop" class="battle-anomaly-pop-close rq-btn-bronze" aria-label="Close">✕</button>
         </div>
         <div class="battle-anomaly-pop-kicker">Weekly Reliquary Boon (Your Squad)</div>
         <p class="battle-anomaly-pop-desc">${anomaly.description}</p>
