@@ -418,6 +418,19 @@
     $('badge-codex')?.classList.toggle('hidden', !dots.codex);
     $('badge-dailies')?.classList.toggle('hidden', !dots.dailies);
 
+    const minForgeRecipe = economy.getRelicForgeRecipe
+      ? economy.getRelicForgeRecipe(RARITY.EPIC, false)
+      : { dust: 60, gold: 450 };
+    const relicDustVal = Math.max(0, Math.floor(Number(economy.state.relicDust || 0)));
+    const canForgeRelic = relicDustVal >= (minForgeRecipe?.dust || 60) && gold >= (minForgeRecipe?.gold || 450);
+    $('badge-forge')?.classList.toggle('hidden', !canForgeRelic);
+    const navForgeBtn = $('nav-btn-forge');
+    if (navForgeBtn) {
+      navForgeBtn.title = canForgeRelic
+        ? `Aether Relic Forge (${fmtNum(relicDustVal)} Dust — Ready to Forge!)`
+        : `Aether Relic Forge (${fmtNum(relicDustVal)} / ${minForgeRecipe?.dust || 60} Dust)`;
+    }
+
     const ftue = economy.getFtueStatus();
     const utilityAlertCount =
       (dots.dailiesCount || 0) +
@@ -1296,7 +1309,7 @@
       triggerEnterAnim($(`view-${tabName}`), 'ui-view-enter');
     }
 
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
+    document.querySelectorAll('.nav-btn[data-tab]').forEach((btn) => {
       const active = btn.dataset.tab === tabName;
       btn.classList.toggle('is-active-tab', active);
       btn.classList.toggle('text-slate-400', !active);
@@ -7826,8 +7839,8 @@
   // ========================================================================
 
   function wireGlobalHandlers() {
-    // Bottom Nav Tabs
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
+    // Left Nav Tabs (exclude direct-action plaques like #nav-btn-forge)
+    document.querySelectorAll('.nav-btn[data-tab]').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
@@ -8387,8 +8400,8 @@
       }
     });
 
-    // Relic Forge Modal Open & Close
-    $('btn-open-relic-forge')?.addEventListener('click', () => {
+    // Relic Forge Modal Open & Close (shared by #nav-btn-forge rail plaque and #btn-open-relic-forge drawer tile)
+    const openRelicForgeFromChrome = () => {
       SoundFX.playUiTab();
       setUtilityDrawerOpen(false);
       ModesUI?.openRelicForgeModal(getModesUiContext(), {
@@ -8397,7 +8410,9 @@
           if (AppState.activeTab === 'squad') renderSquadScreen();
         },
       });
-    });
+    };
+    $('nav-btn-forge')?.addEventListener('click', openRelicForgeFromChrome);
+    $('btn-open-relic-forge')?.addEventListener('click', openRelicForgeFromChrome);
     $('btn-close-relic-forge-modal')?.addEventListener('click', () => {
       SoundFX.playUiClose();
       ModesUI?.closeRelicForgeModal();

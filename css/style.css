@@ -128,23 +128,6 @@ html, body {
     border-radius: 0;
     box-shadow: none;
   }
-
-  #nav-rail {
-    width: calc(62px + env(safe-area-inset-left, 0px));
-    padding-left: calc(6px + env(safe-area-inset-left, 0px));
-    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-  }
-
-  #app-workspace {
-    padding-right: env(safe-area-inset-right, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-
-  #app-shell.is-battle-fullscreen #app-workspace {
-    padding-left: env(safe-area-inset-left, 0px);
-    padding-right: env(safe-area-inset-right, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
 }
 
 /* Full-Screen Battle Immersion: hide global header and left nav rail so #view-battle owns 100% viewport */
@@ -642,19 +625,17 @@ html, body {
   width: 100%;
   display: flex;
   justify-content: center;
-  margin-top: -6px;
-  margin-bottom: -4px;
+  margin-top: -2px;
+  margin-bottom: 0;
 }
 
 .rpg-crest-img {
-  height: 76px;
+  height: 64px;
   width: auto;
-  max-width: 88%;
+  max-width: 82%;
   object-fit: contain;
-  mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 50%, #000 54%, transparent 96%);
-  mask-image: radial-gradient(ellipse 78% 72% at 50% 50%, #000 54%, transparent 96%);
-  filter: contrast(1.42) brightness(0.92) saturate(1.06);
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
 }
 
 /* Workspace Right of Rail */
@@ -3064,12 +3045,12 @@ html, body {
   }
 
   #nav-rail {
-    padding-top: 6px;
-    gap: 4px;
+    padding-top: 10px;
+    gap: 5px;
   }
   #nav-rail .nav-btn {
     min-width: 44px;
-    min-height: 44px;
+    min-height: 46px;
     padding-top: 4px;
     padding-bottom: 4px;
   }
@@ -3309,6 +3290,9 @@ html, body {
   }
   #battle-result-overlay .rpg-crest-wrap {
     max-height: 44px;
+  }
+  #battle-result-overlay .rpg-crest-img {
+    height: 42px;
   }
   #battle-result-overlay #result-title {
     font-size: 1.25rem;
@@ -12663,6 +12647,91 @@ html, body {
     padding-right: 20px;
     background-position: left 5px center, right 5px center, center, center;
     background-size: 9px 68%, 9px 68%, 100% 100%, 100% 100%;
+  }
+}
+
+/* ============================================================================
+   v1.8.6 MOBILE & CREST POLISH: FORGE RAIL INDICATOR DOT & CORNER CLEARANCE
+   ============================================================================ */
+.nav-forge-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #fbbf24;
+  border: 1.5px solid #090807;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+  pointer-events: none;
+}
+
+.nav-forge-dot.hidden {
+  display: none;
+}
+
+#nav-rail #nav-btn-forge:hover {
+  color: #fde68a;
+}
+
+/* Mobile-Landscape Safe-Area Gutters, Curved Corner Clearance & Dynamic Island Protection
+   Placed at end of stylesheet so it cleanly overrides earlier base rules without !important */
+@media (pointer: coarse), (max-height: 560px), (max-width: 1024px) {
+  :root {
+    --safe-l: max(12px, env(safe-area-inset-left, 0px));
+    --safe-r: max(12px, env(safe-area-inset-right, 0px));
+  }
+
+  #nav-rail {
+    width: calc(56px + var(--safe-l));
+    padding-top: 10px;
+    padding-left: calc(var(--safe-l) + 2px);
+    padding-right: 6px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  }
+
+  #nav-rail::before,
+  #nav-rail::after {
+    left: calc(50% + (var(--safe-l) - 4px) / 2);
+  }
+
+  #nav-rail::before {
+    top: 6px;
+  }
+
+  #nav-rail::after {
+    bottom: max(10px, calc(env(safe-area-inset-bottom, 0px) + 4px));
+  }
+
+  #app-workspace {
+    padding-right: var(--safe-r);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  #app-shell.is-battle-fullscreen #app-workspace {
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Keep slide-over Utility Drawer & Audio Mixer clear of iPhone Dynamic Island + right bezel */
+  #utility-drawer.rq-panel-basalt {
+    width: calc(min(330px, 46vw) + max(8px, env(safe-area-inset-right, 0px)));
+    padding-right: max(8px, calc(env(safe-area-inset-right, 0px) + 6px));
+  }
+
+  #utility-drawer.rq-panel-basalt > .scroll-area {
+    padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  }
+
+  #audio-mixer-popover.audio-mixer-popover {
+    right: calc(12px + max(0px, env(safe-area-inset-right, 0px)));
+    max-width: calc(100% - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  }
+
+  #battle-log-drawer,
+  #battle-unit-inspector {
+    max-width: calc(100% - 20px);
   }
 }
 
