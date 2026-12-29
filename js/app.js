@@ -246,14 +246,14 @@
 
   function showToast(message, tone = 'info') {
     const container = $('toast-container');
-    const colors = {
-      info: 'bg-slate-900/95 border-sky-400/50 text-sky-100',
-      success: 'bg-emerald-950/95 border-emerald-400/60 text-emerald-200',
-      warn: 'bg-amber-950/95 border-amber-400/60 text-amber-200',
-      error: 'bg-rose-950/95 border-rose-400/60 text-rose-200',
+    const tones = {
+      info: 'rq-toast-info',
+      success: 'rq-toast-success',
+      warn: 'rq-toast-warn',
+      error: 'rq-toast-error',
     };
     const el = document.createElement('div');
-    el.className = `px-3.5 py-2 rounded-xl border text-xs font-bold shadow-xl backdrop-blur-md transition-all duration-300 opacity-0 translate-y-[-6px] ${colors[tone] || colors.info}`;
+    el.className = `rq-toast px-3.5 py-2 rounded-xl border text-xs font-bold shadow-xl transition-all duration-300 opacity-0 translate-y-[-6px] ${tones[tone] || tones.info}`;
     el.textContent = message;
     container.appendChild(el);
     requestAnimationFrame(() => {
@@ -318,13 +318,13 @@
     }
 
     if (items.length === 0) {
-      container.innerHTML = `<div class="text-[11px] text-slate-400">All claimable rewards collected.</div>`;
+      container.innerHTML = `<div class="text-[11px] text-amber-100/55">All claimable rewards collected.</div>`;
       return;
     }
 
     container.innerHTML = items.map((it) => `
-      <button type="button" data-utility-jump="${it.action}" class="btn-utility-jump w-full px-2.5 py-2 rounded-lg bg-slate-950/80 border border-slate-800 hover:border-amber-400/50 flex items-center justify-between gap-2 text-left transition">
-        <span class="text-[11px] font-bold text-slate-100 truncate inline-flex items-center gap-1.5">${renderUiIcon(it.icon, 'rq-icon-sm text-amber-300')} <span class="truncate">${it.label}</span></span>
+      <button type="button" data-utility-jump="${it.action}" class="btn-utility-jump utility-jump-row w-full px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 text-left transition">
+        <span class="text-[11px] font-bold text-amber-50 truncate inline-flex items-center gap-1.5">${renderUiIcon(it.icon, 'rq-icon-sm text-amber-300')} <span class="truncate">${it.label}</span></span>
         <span class="text-[10px] font-extrabold text-amber-300 shrink-0">Go →</span>
       </button>
     `).join('');
@@ -860,7 +860,7 @@
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button id="btn-ftue-graduate" class="px-2.5 py-1 rounded-lg btn-gold text-[10px] font-extrabold animate-pulse inline-flex items-center gap-1">Claim ${renderUiIcon('chest', 'rq-icon-xs')}</button>
-            <button id="btn-ftue-skip" class="px-1.5 py-1 rounded-lg bg-slate-800/80 text-slate-400 hover:text-slate-200 text-[9.5px] font-bold" title="Dismiss Guide">✕</button>
+            <button id="btn-ftue-skip" class="rq-btn-bronze px-1.5 py-1 rounded-lg text-[9.5px] font-bold" title="Dismiss Guide">✕</button>
           </div>
         </div>
       `;
@@ -876,8 +876,8 @@
             <div class="text-[10.5px] font-extrabold text-white truncate">${step.title} <span class="font-normal text-slate-300">• ${step.hint}</span></div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button id="btn-ftue-go" data-ftue-action="${step.action}" class="px-2.5 py-1 rounded-lg btn-aether text-[10px] font-extrabold">${step.cta}</button>
-            <button id="btn-ftue-skip" class="px-1.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-400 hover:text-slate-200 text-[9px] font-bold" title="Skip Tutorial">Skip</button>
+            <button id="btn-ftue-go" data-ftue-action="${step.action}" class="px-2.5 py-1 rounded-lg btn-gold text-[10px] font-extrabold">${step.cta}</button>
+            <button id="btn-ftue-skip" class="rq-btn-bronze px-1.5 py-1 rounded-lg text-[9px] font-bold" title="Skip Tutorial">Skip</button>
           </div>
         </div>
       `;
@@ -886,12 +886,12 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-300">🎓 Starter Guide (4/4 Done)</span>
+              <span class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-300 inline-flex items-center gap-1">${renderUiIcon('guide', 'rq-icon-xs')} Starter Guide (4/4 Done)</span>
               <div class="flex items-center gap-1">${dotsHTML}</div>
             </div>
-            <div class="text-[10.5px] font-bold text-slate-200 truncate">All 4 tutorial milestones mastered — ready for Spire, Boss &amp; Arena!</div>
+            <div class="text-[10.5px] font-bold text-amber-100/80 truncate">All 4 tutorial milestones mastered — ready for Spire, Boss &amp; Arena!</div>
           </div>
-          <button id="btn-ftue-skip" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 hover:text-white text-[10px] font-extrabold">Dismiss</button>
+          <button id="btn-ftue-skip" class="rq-btn-bronze shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-extrabold">Dismiss</button>
         </div>
       `;
     }
@@ -6556,12 +6556,12 @@
               ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[9px] font-extrabold">+50 Univ. Shards</span>'
               : `<span class="px-1.5 py-0.5 rounded bg-purple-500/20 border border-purple-400/50 text-purple-200 text-[9px] font-extrabold">Owned ${owned.stars}★ • +50 Shards</span>`;
           return `
-            <button type="button" data-select-mythic="${m.id}" class="btn-pick-mythic-selector rq-subcard w-full text-left rounded-2xl p-2.5 hover:border-amber-300/75 transition flex items-center gap-2.5 shadow">
-              <div class="svg-box w-12 h-12 shrink-0">${renderCreatureSVG(m.id, 5)}</div>
+            <button type="button" data-select-mythic="${m.id}" class="btn-pick-mythic-selector mythic-selector-row w-full text-left rounded-2xl p-2.5 transition flex items-center gap-2.5 shadow">
+              <div class="rq-portrait-stage mythic-selector-portrait svg-box w-12 h-12 rounded-xl overflow-hidden shrink-0" data-element="${m.element}">${renderCreatureSVG(m.id, 5, { bare: true })}</div>
               <div class="min-w-0 flex-1 space-y-0.5">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-xs font-extrabold text-amber-200 inline-flex items-center gap-1">${renderElementIcon(m.element, 'rq-icon-xs')} ${m.name}</span>
-                  <span class="text-[9px] font-bold text-slate-400">${m.role}</span>
+                  <span class="text-[9px] font-bold text-amber-100/60">${m.role}</span>
                 </div>
                 <div class="text-[10px] text-slate-300 truncate">${m.ultimate?.name || 'Ultimate'}: ${m.ultimate?.description || ''}</div>
                 <div class="pt-0.5">${statusBadge}</div>
@@ -6604,25 +6604,30 @@
         : `${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} All Pull Milestones Claimed!`;
 
     container.innerHTML = `
-      <div class="flex items-center justify-between text-[10px] font-bold">
-        <span class="text-sky-300 uppercase tracking-wider">Pull Milestone Track</span>
-        <span class="text-amber-200 font-extrabold">${ms.totalPulls} / ${ms.maxPulls} • <span class="text-slate-300 font-semibold">${nextHint}</span></span>
+      <div class="flex items-center justify-between gap-2 text-[10px] font-bold">
+        <span class="text-amber-300 uppercase tracking-wider shrink-0">Pull Milestones</span>
+        <span class="text-amber-200 font-extrabold truncate">${ms.totalPulls} / ${ms.maxPulls} • <span class="text-amber-100/70 font-semibold">${nextHint}</span></span>
       </div>
-      <div class="w-full h-1.5 rounded-full bg-slate-900/95 border border-slate-700/70 overflow-hidden">
-        <div class="h-full bg-gradient-to-r from-sky-400 via-purple-400 to-amber-300 transition-all duration-300" style="width:${ms.pct}%"></div>
+      <div class="summon-pity-track w-full h-2 rounded-full overflow-hidden">
+        <div class="summon-pity-fill h-full transition-all duration-300" style="width:${ms.pct}%"></div>
       </div>
-      <div class="grid grid-cols-5 gap-1">
+      <div class="summon-milestones-grid grid grid-cols-5 gap-1">
         ${ms.milestones.map((m) => {
           const stateCls = m.claimed
-            ? 'border-emerald-500/40 bg-emerald-950/35 text-emerald-300 opacity-80'
+            ? 'is-claimed'
             : m.canClaim
-              ? 'border-amber-300 bg-gradient-to-b from-amber-500/30 to-purple-900/60 text-amber-100 ring-1 ring-amber-300/80 animate-pulse cursor-pointer'
-              : 'border-slate-800 bg-slate-950/75 text-slate-400';
+              ? 'is-claimable animate-pulse cursor-pointer'
+              : 'is-locked';
+          const shortLbl = m.claimed
+            ? 'Done'
+            : m.canClaim
+              ? 'Claim!'
+              : m.label.replace('Univ. ', '');
           return `
-            <button type="button" data-pull-milestone="${m.id}" class="btn-pull-milestone rounded-xl border px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-center transition ${stateCls}" ${m.canClaim ? '' : 'disabled'} title="${m.pullsRequired} Pulls: ${m.label}">
+            <button type="button" data-pull-milestone="${m.id}" class="btn-pull-milestone summon-milestone-tile rounded-xl border px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-center transition min-w-0 ${stateCls}" ${m.canClaim ? '' : 'disabled'} title="${m.pullsRequired} Pulls: ${m.label}">
               <span class="text-xs leading-none">${m.claimed ? '✓' : renderIconGlyph(m.icon, 'rq-icon-sm text-amber-300')}</span>
-              <span class="text-[8.5px] font-extrabold leading-none">${m.pullsRequired}×</span>
-              <span class="text-[7.5px] font-bold leading-tight truncate w-full">${m.claimed ? 'Done' : m.canClaim ? 'Claim!' : m.label.replace('Univ. ', '')}</span>
+              <span class="text-[8.5px] font-extrabold leading-none tabular-nums">${m.pullsRequired}×</span>
+              <span class="summon-milestone-label w-full">${shortLbl}</span>
             </button>
           `;
         }).join('')}
@@ -6657,14 +6662,11 @@
     const activeBanner = AppState.summonBannerTab === 'apex' ? 'apex' : 'standard';
     const isApexTab = activeBanner === 'apex';
 
-    // Update Banner Tab Pills
+    // Update Banner Tab Pills (Forged Bronze Tabs)
     document.querySelectorAll('.summon-banner-tab').forEach((btn) => {
       const active = btn.dataset.summonBanner === activeBanner;
-      btn.classList.toggle('bg-amber-500/20', active);
-      btn.classList.toggle('border-amber-400/50', active);
-      btn.classList.toggle('text-amber-200', active);
-      btn.classList.toggle('border-transparent', !active);
-      btn.classList.toggle('text-slate-400', !active);
+      btn.classList.toggle('is-active', active);
+      btn.classList.toggle('is-nightmare', active && btn.dataset.summonBanner === 'apex');
     });
 
     $('summon-standard-banner')?.classList.toggle('hidden', isApexTab);
@@ -6681,11 +6683,7 @@
       btn.classList.toggle('opacity-40', isApexTab && isWishlistBtn);
       btn.disabled = Boolean(isApexTab && isWishlistBtn);
       const active = tabKey === detailTab;
-      btn.classList.toggle('bg-amber-500/20', active);
-      btn.classList.toggle('border-amber-400/50', active);
-      btn.classList.toggle('text-amber-200', active);
-      btn.classList.toggle('border-transparent', !active);
-      btn.classList.toggle('text-slate-400', !active);
+      btn.classList.toggle('is-active', active);
     });
 
     $('summon-wishlist-panel')?.classList.toggle('hidden', isApexTab || detailTab !== 'wishlist');
@@ -6706,13 +6704,13 @@
     if (hintEl) {
       hintEl.innerHTML = !firstTenPullDone && totalPulls === 0
         ? `<b class="text-amber-300">★ First 10× Guarantee:</b> At least 1 Mythic + 2 Epics (respects Wishlist)!`
-        : `Summon ${standardPoolCount} Standard &amp; Wave 2 guardians • <b class="text-purple-300">0%-Dead 10×</b> (Guaranteed Epic+)!`;
+        : `Summon ${standardPoolCount} Standard &amp; Wave 2 guardians • <b class="text-amber-300">Every 10× Pull guarantees an Epic+!</b>`;
     }
 
     // Render Featured Standard Mythic Preview (exclude Wave 3 Apex so banner stays distinct)
     const standardMythics = CREATURES.filter((c) => c.rarity === RARITY.MYTHIC && !c.isApex);
     $('summon-featured-preview').innerHTML = standardMythics.map((m) => `
-      <div class="summon-featured-card flex flex-col items-center gap-1.5 bg-slate-950/65 border border-amber-300/40 rounded-2xl p-2 w-[124px] shadow-md shrink-0">
+      <div class="summon-featured-card flex flex-col items-center gap-1.5 rounded-2xl p-2 w-[124px] shadow-md shrink-0">
         <div class="summon-featured-sprite rq-portrait-stage svg-box w-24 h-24 rounded-xl sprite-idle" data-element="${m.element}">${renderCreatureSVG(m.id, 5, { bare: true })}</div>
         <span class="summon-featured-name text-[11px] font-extrabold text-amber-200 truncate w-full text-center">${m.name}</span>
       </div>
@@ -6728,14 +6726,14 @@
         const el = ELEMENTS[fc.element] || ELEMENTS.fire;
         const apexPityPct = Math.min(100, (apex.pityCounter / apex.pityThreshold) * 100);
         const ownedFeatured = Boolean(roster[fc.id]);
-        apexBox.className = `${isApexTab ? '' : 'hidden '}rpg-panel rpg-panel-crimson banner-hero flex-1 min-h-0 relative rounded-2xl shadow-xl flex flex-col`;
+        apexBox.className = `${isApexTab ? '' : 'hidden '}rpg-panel rpg-panel-crimson rq-frame-bronze banner-hero flex-1 min-h-0 relative rounded-2xl shadow-xl flex flex-col`;
         apexBox.style.backgroundImage = '';
         apexBox.innerHTML = `
           <div class="banner-art-layer" style="background-image: url('assets/ui/banner_summon_apex.webp');"></div>
           <div class="banner-scrim-layer is-vertical-showcase"></div>
           <div class="banner-fx-layer banner-fx-ember"></div>
           <div class="summon-shrine-arch" aria-hidden="true"></div>
-          <div class="summon-banner-scroll scroll-area p-5 flex flex-col justify-between gap-3">
+          <div class="summon-banner-scroll scroll-area p-4 flex flex-col justify-between gap-2.5">
           <div class="banner-content flex items-center justify-between gap-2">
             <span class="ui-sheen ui-sheen-slow px-2.5 py-0.5 rounded-full border text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 ${fe.badgeClass}">
               ${renderUiIcon('crown', 'rq-icon-xs')} Weekly Apex Rate-Up
@@ -6743,15 +6741,15 @@
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${
               apex.guaranteedNext
                 ? 'bg-emerald-500/25 border-emerald-300/70 text-emerald-200 ready-chest-glow'
-                : 'bg-slate-950/75 border-amber-400/45 text-amber-200'
+                : 'rq-well-pill text-amber-200'
             }">
               ${apex.guaranteedNext ? '★ NEXT MYTHIC GUARANTEED!' : '50/50 Featured Rate-Up'}
             </span>
           </div>
 
-          <div class="banner-content flex items-center gap-4">
-            <div class="svg-box w-36 h-36 rounded-2xl border-2 border-amber-300/80 bg-slate-950/85 p-1.5 shrink-0 mythic-glow">
-              ${renderCreatureSVG(fc.id, 5)}
+          <div class="banner-content flex items-center gap-3.5">
+            <div class="apex-hero-portrait rq-portrait-stage svg-box w-32 h-32 rounded-2xl shrink-0 mythic-glow" data-element="${fc.element}">
+              ${renderCreatureSVG(fc.id, 5, { bare: true })}
             </div>
             <div class="min-w-0 flex-1 space-y-1.5">
               <div class="flex items-center gap-2 flex-wrap">
@@ -6759,9 +6757,9 @@
                 ${ownedFeatured ? '<span class="px-2 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[9px] font-extrabold">OWNED</span>' : '<span class="ui-sheen ui-sheen-slow px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black">APEX</span>'}
               </div>
               <div class="text-xs font-bold text-amber-200">${fc.title} • ${fc.role}</div>
-              <div class="rounded-xl bg-slate-950/80 border border-amber-400/35 px-3 py-2 space-y-1">
+              <div class="rq-well-recessed rounded-xl px-3 py-2 space-y-1">
                 <div class="text-[11px] font-black text-amber-300">${fe.interruptBadge} • ${fc.apexTrait?.name || 'Apex Trait'}</div>
-                <p class="text-[11px] text-slate-300 leading-snug">${fc.apexTrait?.description || fc.ultimate?.description || ''}</p>
+                <p class="text-[11px] text-amber-50/80 leading-snug">${fc.apexTrait?.description || fc.ultimate?.description || ''}</p>
               </div>
             </div>
           </div>
@@ -6772,14 +6770,12 @@
               const c = entry.creature;
               return `
                 <div class="apex-rotation-tile rounded-xl border p-1.5 flex items-center gap-1.5 min-w-0 ${
-                  entry.isFeatured
-                    ? 'border-amber-300/80 bg-amber-500/15'
-                    : 'border-slate-800 bg-slate-950/70 opacity-85'
+                  entry.isFeatured ? 'is-featured' : ''
                 }">
                   <div class="apex-rotation-thumb rq-portrait-stage svg-box w-10 h-10 rounded-lg overflow-hidden shrink-0" data-element="${c.element}">${renderCreatureSVG(c.id, 5, { bare: true })}</div>
                   <div class="min-w-0 flex-1 leading-tight">
                     <div class="apex-rotation-name text-[10px] font-extrabold ${entry.isFeatured ? 'text-amber-200' : 'text-slate-200'} flex items-center gap-0.5 max-w-full min-w-0">${renderElementIcon(c.element, 'rq-icon-2xs shrink-0')} <span class="truncate min-w-0">${c.name}</span></div>
-                    <div class="text-[9px] font-bold ${entry.isFeatured ? 'text-emerald-300' : 'text-slate-500'} truncate">${entry.isFeatured ? '★ Rate-Up' : `Wk ${entry.weekSlot}`}</div>
+                    <div class="text-[9px] font-bold ${entry.isFeatured ? 'text-emerald-300' : 'text-amber-100/50'} truncate">${entry.isFeatured ? '★ Rate-Up' : `Wk ${entry.weekSlot}`}</div>
                   </div>
                 </div>
               `;
@@ -6787,15 +6783,15 @@
           </div>
 
           <!-- Apex 80-Pull Pity Bar -->
-          <div class="banner-content pt-2.5 border-t border-white/10 space-y-1.5">
+          <div class="summon-pity-box rq-well-recessed banner-content rounded-xl p-2.5 space-y-1.5">
             <div class="flex items-center justify-between text-xs font-bold">
               <span class="text-amber-300 inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs')} APEX FEATURED PITY</span>
-              <span id="apex-pity-text" class="text-slate-100">${apex.pityCounter} / ${apex.pityThreshold}</span>
+              <span id="apex-pity-text" class="text-amber-100 tabular-nums">${apex.pityCounter} / ${apex.pityThreshold}</span>
             </div>
-            <div class="w-full h-2.5 rounded-full bg-slate-950/95 border border-amber-400/35 overflow-hidden">
-              <div class="h-full bg-gradient-to-r from-orange-500 via-amber-400 to-yellow-200 transition-all duration-300" style="width:${apexPityPct}%"></div>
+            <div class="summon-pity-track w-full h-2.5 rounded-full overflow-hidden">
+              <div class="summon-pity-fill h-full transition-all duration-300" style="width:${apexPityPct}%"></div>
             </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-300">
+            <div class="flex items-center justify-between text-[11px] text-amber-100/75">
               <span>50% Featured on Mythic • Miss → 100% Next</span>
               <span class="text-amber-200 font-extrabold">${apex.pullsUntilPity} to Pity</span>
             </div>
@@ -6812,25 +6808,26 @@
       ModesUI?.renderWishlistPanel(getModesUiContext());
     }
 
-    // Free Daily Standard Summon CTA (strictly Standard tab; bypasses 0-Gem dim state)
+    // Free Daily Standard Summon CTA (strictly Standard tab; De-Blued Forged Bronze paid state)
     const freeDailyStatus = economy.getFreeDailySummonStatus ? economy.getFreeDailySummonStatus() : { available: false };
     const isFreeSingleReady = !isApexTab && Boolean(freeDailyStatus.available);
     const btn1 = $('btn-summon-1');
     if (btn1) {
       btn1.classList.toggle('btn-gold', isFreeSingleReady);
       btn1.classList.toggle('btn-cta-sheen', isFreeSingleReady);
-      btn1.classList.toggle('btn-aether', !isFreeSingleReady);
+      btn1.classList.toggle('rq-btn-bronze', !isFreeSingleReady);
+      btn1.classList.remove('btn-aether');
       btn1.classList.toggle('opacity-60', !isFreeSingleReady && currencies.gems < ECONOMY_CONFIG.SUMMON_COST.SINGLE);
       btn1.innerHTML = isFreeSingleReady
         ? `<span class="font-extrabold text-sm tracking-wide">FREE DAILY</span><span class="text-xs font-bold opacity-95 inline-flex items-center gap-1">${renderUiIcon('star', 'rq-icon-sm')} 0 Gems • Daily</span>`
-        : `<span class="font-extrabold text-sm tracking-wide">SUMMON 1×</span><span class="text-xs font-bold opacity-90 inline-flex items-center gap-1">${renderUiIcon('gem', 'rq-icon-sm')} ${ECONOMY_CONFIG.SUMMON_COST.SINGLE} Gems</span>`;
+        : `<span class="font-extrabold text-sm tracking-wide">SUMMON 1×</span><span class="text-xs font-bold opacity-90 inline-flex items-center gap-1">${renderUiIcon('gem', 'rq-icon-sm text-sky-300')} ${ECONOMY_CONFIG.SUMMON_COST.SINGLE} Gems</span>`;
     }
     $('btn-summon-10').classList.toggle('opacity-60', currencies.gems < ECONOMY_CONFIG.SUMMON_COST.TEN);
 
     // Render Pull History
     if (!pullHistory || pullHistory.length === 0) {
       $('summon-history-list').innerHTML = `
-        <div class="text-center py-4 text-[11px] text-slate-500">
+        <div class="text-center py-4 text-[11px] text-amber-100/55">
           No conjurations yet. Use your starting ${renderUiIcon('gem', 'rq-icon-xs text-sky-300')} Gems for a 10× pull!
         </div>`;
     } else {
@@ -6839,10 +6836,10 @@
         if (!c) return '';
         const rStyle = RARITY_STYLES[entry.rarity] || RARITY_STYLES[RARITY.RARE];
         return `
-          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-950/65 border border-slate-800/90 text-[11px]">
+          <div class="summon-history-row flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px]">
             <div class="flex items-center gap-1.5 min-w-0">
               <span>${renderElementIcon(c.element, 'rq-icon-xs')}</span>
-              <span class="font-bold text-slate-100 truncate">${c.name}</span>
+              <span class="font-bold text-amber-50 truncate">${c.name}</span>
               <span class="px-1.5 py-0.5 rounded text-[8px] font-extrabold border ${rStyle.badge}">${entry.rarity}</span>
               ${entry.featuredHit ? `<span class="px-1 rounded bg-amber-300 text-slate-950 text-[8px] font-black inline-flex items-center gap-0.5">${renderUiIcon('crown', 'rq-icon-xs')} APEX</span>` : ''}
               ${entry.triggeredPity ? '<span class="px-1 rounded bg-amber-400 text-black text-[8px] font-extrabold">PITY</span>' : ''}
@@ -6932,40 +6929,36 @@
     }
 
     gridWrap.innerHTML = `<div id="reveal-cards-inner" class="${
-      isMulti ? 'grid grid-cols-5 gap-3 w-full max-w-[980px] my-auto' : 'flex items-center justify-center w-full'
+      isMulti ? 'summon-reveal-multi grid grid-cols-5 gap-3 w-full max-w-[980px] my-auto' : 'summon-reveal-single flex items-center justify-center w-full'
     }"></div>`;
 
     const cardsContainer = $('reveal-cards-inner');
     const buildCardHTML = (pull) => {
       const c = pull.creature;
       const rStyle = RARITY_STYLES[pull.rarity];
-      const el = ELEMENTS[c.element];
       const isMythic = pull.rarity === RARITY.MYTHIC;
       const isEpic = pull.rarity === RARITY.EPIC;
       const starDisplay = isMythic ? 5 : isEpic ? 4 : 3;
+      const rarityKey = String(pull.rarity || 'RARE').toLowerCase();
 
       return `
-        <div class="card-reveal-pop relative rounded-2xl border-2 ${rStyle.border} ${
-          isMythic
-            ? 'bg-gradient-to-b from-amber-950/85 via-[#241c16] to-[#110f0d] mythic-glow'
-            : isEpic
-              ? 'bg-gradient-to-b from-purple-950/75 to-[#161316]'
-              : 'bg-[#1a1715]'
-        } ${isMulti ? 'p-2.5 flex flex-col items-center text-center gap-1.5' : 'p-6 w-[280px] flex flex-col items-center text-center gap-2.5'}">
-          ${pull.featuredHit ? `<span class="absolute -top-2 left-2 px-1.5 py-0.5 rounded bg-gradient-to-r from-amber-300 to-orange-400 text-slate-950 text-[8.5px] font-black shadow inline-flex items-center gap-0.5">${renderUiIcon('crown', 'rq-icon-xs')} APEX!</span>` : pull.triggeredPity ? '<span class="absolute -top-2 left-2 px-1.5 py-0.5 rounded bg-amber-400 text-black text-[8.5px] font-extrabold shadow">PITY ★</span>' : ''}
-          ${pull.wishlistedHit ? `<span class="absolute -top-2 right-12 px-1.5 py-0.5 rounded bg-purple-400 text-slate-950 text-[8.5px] font-extrabold shadow inline-flex items-center gap-0.5">${renderUiIcon('target', 'rq-icon-xs')} WISH</span>` : ''}
-          <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded text-[8.5px] font-extrabold inline-flex items-center gap-0.5 ${
+        <div class="summon-reveal-card card-reveal-pop relative rounded-2xl ${isMythic ? 'mythic-glow' : ''} ${
+          isMulti ? 'is-multi p-2.5 flex flex-col items-center text-center gap-1.5' : 'is-single p-6 w-[280px] flex flex-col items-center text-center gap-2.5'
+        }" data-rarity="${rarityKey}">
+          ${pull.featuredHit ? `<span class="absolute -top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-gradient-to-r from-amber-300 to-orange-400 text-slate-950 text-[8.5px] font-black shadow inline-flex items-center gap-0.5">${renderUiIcon('crown', 'rq-icon-xs')} APEX!</span>` : pull.triggeredPity ? '<span class="absolute -top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-amber-400 text-black text-[8.5px] font-extrabold shadow">PITY ★</span>' : ''}
+          ${pull.wishlistedHit ? `<span class="absolute -top-2 right-12 z-10 px-1.5 py-0.5 rounded bg-purple-400 text-slate-950 text-[8.5px] font-extrabold shadow inline-flex items-center gap-0.5">${renderUiIcon('target', 'rq-icon-xs')} WISH</span>` : ''}
+          <span class="absolute top-1.5 right-1.5 z-10 px-1.5 py-0.5 rounded text-[8.5px] font-extrabold inline-flex items-center gap-0.5 ${
             pull.isNew ? 'bg-emerald-400 text-slate-950' : pull.convertedToUniversal ? 'bg-amber-400/30 border border-amber-300/60 text-amber-200' : 'bg-purple-500/30 border border-purple-400/50 text-purple-200'
           }">${pull.isNew ? 'NEW!' : pull.convertedToUniversal ? `+${pull.shardsGranted} ${renderUiIcon('shard', 'rq-icon-xs')}` : `+${pull.shardsGranted} ✦`}</span>
 
-          <div class="svg-box ${isMulti ? 'w-28 h-28 mt-2' : 'w-44 h-44'} shrink-0 rounded-xl overflow-hidden">
-            ${renderCreatureSVG(c.id, starDisplay)}
+          <div class="summon-reveal-portrait rq-portrait-stage svg-box ${isMulti ? 'w-24 h-24 mt-2' : 'w-40 h-40'} shrink-0 rounded-xl overflow-hidden" data-element="${c.element}">
+            ${renderCreatureSVG(c.id, starDisplay, { bare: true })}
           </div>
 
           <div class="min-w-0 w-full">
-            <div class="text-[9.5px] font-extrabold tracking-wider ${rStyle.text} inline-flex items-center justify-center gap-1">${pull.rarity} • ${renderElementIcon(c.element, 'rq-icon-xs')} ${c.role}</div>
-            <div class="font-display ${isMulti ? 'text-xs' : 'text-lg'} font-extrabold text-white truncate">${c.name}</div>
-            <div class="text-[9.5px] text-slate-400 truncate">${c.title}</div>
+            <div class="summon-reveal-meta text-[9.5px] font-extrabold tracking-wider ${rStyle.text} inline-flex items-center justify-center gap-1">${pull.rarity} • ${renderElementIcon(c.element, 'rq-icon-xs')} ${c.role}</div>
+            <div class="summon-reveal-name font-display ${isMulti ? 'text-xs' : 'text-lg'} font-extrabold text-amber-50 truncate">${c.name}</div>
+            <div class="summon-reveal-title text-[9.5px] text-amber-100/60 truncate">${c.title}</div>
           </div>
         </div>
       `;
@@ -6998,13 +6991,13 @@
     const againCost = isMulti ? ECONOMY_CONFIG.SUMMON_COST.TEN : ECONOMY_CONFIG.SUMMON_COST.SINGLE;
     const canAgain = economy.state.currencies.gems >= againCost;
     footer.innerHTML = `
-      <button id="btn-reveal-squad" class="flex-1 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-200">
+      <button id="btn-reveal-squad" class="rq-btn-bronze flex-1 py-2.5 rounded-xl text-xs font-extrabold">
         Go to Squad
       </button>
-      <button id="btn-reveal-again" class="flex-1 py-2.5 rounded-xl btn-gold text-xs font-extrabold inline-flex items-center justify-center gap-1" ${canAgain ? '' : 'disabled'}>
+      <button id="btn-reveal-again" class="rq-btn-forged-gold btn-cta-sheen flex-1 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1" ${canAgain ? '' : 'disabled'}>
         Again (${isMulti ? '10×' : '1×'} • ${renderUiIcon('gem', 'rq-icon-xs')}${againCost})
       </button>
-      <button id="btn-reveal-done" class="px-4 py-2.5 rounded-xl btn-aether text-xs font-extrabold">
+      <button id="btn-reveal-done" class="rq-btn-bronze px-5 py-2.5 rounded-xl text-xs font-extrabold">
         Done
       </button>
     `;
@@ -7504,19 +7497,19 @@
     const sortedRelics = [...res.relicsDropped].sort((a, b) => (rarityRank[b.rarity] || 0) - (rarityRank[a.rarity] || 0));
 
     $('sweep-modal-body').innerHTML = `
-      <div class="grid grid-cols-2 gap-2 bg-slate-950/65 rounded-xl p-3 border border-slate-800">
+      <div class="rq-well-recessed grid grid-cols-2 gap-2 rounded-xl p-3">
         <div class="text-center">
           <div class="text-amber-300">${renderUiIcon('gold', 'rq-icon-sm')}</div>
           <div class="text-sm font-extrabold text-amber-300">+${fmtNum(res.totalGold)}</div>
-          <div class="text-[9.5px] text-slate-400">Gold Earned</div>
+          <div class="text-[9.5px] text-amber-100/60">Gold Earned</div>
         </div>
         <div class="text-center">
           <div class="text-emerald-300">${renderUiIcon('xp', 'rq-icon-sm')}</div>
           <div class="text-sm font-extrabold text-emerald-300">+${fmtNum(res.totalXp)}</div>
-          <div class="text-[9.5px] text-slate-400">Aether XP</div>
+          <div class="text-[9.5px] text-amber-100/60">Aether XP</div>
         </div>
-        <div class="col-span-2 text-center text-[9.5px] text-slate-400 pt-1 border-t border-slate-800/80">
-          ${renderUiIcon('ticket', 'rq-icon-xs text-amber-300')} <b class="text-sky-300">${res.remainingSweeps}/${ECONOMY_CONFIG.DAILY_SWEEP_LIMIT}</b> Sweeps left today • Earn ${renderUiIcon('gem', 'rq-icon-xs text-sky-300')} Gems via First Clears &amp; Daily Missions
+        <div class="col-span-2 text-center text-[9.5px] text-amber-100/65 pt-1.5 border-t border-amber-500/20">
+          ${renderUiIcon('ticket', 'rq-icon-xs text-amber-300')} <b class="text-amber-200">${res.remainingSweeps}/${ECONOMY_CONFIG.DAILY_SWEEP_LIMIT}</b> Sweeps left today • Earn ${renderUiIcon('gem', 'rq-icon-xs text-sky-300')} Gems via First Clears &amp; Daily Missions
         </div>
       </div>
 
@@ -7616,24 +7609,29 @@
       `
       : '';
 
+    const livenessChestArtMap = {
+      liveness_40: 'assets/ui/chest_tier_bronze.webp',
+      liveness_70: 'assets/ui/chest_tier_epic.webp',
+      liveness_100: 'assets/ui/chest_tier_grand.webp',
+    };
     const livenessCardHTML = `
-      <div class="rounded-2xl bg-gradient-to-br from-[#241e16] via-[#191613] to-[#100e0c] border border-amber-400/45 p-3 space-y-2.5 shadow-lg">
+      <div class="liveness-card rq-well-recessed rounded-2xl p-3 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <div>
             <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-amber-300 inline-flex items-center gap-1">${renderUiIcon('flame', 'rq-icon-xs')} Daily Liveness Chests</div>
-            <div class="text-[10px] text-slate-300">Finish any 4 of ${status.totalTasksCount} tasks (100/${status.maxLivenessPoints} pts) — skip Summon anytime!</div>
+            <div class="text-[10px] text-amber-100/70">Finish any 4 of ${status.totalTasksCount} tasks (100/${status.maxLivenessPoints} pts) — skip Summon anytime!</div>
           </div>
-          <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-extrabold shrink-0 tabular-nums">
+          <span class="rq-well-pill px-2 py-0.5 rounded-full text-amber-200 text-[11px] font-extrabold shrink-0 tabular-nums">
             ${status.livenessPoints} pts
           </span>
         </div>
 
-        <div class="w-full h-2 rounded-full bg-slate-950 border border-slate-700/80 overflow-hidden">
-          <div class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-emerald-400 transition-all duration-300" style="width:${status.livenessPct}%"></div>
+        <div class="summon-pity-track w-full h-2 rounded-full overflow-hidden">
+          <div class="summon-pity-fill h-full transition-all duration-300" style="width:${status.livenessPct}%"></div>
         </div>
 
         <div class="grid grid-cols-3 gap-1.5">
-          ${(status.chests || []).map((ch) => {
+          ${(status.chests || []).map((ch, idx) => {
             const rewardSummary = [
               ch.rewards?.gems ? `${renderUiIcon('gem', 'rq-icon-xs text-sky-300')}${ch.rewards.gems}` : '',
               ch.rewards?.gold ? `${renderUiIcon('gold', 'rq-icon-xs text-amber-300')}${fmtNum(ch.rewards.gold)}` : '',
@@ -7641,15 +7639,20 @@
               ch.rewards?.universalShards ? `${renderUiIcon('shard', 'rq-icon-xs text-amber-300')}+${ch.rewards.universalShards}` : '',
               ch.rewardRelic ? `${renderUiIcon('chest', 'rq-icon-xs text-purple-300')}Epic+` : '',
             ].filter(Boolean).join(' ');
+            const chestImg = livenessChestArtMap[ch.id] || (idx === 0 ? 'assets/ui/chest_tier_bronze.webp' : idx === 1 ? 'assets/ui/chest_tier_epic.webp' : 'assets/ui/chest_tier_grand.webp');
             const cls = ch.claimed
-              ? 'border-emerald-500/40 bg-emerald-950/35 text-emerald-300 opacity-80'
+              ? 'is-claimed'
               : ch.canClaim
-                ? 'border-amber-300 bg-gradient-to-b from-amber-500/30 to-amber-950/60 text-amber-100 ring-1 ring-amber-300/80 ready-chest-glow ui-sheen cursor-pointer'
-                : 'border-slate-800 bg-slate-950/80 text-slate-400';
+                ? 'is-claimable ready-chest-glow ui-sheen cursor-pointer'
+                : 'is-locked';
             return `
-              <button type="button" data-claim-liveness="${ch.id}" class="btn-claim-liveness rounded-xl border px-2 py-2 flex flex-col items-center justify-center gap-0.5 text-center transition ${cls}" ${ch.canClaim ? '' : 'disabled'}>
-                <span class="text-sm leading-none">${ch.claimed ? '✓' : renderIconGlyph(ch.icon, 'rq-icon-sm text-amber-300')}</span>
-                <span class="text-[9.5px] font-extrabold">${ch.pointsRequired} pts</span>
+              <button type="button" data-claim-liveness="${ch.id}" class="btn-claim-liveness liveness-chest-tile rounded-xl border px-2 py-2 flex flex-col items-center justify-center gap-0.5 text-center transition ${cls}" ${ch.canClaim ? '' : 'disabled'}>
+                <span class="liveness-chest-art">
+                  <img src="${chestImg}" alt="${ch.name}" class="liveness-chest-img" width="28" height="28" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+                  <span class="hidden">${renderIconGlyph(ch.icon, 'rq-icon-sm text-amber-300')}</span>
+                  ${ch.claimed ? '<span class="liveness-chest-check">✓</span>' : ''}
+                </span>
+                <span class="text-[9.5px] font-extrabold tabular-nums">${ch.pointsRequired} pts</span>
                 <span class="text-[8px] font-bold leading-tight truncate w-full">${ch.claimed ? 'Claimed' : ch.canClaim ? 'Tap Claim!' : rewardSummary}</span>
               </button>
             `;
@@ -7660,11 +7663,11 @@
 
     const checkIn = economy.getDailyCheckInStatus ? economy.getDailyCheckInStatus() : null;
     const checkInCardHTML = checkIn ? `
-      <div class="checkin-card rounded-2xl p-2.5 space-y-2">
+      <div class="checkin-card rq-well-recessed rounded-2xl p-2.5 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-amber-300 inline-flex items-center gap-1">${renderUiIcon('calendar', 'rq-icon-xs text-amber-300')} 7-Day Reliquary Check-In</div>
-            <div class="text-[10px] text-slate-300 truncate">${checkIn.canClaim ? `Day ${checkIn.activeDayNumber} ready — ${checkIn.activeDayDef?.label || ''}` : (checkIn.claimedDays >= 7 ? 'Cycle complete! Day 1 unlocks tomorrow.' : `Day ${checkIn.claimedDays}/7 claimed today — return tomorrow!`)}</div>
+            <div class="text-[10px] text-amber-100/70 truncate">${checkIn.canClaim ? `Day ${checkIn.activeDayNumber} ready — ${checkIn.activeDayDef?.label || ''}` : (checkIn.claimedDays >= 7 ? 'Cycle complete! Day 1 unlocks tomorrow.' : `Day ${checkIn.claimedDays}/7 claimed today — return tomorrow!`)}</div>
           </div>
           ${checkIn.canClaim
             ? `<button type="button" id="btn-claim-checkin" class="btn-gold btn-cta-sheen px-3 py-1 rounded-lg text-[10.5px] font-extrabold shrink-0">Claim Day ${checkIn.activeDayNumber}</button>`
@@ -7677,10 +7680,17 @@
               : d.state === 'ready'
                 ? 'is-ready'
                 : 'is-upcoming';
+            const iconHTML = d.isGrand
+              ? `<span class="checkin-grand-art">
+                   <img src="assets/ui/chest_tier_grand.webp" alt="Day 7 Grand Chest" class="checkin-grand-img" width="22" height="22" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+                   <span class="hidden">${renderUiIcon('crown', 'rq-icon-sm')}</span>
+                   ${d.state === 'claimed' ? '<span class="liveness-chest-check">✓</span>' : ''}
+                 </span>`
+              : (d.state === 'claimed' ? '✓' : renderUiIcon(d.icon, 'rq-icon-sm'));
             return `
               <button type="button" class="checkin-tile ${tileCls} ${d.isGrand ? 'is-grand' : ''}" data-checkin-day="${d.day}" ${d.state === 'ready' ? '' : 'disabled'} title="Day ${d.day}: ${d.label}">
                 <span class="checkin-day-tag">D${d.day}</span>
-                <span class="checkin-icon">${d.state === 'claimed' ? '✓' : renderUiIcon(d.icon, 'rq-icon-sm')}</span>
+                <span class="checkin-icon">${iconHTML}</span>
                 <span class="checkin-label">${d.state === 'claimed' ? 'Claimed' : d.shortLabel}</span>
               </button>
             `;
@@ -7707,25 +7717,25 @@
         } else if (task.canClaim) {
           actionHTML = `<button data-claim-daily="${task.id}" class="btn-claim-daily px-3 py-1.5 rounded-xl btn-gold btn-cta-sheen text-[10.5px] font-extrabold shrink-0">Claim</button>`;
         } else if (task.goTab) {
-          actionHTML = `<button data-go-tab="${task.goTab}" ${task.goSubTab ? `data-go-sub="${task.goSubTab}"` : ''} class="btn-go-daily px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:text-amber-200 hover:border-amber-400/40 text-[10px] font-bold shrink-0 transition">Go →</button>`;
+          actionHTML = `<button data-go-tab="${task.goTab}" ${task.goSubTab ? `data-go-sub="${task.goSubTab}"` : ''} class="btn-go-daily rq-btn-bronze px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold shrink-0 transition">Go →</button>`;
         } else {
-          actionHTML = `<span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 text-[10px] font-bold shrink-0">${task.progress}/${task.target}</span>`;
+          actionHTML = `<span class="rq-well-pill px-2 py-1 rounded-lg text-amber-100/60 text-[10px] font-bold shrink-0">${task.progress}/${task.target}</span>`;
         }
 
         return `
-          <div class="rounded-2xl border p-3 space-y-2 transition ${
+          <div class="daily-task-card rounded-2xl border p-3 space-y-2 transition ${
             task.canClaim
-              ? 'border-amber-400/60 rq-subcard-active'
+              ? 'is-claimable'
               : task.claimed
-                ? 'border-slate-800/70 bg-slate-950/60 opacity-70'
-                : 'rq-subcard'
+                ? 'is-claimed'
+                : ''
           }">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="w-8 h-8 rounded-xl bg-slate-950/85 border border-slate-700/80 flex items-center justify-center text-amber-300 shrink-0">${renderIconGlyph(task.icon, 'rq-icon-md')}</span>
+                <span class="rq-well-recessed w-8 h-8 rounded-xl flex items-center justify-center text-amber-300 shrink-0">${renderIconGlyph(task.icon, 'rq-icon-md')}</span>
                 <div class="min-w-0">
-                  <div class="text-xs font-extrabold text-white truncate">${task.title}</div>
-                  <div class="text-[10px] text-slate-400 truncate">${task.description}</div>
+                  <div class="text-xs font-extrabold text-amber-50 truncate">${task.title}</div>
+                  <div class="text-[10px] text-amber-100/60 truncate">${task.description}</div>
                 </div>
               </div>
               ${actionHTML}
@@ -7733,11 +7743,11 @@
             <div class="space-y-1">
               <div class="flex items-center justify-between text-[10px] font-bold">
                 <div class="flex items-center gap-2 flex-wrap">${rewardPills.join('')}</div>
-                <span class="${task.completed ? 'text-emerald-300' : 'text-slate-400'}">${task.progress}/${task.target}</span>
+                <span class="${task.completed ? 'text-emerald-300' : 'text-amber-100/60'}">${task.progress}/${task.target}</span>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-slate-950 overflow-hidden border border-slate-800/90">
+              <div class="summon-pity-track w-full h-1.5 rounded-full overflow-hidden">
                 <div class="h-full transition-all duration-300 ${
-                  task.claimed ? 'bg-emerald-500/60' : task.completed ? 'bg-gradient-to-r from-amber-400 to-emerald-400' : 'bg-sky-500/80'
+                  task.claimed ? 'bg-emerald-500/60' : task.completed ? 'bg-gradient-to-r from-amber-400 to-emerald-400' : 'summon-pity-fill'
                 }" style="width: ${pct}%"></div>
               </div>
             </div>
@@ -8566,7 +8576,7 @@
       const s = check.summary;
       const sumEl = $('save-import-confirm-summary');
       if (sumEl) {
-        sumEl.textContent = `⚠️ Overwrite current save with backup (${s.rosterCount} guardians • ${s.clearedCount} stages • 💎 ${fmtNum(s.gems)})?`;
+        sumEl.textContent = `Overwrite current save with backup (${s.rosterCount} guardians • ${s.clearedCount} stages • ${fmtNum(s.gems)} Gems)?`;
       }
       $('save-import-confirm-bar')?.classList.remove('hidden');
       if (statusEl) {
@@ -8747,7 +8757,7 @@
       SoundFX.click();
       if (!resetConfirmArmed) {
         resetConfirmArmed = true;
-        $('btn-confirm-reset').textContent = '⚠️ Tap Again to Permanently Wipe Save';
+        $('btn-confirm-reset').textContent = 'Confirm: Tap Again to Permanently Wipe Save';
         return;
       }
       economy.resetState();

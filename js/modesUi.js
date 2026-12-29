@@ -827,15 +827,15 @@
 
     const renderChip = (c, selected, kind) => {
       const activeCls = kind === 'mythic'
-        ? 'border-amber-300 bg-amber-400/20 text-amber-100 ring-1 ring-amber-300/60'
-        : 'border-purple-300 bg-purple-500/25 text-purple-100 ring-1 ring-purple-300/60';
+        ? 'wl-chip-mythic is-selected'
+        : 'wl-chip-epic is-selected';
       return `
         <button data-wl-kind="${kind}" data-wl-id="${c.id}" class="btn-wl-pick wl-chip-btn flex items-center gap-1 px-2 py-1 rounded-lg border text-[10px] font-extrabold transition ${
-          selected ? activeCls : 'border-slate-700/90 bg-slate-950/75 text-slate-400 hover:text-slate-200'
+          selected ? activeCls : ''
         }" title="${selected ? 'Wishlisted (tap to clear)' : `Tap to wishlist ${c.name}`}">
           <span>${renderElementIcon(c.element, 'rq-icon-xs')}</span>
           <span class="truncate">${c.name}</span>
-          ${selected ? `<span class="text-amber-300 inline-flex">${renderUiIcon('target', 'rq-icon-xs')}</span>` : ''}
+          ${selected ? `<span class="text-amber-200 inline-flex">${renderUiIcon('target', 'rq-icon-xs')}</span>` : ''}
         </button>
       `;
     };
@@ -922,12 +922,12 @@
     }
 
     const tabBarHTML = `
-      <div class="codex-tab-bar" role="tablist" aria-label="Codex Views">
-        <button type="button" role="tab" data-codex-tab="bonds" aria-selected="${_codexActiveTab === 'bonds' ? 'true' : 'false'}" class="codex-tab-btn ${_codexActiveTab === 'bonds' ? 'is-active' : ''}">
+      <div class="codex-tab-bar rq-well-recessed p-1 rounded-xl" role="tablist" aria-label="Codex Views">
+        <button type="button" role="tab" data-codex-tab="bonds" aria-selected="${_codexActiveTab === 'bonds' ? 'true' : 'false'}" class="codex-tab-btn rq-tab-forged ${_codexActiveTab === 'bonds' ? 'is-active' : ''}">
           ${renderUiIcon('codex', 'rq-icon-xs text-amber-300')}
           <span>Guardians &amp; Bonds (${status.ownedCreaturesCount}/${status.totalCreaturesCount})</span>
         </button>
-        <button type="button" role="tab" data-codex-tab="pacts" aria-selected="${_codexActiveTab === 'pacts' ? 'true' : 'false'}" class="codex-tab-btn ${_codexActiveTab === 'pacts' ? 'is-active' : ''}">
+        <button type="button" role="tab" data-codex-tab="pacts" aria-selected="${_codexActiveTab === 'pacts' ? 'true' : 'false'}" class="codex-tab-btn rq-tab-forged ${_codexActiveTab === 'pacts' ? 'is-active' : ''}">
           <img src="assets/ui/crest_aether_pact.webp" alt="" draggable="false" class="codex-pact-mini-crest" onerror="this.style.display='none'" />
           <span>Aether Pacts (${ownedPactCount}/${allPacts.length})</span>
         </button>
@@ -993,29 +993,29 @@
 
       body.innerHTML = `
         ${tabBarHTML}
-        <div class="rounded-2xl border border-amber-400/50 bg-gradient-to-b from-[#282018] to-[#141210] p-3 space-y-2">
+        <div class="codex-section-panel is-apex rq-well-recessed rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
               <img src="assets/ui/crest_aether_pact.webp" alt="" draggable="false" class="codex-pact-header-crest" onerror="this.style.display='none'" />
               <div class="min-w-0">
                 <div class="text-xs font-extrabold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} Wave 3 Apex Mentor Pacts (6)</div>
-                <div class="text-[9.5px] text-slate-300">Deploy any Apex Mythic alongside its iconic classic partner to unlock signature combat synergy</div>
+                <div class="text-[9.5px] text-amber-100/70">Deploy any Apex Mythic alongside its iconic classic partner to unlock signature combat synergy</div>
               </div>
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/55 text-amber-200 text-[9px] font-extrabold shrink-0">${apexPacts.filter((p) => p.members.every((m) => Boolean(roster[m]))).length}/${apexPacts.length}</span>
+            <span class="rq-well-pill px-2 py-0.5 rounded-full text-amber-200 text-[9px] font-extrabold shrink-0">${apexPacts.filter((p) => p.members.every((m) => Boolean(roster[m]))).length}/${apexPacts.length}</span>
           </div>
           <div class="codex-pact-grid">
             ${renderPactCards(apexPacts)}
           </div>
         </div>
 
-        <div class="rounded-2xl border border-amber-500/25 bg-[#171513] p-3 space-y-2">
+        <div class="codex-section-panel rq-well-recessed rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-xs font-extrabold text-amber-100 inline-flex items-center gap-1">${renderUiIcon('swords', 'rq-icon-xs text-amber-300')} Classic Element Duo Pacts (6)</div>
-              <div class="text-[9.5px] text-slate-400">Pair Wave 1 &amp; Wave 2 specialists to empower Burn, Shield, Thorns, Tempo, Heal &amp; Debuff comps</div>
+              <div class="text-[9.5px] text-amber-100/65">Pair Wave 1 &amp; Wave 2 specialists to empower Burn, Shield, Thorns, Tempo, Heal &amp; Debuff comps</div>
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-amber-200 text-[9px] font-extrabold shrink-0">${classicPacts.filter((p) => p.members.every((m) => Boolean(roster[m]))).length}/${classicPacts.length}</span>
+            <span class="rq-well-pill px-2 py-0.5 rounded-full text-amber-200 text-[9px] font-extrabold shrink-0">${classicPacts.filter((p) => p.members.every((m) => Boolean(roster[m]))).length}/${classicPacts.length}</span>
           </div>
           <div class="codex-pact-grid">
             ${renderPactCards(classicPacts)}
@@ -1067,14 +1067,14 @@
       }).join('');
 
       return `
-        <div class="rounded-2xl border ${bond.unlocked ? 'border-amber-400/50 bg-[#221d17]' : 'rq-subcard'} p-3 space-y-2">
+        <div class="codex-section-panel rq-well-recessed rounded-2xl ${bond.unlocked ? 'is-unlocked' : ''} p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <div class="text-xs font-extrabold text-white flex items-center gap-1.5">
+              <div class="text-xs font-extrabold text-amber-50 flex items-center gap-1.5">
                 <span>${renderElementIcon(bond.element, 'rq-icon-sm')}</span>
                 <span>${bond.name}</span>
               </div>
-              <div class="text-[9.5px] text-slate-400">Permanent ${el.name} Bonus: <b class="text-emerald-300">+5% HP</b> &amp; <b class="text-rose-300">+5% ATK</b></div>
+              <div class="text-[9.5px] text-amber-100/65">Permanent ${el.name} Bonus: <b class="text-emerald-300">+5% HP</b> &amp; <b class="text-rose-300">+5% ATK</b></div>
             </div>
             <div class="shrink-0">${bondBadgeHTML}</div>
           </div>
@@ -1113,13 +1113,13 @@
       const wave3 = (CREATURES || []).filter((c) => c.wave === 3);
       const w3Section = wave3.length > 0
         ? `
-          <div class="rounded-2xl border border-amber-400/55 bg-gradient-to-b from-[#281e18] to-[#151210] p-3 space-y-2">
+          <div class="codex-section-panel is-apex rq-well-recessed rounded-2xl p-3 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <div class="text-xs font-extrabold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} Wave 3 Apex Mythics (Interrupt Queue)</div>
-                <div class="text-[9.5px] text-slate-300">Featured on Apex Rate-Up Banner — Extra Turn, Ultimate Assist &amp; Auto-Revive</div>
+                <div class="text-[9.5px] text-amber-100/70">Featured on Apex Rate-Up Banner — Extra Turn, Ultimate Assist &amp; Auto-Revive</div>
               </div>
-              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/55 text-amber-200 text-[9px] font-extrabold shrink-0">${wave3.filter((c) => economy.state.roster[c.id]).length}/${wave3.length}</span>
+              <span class="rq-well-pill px-2 py-0.5 rounded-full text-amber-200 text-[9px] font-extrabold shrink-0">${wave3.filter((c) => economy.state.roster[c.id]).length}/${wave3.length}</span>
             </div>
             <div class="grid grid-cols-3 gap-1.5">
               ${wave3.map((c) => {
@@ -1151,13 +1151,13 @@
         : '';
 
       return `
-        <div class="rounded-2xl border border-amber-400/40 bg-gradient-to-b from-[#211d18] to-[#141210] p-3 space-y-2">
+        <div class="codex-section-panel rq-well-recessed rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-xs font-extrabold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('spark', 'rq-icon-xs text-amber-300')} Wave 2 Specialist Guardians</div>
-              <div class="text-[9.5px] text-slate-400">6 Tactical Controllers — DoT Detonator, Stripper, Counter, Shield Breaker, Tempo &amp; Heal Blocker</div>
+              <div class="text-[9.5px] text-amber-100/65">6 Tactical Controllers — DoT Detonator, Stripper, Counter, Shield Breaker, Tempo &amp; Heal Blocker</div>
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[9px] font-extrabold shrink-0">${wave2.filter((c) => economy.state.roster[c.id]).length}/6</span>
+            <span class="rq-well-pill px-2 py-0.5 rounded-full text-amber-200 text-[9px] font-extrabold shrink-0">${wave2.filter((c) => economy.state.roster[c.id]).length}/6</span>
           </div>
           <div class="grid grid-cols-3 gap-1.5">
             ${w2Cards}
@@ -1248,35 +1248,36 @@
             const rStyle = RARITY_STYLES[card.rarity] || RARITY_STYLES[RARITY.RARE];
             if (!isRevealed) {
               return `
-                <button data-flip-idx="${idx}" class="btn-flip-card h-32 rounded-2xl border-2 border-amber-400/55 bg-gradient-to-b from-[#2a2118] via-[#1c1714] to-[#110f0d] hover:border-amber-300 hover:scale-[1.03] transition flex flex-col items-center justify-center gap-2 p-2 shadow-lg cursor-pointer">
-                  <span class="text-2xl animate-pulse">✦</span>
-                  <span class="font-display text-[10px] font-extrabold tracking-widest text-amber-200 uppercase">Aether</span>
+                <button data-flip-idx="${idx}" class="btn-flip-card rq-flip-card-back h-32 rounded-2xl transition flex flex-col items-center justify-center gap-1.5 p-2 shadow-lg cursor-pointer">
+                  <div class="rq-flip-crest-wrap">
+                    <img src="assets/ui/crest_dragon_emblem.webp" alt="" draggable="false" class="rq-flip-crest-img" width="44" height="44" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+                    <span class="hidden text-2xl text-amber-300 animate-pulse">✦</span>
+                  </div>
+                  <span class="font-display text-[10px] font-extrabold tracking-widest text-amber-200 uppercase">Reliquary</span>
                   <span class="text-[9px] text-amber-300/90 font-bold">Tap to Flip</span>
                 </button>
               `;
             }
             return `
-              <div class="h-32 rounded-2xl border-2 p-2 flex flex-col items-center justify-center text-center gap-1.5 transition ${
-                isChosen
-                  ? `${rStyle.border} bg-gradient-to-b from-amber-500/20 to-[#1a1612] ring-2 ring-amber-300/70 scale-[1.03] shadow-xl`
-                  : 'border-slate-800 bg-slate-950/75 opacity-55'
+              <div class="rq-flip-card-face h-32 rounded-2xl p-2 flex flex-col items-center justify-center text-center gap-1.5 transition ${
+                isChosen ? 'is-chosen' : 'is-missed'
               }">
-                <span class="text-[8px] font-extrabold uppercase px-1.5 py-0.2 rounded ${isChosen ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-400'}">
+                <span class="text-[8px] font-extrabold uppercase px-1.5 py-0.2 rounded ${isChosen ? 'bg-amber-400 text-slate-950' : 'rq-well-pill text-amber-100/55'}">
                   ${isChosen ? 'CLAIMED!' : 'MISSED'}
                 </span>
                 <span class="text-amber-300 inline-flex items-center justify-center">${renderIconGlyph(card.icon, 'rq-icon-xl')}</span>
-                <span class="text-[10.5px] font-extrabold ${isChosen ? 'text-amber-200' : 'text-slate-400'} leading-tight">${card.label}</span>
+                <span class="text-[10.5px] font-extrabold ${isChosen ? 'text-amber-200' : 'text-amber-100/50'} leading-tight">${card.label}</span>
               </div>
             `;
           }).join('')}
         </div>
         ${relicHTML}
         ${pickedIndex !== null ? `
-          <button id="btn-card-flip-done" class="w-full py-2.5 rounded-xl btn-gold text-xs font-extrabold">
+          <button id="btn-card-flip-done" class="rq-btn-forged-gold btn-cta-sheen w-full py-2.5 rounded-xl text-xs font-extrabold">
             ${doneLabel}
           </button>
         ` : `
-          <p class="text-center text-[10px] text-slate-400">Pick 1 card to claim your bonus (Gold • Universal Shards • Epic+ Relic)</p>
+          <p class="text-center text-[10px] text-amber-100/65">Pick 1 card to claim your bonus (Gold • Universal Shards • Epic+ Relic)</p>
         `}
       `;
 
@@ -1412,28 +1413,26 @@
     };
 
     const trialOpts = [50, 100, 200, 500].map((n) => `
-      <button data-lab-trials="${n}" class="btn-lab-trials px-2 py-1 rounded-lg text-[10px] font-extrabold border transition ${
-        _balanceLabState.trials === n
-          ? 'bg-amber-500/25 border-amber-300 text-amber-200'
-          : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
+      <button data-lab-trials="${n}" class="btn-lab-trials rq-tab-forged px-2 py-1 rounded-lg text-[10px] font-extrabold transition ${
+        _balanceLabState.trials === n ? 'is-active' : ''
       }" ${_balanceLabState.running ? 'disabled' : ''}>${n}</button>
     `).join('');
 
     let resultsHTML = `
-      <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-4 text-center space-y-1.5">
-        <div class="text-2xl">🧪</div>
+      <div class="rq-well-recessed rounded-xl p-4 text-center space-y-1.5">
+        <div class="inline-flex items-center justify-center text-amber-300">${renderUiIcon('flask', 'rq-icon-xl')}</div>
         <div class="text-xs font-extrabold text-amber-200">Zero-Dependency Headless Simulator</div>
-        <p class="text-[10.5px] text-slate-400 leading-relaxed">
-          Runs live <b>BattleSession</b> simulations right in your browser to validate Campaign, Nightmare N1–N4, Spire F1–F15 Win %, TTK pacing, and equal-stat ${CREATURES.length}-Unit Arena Meta balance.
+        <p class="text-[10.5px] text-amber-100/65 leading-relaxed">
+          Runs live <b>BattleSession</b> simulations right in your browser to validate Campaign, Nightmare N1–N5, Spire F1–F15 Win %, TTK pacing, and equal-stat ${CREATURES.length}-Unit Arena Meta balance.
         </p>
       </div>
     `;
 
     if (_balanceLabState.running) {
       resultsHTML = `
-        <div class="rounded-xl bg-slate-950/85 border border-sky-400/40 p-5 text-center space-y-2">
-          <div class="text-xl animate-spin inline-block">⚙️</div>
-          <div class="text-xs font-extrabold text-sky-200">Running Headless Simulations...</div>
+        <div class="rq-well-recessed rounded-xl border border-amber-400/45 p-5 text-center space-y-2">
+          <div class="inline-flex items-center justify-center text-amber-300 animate-spin">${renderUiIcon('settings', 'rq-icon-lg')}</div>
+          <div class="text-xs font-extrabold text-amber-200">Running Headless Simulations...</div>
           <div id="balance-lab-progress" class="text-[10.5px] font-bold text-amber-300">${progressText || 'Initializing battles...'}</div>
         </div>
       `;
@@ -1447,12 +1446,12 @@
       resultsHTML = `
         <div class="space-y-2">
           <div class="flex items-center justify-between text-[10px] px-1">
-            <span class="font-bold text-sky-300">📊 ${fmtNum(rep.totalBattles)} battles in ${rep.durationMs}ms</span>
+            <span class="font-bold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('swords', 'rq-icon-xs text-amber-300')} ${fmtNum(rep.totalBattles)} battles in ${rep.durationMs}ms</span>
             <span class="font-bold ${rep.flaggedCount > 0 ? 'text-amber-300' : 'text-emerald-300'}">${rep.flaggedCount} flagged / ${rep.rows.length} stages</span>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/80 overflow-hidden">
+          <div class="rq-well-recessed rounded-xl overflow-hidden">
             <table class="w-full text-[9.5px] text-left">
-              <thead class="bg-slate-900/95 text-slate-400 uppercase text-[8.5px]">
+              <thead class="bg-[#1b1612] text-amber-200/75 uppercase text-[8.5px]">
                 <tr>
                   <th class="py-1.5 px-2">Stage</th>
                   <th class="py-1.5 px-1 text-right">0.9×</th>
@@ -1462,7 +1461,7 @@
                   <th class="py-1.5 px-1.5 text-right">Flag</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-800/70">
+              <tbody class="divide-y divide-amber-500/15">
                 ${rep.rows.map((r) => {
                   const w09 = r.ratios['0.9']?.winRate ?? 0;
                   const w10 = r.ratios['1.0']?.winRate ?? 0;
@@ -1470,10 +1469,10 @@
                   const ttk = r.ratios['1.0']?.avgRounds ?? 0;
                   const ttkColor = ttk >= 3.5 && ttk <= 7.5 ? 'text-emerald-300' : 'text-amber-300';
                   return `
-                    <tr class="hover:bg-slate-900/60">
-                      <td class="py-1.5 px-2 font-bold text-slate-200 whitespace-nowrap">
-                        ${r.isBoss ? '👑 ' : ''}${r.id}
-                        <div class="text-[8px] font-normal text-slate-500">Rec ${fmtNum(r.recPower)}</div>
+                    <tr class="hover:bg-amber-500/5">
+                      <td class="py-1.5 px-2 font-bold text-amber-50 whitespace-nowrap">
+                        ${r.isBoss ? `${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} ` : ''}${r.id}
+                        <div class="text-[8px] font-normal text-amber-100/50">Rec ${fmtNum(r.recPower)}</div>
                       </td>
                       <td class="py-1.5 px-1 text-right tabular-nums text-slate-300">${w09.toFixed(0)}%</td>
                       <td class="py-1.5 px-1 text-right tabular-nums font-extrabold ${w10 < 40 ? 'text-rose-300' : w10 > 85 ? 'text-emerald-300' : 'text-amber-200'}">${w10.toFixed(0)}%</td>
@@ -1493,12 +1492,12 @@
       resultsHTML = `
         <div class="space-y-2">
           <div class="flex items-center justify-between text-[10px] px-1">
-            <span class="font-bold text-purple-300">⚔️ ${fmtNum(rep.totalMatches)} 6v6 matches • Avg ${rep.avgRounds}r (${rep.durationMs}ms)</span>
+            <span class="font-bold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('swords', 'rq-icon-xs text-amber-300')} ${fmtNum(rep.totalMatches)} 6v6 matches • Avg ${rep.avgRounds}r (${rep.durationMs}ms)</span>
             <span class="font-bold ${rep.flaggedCount > 0 ? 'text-amber-300' : 'text-emerald-300'}">${rep.flaggedCount} outliers</span>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/80 overflow-hidden">
+          <div class="rq-well-recessed rounded-xl overflow-hidden">
             <table class="w-full text-[9.5px] text-left">
-              <thead class="bg-slate-900/95 text-slate-400 uppercase text-[8.5px]">
+              <thead class="bg-[#1b1612] text-amber-200/75 uppercase text-[8.5px]">
                 <tr>
                   <th class="py-1.5 px-2">Guardian (Lv${rep.level} ${rep.stars}★)</th>
                   <th class="py-1.5 px-1 text-right">Win%</th>
@@ -1507,14 +1506,13 @@
                   <th class="py-1.5 px-1.5 text-right">Flag</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-800/70">
+              <tbody class="divide-y divide-amber-500/15">
                 ${rep.rows.map((u) => {
-                  const el = ELEMENTS[u.element] || ELEMENTS.light;
                   return `
-                    <tr class="hover:bg-slate-900/60">
-                      <td class="py-1.5 px-2 font-bold text-slate-200 whitespace-nowrap">
-                        ${el.icon} ${u.name}${u.isApex ? ' <span class="px-1 py-[0.5px] rounded bg-amber-400/25 border border-amber-300/60 text-amber-200 text-[7.5px] font-black">APEX</span>' : ''}
-                        <div class="text-[8px] font-normal text-slate-500">${u.role} • W${u.wave || 1} • ${u.matches}g</div>
+                    <tr class="hover:bg-amber-500/5">
+                      <td class="py-1.5 px-2 font-bold text-amber-50 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1">${renderElementIcon(u.element, 'rq-icon-xs')} ${u.name}${u.isApex ? ' <span class="px-1 py-[0.5px] rounded bg-amber-400/25 border border-amber-300/60 text-amber-200 text-[7.5px] font-black">APEX</span>' : ''}</span>
+                        <div class="text-[8px] font-normal text-amber-100/50">${u.role} • W${u.wave || 1} • ${u.matches}g</div>
                       </td>
                       <td class="py-1.5 px-1 text-right tabular-nums font-extrabold ${u.winRate >= 58 ? 'text-rose-300' : u.winRate <= 42 ? 'text-amber-300' : 'text-emerald-300'}">${u.winRate.toFixed(1)}%</td>
                       <td class="py-1.5 px-1 text-right tabular-nums text-amber-200 font-bold">${u.mvpRate.toFixed(0)}%</td>
@@ -1537,32 +1535,32 @@
         : _balanceLabState.lastCampaignReport;
 
     body.innerHTML = `
-      <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-2.5 space-y-2">
+      <div class="rq-well-recessed rounded-xl p-2.5 space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300">Trials / Unit Matches</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200/85">Trials / Unit Matches</span>
           <div class="flex items-center gap-1">${trialOpts}</div>
         </div>
         <div class="grid grid-cols-3 gap-1.5">
-          <button id="btn-lab-run-campaign" class="py-2 px-2 rounded-xl btn-aether text-[10px] font-extrabold ${_balanceLabState.running ? 'opacity-50 cursor-not-allowed' : ''}" ${_balanceLabState.running ? 'disabled' : ''}>
+          <button id="btn-lab-run-campaign" class="rq-btn-bronze py-2 px-2 rounded-xl text-[10px] font-extrabold ${_balanceLabState.running ? 'opacity-50 cursor-not-allowed' : ''}" ${_balanceLabState.running ? 'disabled' : ''}>
             ▶ Story Curve
           </button>
-          <button id="btn-lab-run-nightmare" class="py-2 px-2 rounded-xl btn-gold text-[10px] font-extrabold ${_balanceLabState.running ? 'opacity-50 cursor-not-allowed' : ''}" ${_balanceLabState.running ? 'disabled' : ''}>
+          <button id="btn-lab-run-nightmare" class="btn-gold py-2 px-2 rounded-xl text-[10px] font-extrabold ${_balanceLabState.running ? 'opacity-50 cursor-not-allowed' : ''}" ${_balanceLabState.running ? 'disabled' : ''}>
             ▶ NM &amp; Spire F1–15
           </button>
-          <button id="btn-lab-run-meta" class="py-2 px-2 rounded-xl btn-arcane text-[10px] font-extrabold ${_balanceLabState.running ? 'opacity-50 cursor-not-allowed' : ''}" ${_balanceLabState.running ? 'disabled' : ''}>
+          <button id="btn-lab-run-meta" class="rq-btn-bronze py-2 px-2 rounded-xl text-[10px] font-extrabold ${_balanceLabState.running ? 'opacity-50 cursor-not-allowed' : ''}" ${_balanceLabState.running ? 'disabled' : ''}>
             ▶ ${CREATURES.length}-Unit Meta
           </button>
         </div>
         ${(_balanceLabState.lastCampaignReport || _balanceLabState.lastNightmareReport || _balanceLabState.lastMetaReport) && !_balanceLabState.running ? `
-          <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-800 flex-wrap">
+          <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-amber-500/20 flex-wrap">
             <div class="flex gap-1">
-              <button id="btn-lab-tab-campaign" class="px-2 py-1 rounded-lg text-[9.5px] font-bold border ${_balanceLabState.activeView === 'campaign' ? 'bg-sky-500/20 border-sky-400 text-sky-200' : 'bg-slate-950 border-slate-800 text-slate-400'}">Story</button>
-              <button id="btn-lab-tab-nightmare" class="px-2 py-1 rounded-lg text-[9.5px] font-bold border ${_balanceLabState.activeView === 'nightmare' ? 'bg-amber-500/20 border-amber-400 text-amber-200' : 'bg-slate-950 border-slate-800 text-slate-400'}">NM &amp; Spire</button>
-              <button id="btn-lab-tab-meta" class="px-2 py-1 rounded-lg text-[9.5px] font-bold border ${_balanceLabState.activeView === 'meta' ? 'bg-purple-500/20 border-purple-400 text-purple-200' : 'bg-slate-950 border-slate-800 text-slate-400'}">Unit Meta</button>
+              <button id="btn-lab-tab-campaign" class="rq-tab-forged px-2.5 py-1 rounded-lg text-[9.5px] font-bold ${_balanceLabState.activeView === 'campaign' ? 'is-active' : ''}">Story</button>
+              <button id="btn-lab-tab-nightmare" class="rq-tab-forged px-2.5 py-1 rounded-lg text-[9.5px] font-bold ${_balanceLabState.activeView === 'nightmare' ? 'is-active' : ''}">NM &amp; Spire</button>
+              <button id="btn-lab-tab-meta" class="rq-tab-forged px-2.5 py-1 rounded-lg text-[9.5px] font-bold ${_balanceLabState.activeView === 'meta' ? 'is-active' : ''}">Unit Meta</button>
             </div>
             ${activeReport ? `
-              <button id="btn-lab-copy-json" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-amber-200 hover:bg-slate-700 text-[9.5px] font-extrabold">
-                📋 Copy JSON
+              <button id="btn-lab-copy-json" class="rq-btn-bronze px-2.5 py-1 rounded-lg text-[9.5px] font-extrabold inline-flex items-center gap-1">
+                ${renderUiIcon('copy', 'rq-icon-xs text-amber-300')} Copy JSON
               </button>
             ` : ''}
           </div>

@@ -11184,6 +11184,918 @@ html, body {
   }
 }
 
+/* ============================================================================
+   UI REDESIGN PASS 5 (v1.8.4): SUMMON ALTAR, MENU DRAWER & SECONDARY MODALS
+   Forged Obsidian & Antique Bronze coverage for Summon, Reveal, Utility Drawer,
+   Dailies/7-Day Check-In, Codex & Bonds, Card Flip, Story Dialogue, Settings & Toasts
+   ============================================================================ */
+
+/* 1. Standalone .rq-btn-forged-gold Disabled State + Semantic Bronze Action Variants */
+.rq-btn-forged-gold:disabled {
+  opacity: 0.45;
+  filter: grayscale(0.55);
+  cursor: not-allowed;
+}
+
+.rq-btn-emerald {
+  background:
+    linear-gradient(180deg, rgba(209, 250, 229, 0.16) 0%, transparent 48%),
+    linear-gradient(180deg, #1b5e46 0%, #0f382a 100%);
+  border: 1px solid rgba(52, 211, 153, 0.62);
+  color: #d1fae5;
+  box-shadow:
+    inset 0 1px 0 rgba(209, 250, 229, 0.25),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.8),
+    0 2px 0 var(--ink-outline);
+  transition: transform 0.1s ease, filter 0.15s ease, border-color 0.15s ease;
+}
+
+.rq-btn-emerald:hover:not(:disabled) {
+  border-color: rgba(110, 231, 183, 0.88);
+  filter: brightness(1.1);
+}
+
+.rq-btn-emerald:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.rq-btn-danger {
+  background:
+    linear-gradient(180deg, rgba(255, 228, 230, 0.12) 0%, transparent 48%),
+    linear-gradient(180deg, #4b1820 0%, #240c10 100%);
+  border: 1px solid rgba(244, 63, 94, 0.56);
+  color: #fecdd3;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 230, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.82),
+    0 2px 0 var(--ink-outline);
+  transition: transform 0.1s ease, filter 0.15s ease, border-color 0.15s ease;
+}
+
+.rq-btn-danger:hover:not(:disabled) {
+  border-color: rgba(251, 113, 133, 0.86);
+  filter: brightness(1.12);
+}
+
+.rq-btn-danger:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* 2. Summon Altar — Framed Monolith Showcase, Molten Pity Trough, Forged CTAs & Reveal */
+#summon-right-pane.rq-panel-basalt {
+  background:
+    radial-gradient(ellipse 88% 36% at 50% 0%, rgba(242, 207, 126, 0.1) 0%, transparent 64%),
+    var(--surf-panel);
+  border-color: rgba(207, 161, 82, 0.56);
+}
+
+.summon-banner-kicker {
+  background:
+    linear-gradient(180deg, rgba(58, 39, 16, 0.92) 0%, rgba(22, 16, 11, 0.95) 100%);
+  border: 1px solid rgba(246, 216, 139, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.24),
+    0 2px 0 var(--ink-outline);
+}
+
+/* Featured Mythic Gallery: Centered 2-row wrap on Desktop (all 7 visible), single-row horizontal scroll on Mobile */
+#summon-featured-preview {
+  flex-wrap: wrap;
+  justify-content: center;
+  overflow-x: visible;
+  gap: 10px;
+  padding: 6px 2px;
+}
+
+#summon-featured-preview .summon-featured-card {
+  width: 120px;
+  background:
+    linear-gradient(180deg, rgba(36, 29, 21, 0.92) 0%, rgba(15, 13, 11, 0.96) 100%);
+  border: 1px solid rgba(218, 172, 92, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.18),
+    0 2px 0 var(--ink-outline),
+    0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+#summon-featured-preview .summon-featured-sprite {
+  width: 84px;
+  height: 84px;
+}
+
+.summon-pity-box {
+  background:
+    linear-gradient(180deg, rgba(16, 13, 11, 0.92) 0%, rgba(11, 9, 8, 0.96) 100%);
+  border-color: rgba(182, 128, 54, 0.44);
+}
+
+.summon-pity-track {
+  background: #0a0908;
+  border: 1px solid rgba(168, 126, 53, 0.38);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.92);
+}
+
+.summon-pity-fill {
+  background: linear-gradient(90deg, #9a5a14 0%, #d8962e 55%, #f7dc8d 100%);
+  box-shadow: 0 0 8px rgba(246, 216, 139, 0.48);
+}
+
+.apex-hero-portrait.rq-portrait-stage {
+  padding: 2px;
+  border: 2px solid rgba(246, 216, 139, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.28),
+    0 4px 16px rgba(0, 0, 0, 0.78);
+}
+
+.apex-rotation-tile {
+  background:
+    linear-gradient(180deg, rgba(30, 24, 19, 0.9) 0%, rgba(15, 13, 11, 0.95) 100%);
+  border-color: rgba(168, 126, 53, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.08), 0 1px 0 var(--ink-outline);
+}
+
+.apex-rotation-tile.is-featured {
+  background:
+    radial-gradient(ellipse 80% 70% at 18% 50%, rgba(245, 165, 42, 0.2) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(56, 39, 18, 0.94) 0%, rgba(22, 16, 11, 0.97) 100%);
+  border-color: rgba(246, 216, 139, 0.84);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.28),
+    0 0 12px rgba(245, 158, 11, 0.24);
+}
+
+/* Summon 10x Winged CTA & Tucked -10% Bronze Medallion Tag (Clears Right Wing Endcap) */
+#btn-summon-10 {
+  padding-left: 26px;
+  padding-right: 26px;
+}
+
+.summon-discount-badge {
+  top: -7px;
+  right: 8px;
+  padding: 1.5px 7px;
+  background:
+    linear-gradient(180deg, rgba(255, 240, 200, 0.16) 0%, transparent 50%),
+    linear-gradient(180deg, #9a2a2a 0%, #5c1317 100%);
+  border: 1px solid rgba(246, 216, 139, 0.85);
+  color: #fff3cc;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.82);
+}
+
+/* Pull Milestones: Beveled 5-Column Tiles with Non-Truncating 2-Line Labels */
+.summon-milestone-tile {
+  background:
+    linear-gradient(180deg, rgba(31, 25, 20, 0.94) 0%, rgba(16, 13, 11, 0.97) 100%);
+  border-color: rgba(168, 126, 53, 0.34);
+  color: #cbbba2;
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.09), 0 1px 0 var(--ink-outline);
+}
+
+.summon-milestone-tile.is-claimable {
+  background:
+    linear-gradient(180deg, rgba(84, 56, 20, 0.96) 0%, rgba(34, 23, 12, 0.98) 100%);
+  border-color: rgba(246, 216, 139, 0.92);
+  color: #fff5d0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.38),
+    0 0 14px rgba(245, 158, 11, 0.34);
+}
+
+.summon-milestone-tile.is-claimed {
+  background: linear-gradient(180deg, rgba(14, 42, 32, 0.72) 0%, rgba(11, 22, 18, 0.92) 100%);
+  border-color: rgba(52, 211, 153, 0.44);
+  color: #6ee7b7;
+  opacity: 0.84;
+}
+
+.summon-milestone-label {
+  font-size: 7.75px;
+  font-weight: 700;
+  line-height: 1.08;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  text-align: center;
+}
+
+/* Wishlist Chips & Summon History Rows */
+.wl-chip-btn {
+  background: linear-gradient(180deg, #241e18 0%, #14110e 100%);
+  border-color: rgba(168, 126, 53, 0.32);
+  color: #b7aa96;
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.08), 0 1px 0 var(--ink-outline);
+}
+
+.wl-chip-btn:hover:not(.is-selected) {
+  border-color: rgba(218, 172, 92, 0.56);
+  color: #f3e6cc;
+}
+
+.wl-chip-btn.wl-chip-mythic.is-selected {
+  background:
+    linear-gradient(180deg, rgba(255, 248, 224, 0.2) 0%, transparent 48%),
+    var(--surf-forged-active);
+  border-color: rgba(246, 216, 139, 0.9);
+  color: #fff5d0;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.4), 0 0 10px rgba(245, 158, 11, 0.32);
+}
+
+.wl-chip-btn.wl-chip-epic.is-selected {
+  background:
+    linear-gradient(180deg, rgba(243, 232, 255, 0.16) 0%, transparent 48%),
+    linear-gradient(180deg, #683396 0%, #3d1a5e 100%);
+  border-color: rgba(216, 180, 254, 0.78);
+  color: #f5ecff;
+  box-shadow: inset 0 1px 0 rgba(243, 232, 255, 0.32), 0 0 10px rgba(168, 85, 247, 0.32);
+}
+
+.summon-history-row {
+  background: linear-gradient(180deg, rgba(29, 24, 19, 0.92) 0%, rgba(15, 13, 11, 0.96) 100%);
+  border: 1px solid rgba(168, 126, 53, 0.28);
+}
+
+/* Ceremonial Summon Reveal Overlay & Beveled Reveal Cards */
+.summon-reveal-overlay {
+  background:
+    radial-gradient(ellipse 75% 58% at 50% 42%, rgba(72, 49, 20, 0.34) 0%, rgba(10, 9, 8, 0.95) 72%),
+    var(--surf-panel);
+}
+
+.summon-reveal-card {
+  border: 1.5px solid rgba(182, 128, 54, 0.56);
+  background:
+    linear-gradient(180deg, rgba(36, 29, 22, 0.96) 0%, rgba(15, 13, 11, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.18),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.84),
+    0 2px 0 var(--ink-outline),
+    0 10px 24px rgba(0, 0, 0, 0.72);
+}
+
+.summon-reveal-card[data-rarity="epic"] {
+  border-color: rgba(192, 132, 252, 0.74);
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 10%, rgba(168, 85, 247, 0.24) 0%, transparent 72%),
+    linear-gradient(180deg, #271b2f 0%, #151117 100%);
+}
+
+.summon-reveal-card[data-rarity="mythic"] {
+  border-color: rgba(246, 216, 139, 0.94);
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 12%, rgba(245, 165, 42, 0.3) 0%, transparent 72%),
+    linear-gradient(180deg, #3a2713 0%, #18120c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.42),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.85),
+    0 2px 0 var(--ink-outline),
+    0 0 22px rgba(245, 158, 11, 0.42);
+}
+
+.summon-reveal-portrait.rq-portrait-stage {
+  padding: 2px;
+}
+
+.mythic-selector-row {
+  background:
+    linear-gradient(180deg, rgba(34, 27, 21, 0.94) 0%, rgba(16, 14, 12, 0.98) 100%);
+  border: 1px solid rgba(182, 128, 54, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.12), 0 2px 0 var(--ink-outline);
+}
+
+.mythic-selector-row:hover {
+  border-color: rgba(246, 216, 139, 0.82);
+}
+
+.mythic-selector-portrait.rq-portrait-stage {
+  padding: 2px;
+}
+
+/* 3. Utility Menu Drawer (#utility-drawer.rq-panel-basalt beats legacy ID overrides) */
+#utility-drawer.rq-panel-basalt {
+  background:
+    radial-gradient(ellipse 90% 34% at 50% 0%, rgba(242, 207, 126, 0.11) 0%, transparent 66%),
+    var(--surf-panel);
+  border: none;
+  border-left: 2px solid rgba(207, 161, 82, 0.58);
+  box-shadow:
+    inset 1px 0 0 rgba(255, 244, 214, 0.18),
+    inset 3px 0 12px rgba(0, 0, 0, 0.65),
+    -18px 0 46px rgba(0, 0, 0, 0.9);
+}
+
+#utility-drawer.rq-panel-basalt:not(.hidden) {
+  display: flex;
+}
+
+#utility-drawer.rq-panel-basalt.hidden {
+  display: none;
+}
+
+.utility-drawer-head {
+  background:
+    linear-gradient(180deg, rgba(38, 30, 22, 0.86) 0%, rgba(17, 14, 12, 0.94) 100%);
+}
+
+.utility-jump-row {
+  background:
+    linear-gradient(180deg, rgba(32, 26, 20, 0.94) 0%, rgba(16, 14, 12, 0.98) 100%);
+  border: 1px solid rgba(168, 126, 53, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.1), 0 1px 0 var(--ink-outline);
+}
+
+.utility-jump-row:hover {
+  border-color: rgba(246, 216, 139, 0.72);
+}
+
+/* 4. Daily Missions, 7-Day Check-In & Sculpted Liveness Chests */
+.checkin-card.rq-well-recessed {
+  background: var(--surf-well);
+  border: 1px solid rgba(182, 128, 54, 0.44);
+}
+
+.checkin-tile {
+  background:
+    linear-gradient(180deg, rgba(30, 24, 19, 0.94) 0%, rgba(15, 13, 11, 0.98) 100%);
+  border-color: rgba(168, 126, 53, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.1), 0 1px 0 var(--ink-outline);
+}
+
+.checkin-tile.is-grand {
+  border-color: rgba(246, 216, 139, 0.68);
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 15%, rgba(245, 165, 42, 0.22) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(54, 38, 18, 0.96) 0%, rgba(20, 15, 11, 0.98) 100%);
+}
+
+.checkin-tile.is-ready {
+  background:
+    linear-gradient(180deg, rgba(255, 248, 224, 0.18) 0%, transparent 45%),
+    var(--surf-forged-active);
+  border-color: rgba(246, 216, 139, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.42),
+    0 0 14px rgba(245, 158, 11, 0.42);
+}
+
+.checkin-grand-art,
+.liveness-chest-art {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkin-grand-art {
+  width: 22px;
+  height: 22px;
+}
+
+.checkin-grand-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.88));
+}
+
+.liveness-chest-art {
+  width: 28px;
+  height: 28px;
+}
+
+.liveness-chest-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.88));
+}
+
+.liveness-chest-tile {
+  background:
+    linear-gradient(180deg, rgba(33, 27, 21, 0.94) 0%, rgba(16, 13, 11, 0.98) 100%);
+  border-color: rgba(168, 126, 53, 0.36);
+  color: #cbbba2;
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.1), 0 1px 0 var(--ink-outline);
+}
+
+.liveness-chest-tile.is-claimable {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 15%, rgba(245, 165, 42, 0.24) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(72, 48, 18, 0.96) 0%, rgba(26, 19, 12, 0.98) 100%);
+  border-color: rgba(246, 216, 139, 0.92);
+  color: #fff5d0;
+}
+
+.liveness-chest-tile.is-claimed {
+  background: linear-gradient(180deg, rgba(14, 40, 31, 0.72) 0%, rgba(11, 20, 17, 0.9) 100%);
+  border-color: rgba(52, 211, 153, 0.42);
+  color: #6ee7b7;
+  opacity: 0.82;
+}
+
+.liveness-chest-tile.is-claimed .liveness-chest-img,
+.checkin-tile.is-claimed .checkin-grand-img {
+  opacity: 0.5;
+  filter: grayscale(0.45);
+}
+
+.liveness-chest-check {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6ee7b7;
+  font-size: 13px;
+  font-weight: 900;
+  text-shadow: 0 1px 3px #000;
+}
+
+.daily-task-card {
+  background:
+    linear-gradient(180deg, rgba(33, 27, 21, 0.94) 0%, rgba(16, 14, 12, 0.98) 100%);
+  border-color: rgba(168, 126, 53, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.1), 0 2px 0 var(--ink-outline);
+}
+
+.daily-task-card.is-claimable {
+  background:
+    radial-gradient(ellipse 75% 65% at 15% 0%, rgba(242, 207, 126, 0.16) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(50, 37, 22, 0.96) 0%, rgba(20, 16, 12, 0.98) 100%);
+  border-color: rgba(246, 216, 139, 0.78);
+}
+
+.daily-task-card.is-claimed {
+  opacity: 0.68;
+  border-color: rgba(125, 115, 102, 0.28);
+}
+
+/* 5. Reliquary Codex & Bonds (Fixed 2px Portrait Padding + Forged Basalt Sections) */
+.codex-tab-bar.rq-well-recessed {
+  gap: 6px;
+}
+
+.codex-tab-btn.rq-tab-forged {
+  padding: 7px 10px;
+  border-radius: 9px;
+}
+
+.codex-section-panel.rq-well-recessed {
+  border-color: rgba(168, 126, 53, 0.38);
+}
+
+.codex-section-panel.is-unlocked,
+.codex-section-panel.is-apex {
+  border-color: rgba(218, 172, 92, 0.58);
+}
+
+.codex-guardian-card {
+  background:
+    linear-gradient(180deg, rgba(31, 25, 20, 0.94) 0%, rgba(15, 13, 11, 0.98) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.08), 0 1px 0 var(--ink-outline);
+}
+
+/* Enforce fixed 2px padding on Codex portraits (overrides legacy 4% percentage padding) */
+.codex-guardian-portrait,
+.codex-pact-portrait {
+  padding: 2px;
+}
+
+.codex-pact-card {
+  background:
+    linear-gradient(180deg, rgba(33, 27, 21, 0.94) 0%, rgba(16, 14, 12, 0.98) 100%);
+  border-color: rgba(168, 126, 53, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.1), 0 2px 0 var(--ink-outline);
+}
+
+.codex-pact-card.is-active {
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 0%, rgba(245, 165, 42, 0.2) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(56, 40, 20, 0.96) 0%, rgba(20, 16, 12, 0.98) 100%);
+  border-color: rgba(246, 216, 139, 0.84);
+}
+
+/* 6. Bonus 3-Card Flip Reliquary Backs & Revealed Faces */
+.rq-flip-card-back {
+  position: relative;
+  border: 2px solid rgba(218, 172, 92, 0.72);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(245, 165, 42, 0.22) 0%, transparent 66%),
+    var(--surf-panel);
+  box-shadow:
+    inset 0 0 0 3px rgba(36, 26, 14, 0.88),
+    inset 0 0 0 4px rgba(242, 207, 126, 0.28),
+    inset 0 1px 0 rgba(255, 248, 224, 0.26),
+    0 3px 0 var(--ink-outline),
+    0 10px 22px rgba(0, 0, 0, 0.72);
+}
+
+.rq-flip-card-back::before,
+.rq-flip-card-back::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  width: 14px;
+  height: 14px;
+  background: url('../assets/ui/frame_corner_forged.svg') top left / 14px 14px no-repeat;
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+.rq-flip-card-back::before { left: 3px; }
+.rq-flip-card-back::after { right: 3px; transform: scaleX(-1); }
+
+.rq-flip-card-back:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: rgba(255, 232, 163, 0.96);
+  box-shadow:
+    inset 0 0 0 3px rgba(48, 34, 16, 0.88),
+    inset 0 0 0 4px rgba(255, 232, 163, 0.4),
+    0 4px 0 var(--ink-outline),
+    0 0 20px rgba(245, 158, 11, 0.36);
+}
+
+.rq-flip-crest-wrap {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rq-flip-crest-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.88));
+}
+
+.rq-flip-card-face {
+  border: 1.5px solid rgba(168, 126, 53, 0.36);
+  background:
+    linear-gradient(180deg, rgba(30, 25, 20, 0.92) 0%, rgba(14, 12, 10, 0.97) 100%);
+}
+
+.rq-flip-card-face.is-chosen {
+  border: 2px solid rgba(246, 216, 139, 0.92);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 18%, rgba(245, 165, 42, 0.24) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(56, 39, 18, 0.96) 0%, rgba(22, 16, 12, 0.98) 100%);
+  transform: scale(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.38),
+    0 0 20px rgba(245, 158, 11, 0.36);
+}
+
+.rq-flip-card-face.is-missed {
+  opacity: 0.52;
+}
+
+/* 7. Pre-Boss Story Dialogue Overlay (Forged Obsidian & Bronze Plates) */
+.story-top-bar.rq-panel-basalt {
+  padding: 7px 12px;
+  border-radius: 12px;
+}
+
+.story-dialogue-box.rq-panel-basalt.rq-frame-bronze {
+  padding: 14px 18px;
+  border-radius: 16px;
+}
+
+.story-dialogue-box.rq-panel-basalt.rq-frame-bronze.is-boss {
+  border-color: rgba(244, 63, 94, 0.72);
+  box-shadow:
+    inset 0 0 0 var(--frame-border-w) rgba(46, 16, 22, 0.88),
+    inset 0 1px 0 rgba(255, 228, 230, 0.22),
+    0 2px 0 var(--ink-outline),
+    0 18px 42px rgba(0, 0, 0, 0.9);
+}
+
+.story-speaker-plate.is-ally {
+  background:
+    linear-gradient(180deg, rgba(66, 46, 20, 0.92) 0%, rgba(28, 20, 12, 0.96) 100%);
+  border-color: rgba(246, 216, 139, 0.68);
+  color: #fff3cc;
+}
+
+.story-speaker-plate.is-boss {
+  background:
+    linear-gradient(180deg, rgba(108, 22, 36, 0.92) 0%, rgba(44, 12, 18, 0.96) 100%);
+  border-color: rgba(253, 164, 175, 0.68);
+  color: #ffe4e6;
+}
+
+.story-beat-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(168, 126, 53, 0.34);
+  border: 1px solid rgba(168, 126, 53, 0.44);
+}
+
+.story-beat-pip.is-active {
+  background: #f6d88b;
+  border-color: #fff5d0;
+  box-shadow: 0 0 6px rgba(246, 216, 139, 0.7);
+}
+
+/* 8. Audio Mixer Popover, Forged Obsidian Toasts, PWA Banner & Portrait Guard */
+#audio-mixer-popover.rq-panel-basalt {
+  background:
+    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(242, 207, 126, 0.12) 0%, transparent 66%),
+    var(--surf-panel);
+  border: 1.5px solid rgba(218, 172, 92, 0.64);
+  backdrop-filter: none;
+}
+
+.rq-toast {
+  background:
+    linear-gradient(180deg, rgba(36, 29, 21, 0.97) 0%, rgba(16, 14, 12, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.2),
+    0 2px 0 var(--ink-outline),
+    0 10px 26px rgba(0, 0, 0, 0.8);
+}
+
+.rq-toast-info {
+  border-color: rgba(218, 172, 92, 0.62);
+  color: #f6ead2;
+}
+
+.rq-toast-success {
+  background:
+    linear-gradient(180deg, rgba(16, 54, 40, 0.97) 0%, rgba(10, 28, 22, 0.98) 100%);
+  border-color: rgba(52, 211, 153, 0.68);
+  color: #d1fae5;
+}
+
+.rq-toast-warn {
+  background:
+    linear-gradient(180deg, rgba(66, 44, 16, 0.97) 0%, rgba(28, 19, 10, 0.98) 100%);
+  border-color: rgba(246, 216, 139, 0.78);
+  color: #fef3c7;
+}
+
+.rq-toast-error {
+  background:
+    linear-gradient(180deg, rgba(78, 18, 28, 0.97) 0%, rgba(34, 10, 14, 0.98) 100%);
+  border-color: rgba(251, 113, 133, 0.72);
+  color: #ffe4e6;
+}
+
+.pwa-update-banner {
+  background:
+    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(242, 207, 126, 0.14) 0%, transparent 66%),
+    var(--surf-panel);
+  border-color: rgba(246, 216, 139, 0.82);
+}
+
+.rotate-device-card {
+  background:
+    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(242, 207, 126, 0.14) 0%, transparent 66%),
+    var(--surf-panel);
+  border-color: rgba(218, 172, 92, 0.68);
+}
+
+/* 9. Mobile-Landscape (852x393) Pass 5 Compactness & Zero-Clipping Guards */
+@media (max-height: 500px) {
+  /* Standard Summon: Slightly taller horizontal featured row while keeping Mythic Pity + drop rates 100% above fold */
+  #summon-standard-banner .summon-banner-scroll {
+    padding: 6px 10px 8px;
+    gap: 4px;
+  }
+
+  #summon-standard-banner .summon-banner-kicker {
+    padding: 1px 8px;
+    font-size: 9px;
+  }
+
+  #summon-standard-banner h2 {
+    font-size: 0.98rem;
+    line-height: 1.1;
+  }
+
+  #summon-guarantee-hint {
+    font-size: 9.5px;
+    line-height: 1.2;
+  }
+
+  #summon-featured-preview {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 3px 0;
+    scrollbar-width: none;
+  }
+
+  #summon-featured-preview::-webkit-scrollbar {
+    display: none;
+  }
+
+  #summon-featured-preview .summon-featured-card {
+    width: 74px;
+    padding: 4px;
+    gap: 3px;
+    border-radius: 12px;
+  }
+
+  #summon-featured-preview .summon-featured-sprite {
+    width: 54px;
+    height: 54px;
+  }
+
+  #summon-featured-preview .summon-featured-name {
+    font-size: 9px;
+    line-height: 1.1;
+  }
+
+  #summon-standard-banner .summon-pity-box {
+    padding: 5px 8px;
+    gap: 3px;
+  }
+
+  #summon-standard-banner .summon-pity-box > * + * {
+    margin-top: 3px;
+  }
+
+  #summon-standard-banner .summon-pity-box .text-xs {
+    font-size: 10px;
+    line-height: 1.15;
+  }
+
+  /* Apex Rate-Up Banner compact hero on 393px height */
+  #summon-apex-banner .summon-banner-scroll {
+    padding: 7px 10px;
+    gap: 6px;
+  }
+
+  #summon-apex-banner .apex-hero-portrait {
+    width: 78px;
+    height: 78px;
+  }
+
+  /* Summon 10x CTA & -10% badge clear of right wing endcap at 852x393 */
+  #btn-summon-10 {
+    padding-left: 20px;
+    padding-right: 20px;
+    background-position: left 5px center, right 5px center, center, center;
+    background-size: 9px 68%, 9px 68%, 100% 100%, 100% 100%;
+  }
+
+  .summon-discount-badge {
+    top: -6px;
+    right: 6px;
+    padding: 1px 5px;
+    font-size: 8px;
+  }
+
+  /* Pull Milestones 5-column tiles: 120x Mythic Selector fits cleanly on 2 lines inside tile */
+  .summon-milestones-grid {
+    gap: 3px;
+  }
+
+  .summon-milestone-tile {
+    padding: 4px 2px;
+    gap: 1.5px;
+    border-radius: 9px;
+  }
+
+  .summon-milestone-label {
+    font-size: 6.75px;
+    line-height: 1.05;
+  }
+
+  /* 10x Summon Reveal (2x5 grid): fits completely above footer with zero vertical clipping on 393px height */
+  #summon-reveal-modal {
+    padding: 8px 12px;
+  }
+
+  #summon-reveal-modal .summon-reveal-head {
+    padding-bottom: 5px;
+  }
+
+  #summon-reveal-modal .summon-reveal-head h3 {
+    font-size: 14px;
+    line-height: 1.15;
+  }
+
+  #summon-reveal-modal .summon-reveal-head p {
+    font-size: 10px;
+  }
+
+  #summon-reveal-grid {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .summon-reveal-multi {
+    gap: 6px;
+  }
+
+  .summon-reveal-card.is-multi {
+    padding: 4px 4px 5px;
+    gap: 2px;
+    border-radius: 12px;
+  }
+
+  .summon-reveal-card.is-multi .summon-reveal-portrait {
+    width: 52px;
+    height: 52px;
+    margin-top: 4px;
+  }
+
+  .summon-reveal-card.is-multi .summon-reveal-meta {
+    font-size: 7.5px;
+    line-height: 1.1;
+  }
+
+  .summon-reveal-card.is-multi .summon-reveal-name {
+    font-size: 10px;
+    line-height: 1.15;
+  }
+
+  .summon-reveal-card.is-multi .summon-reveal-title {
+    display: none;
+  }
+
+  #summon-reveal-footer {
+    padding-top: 6px;
+    gap: 8px;
+  }
+
+  #summon-reveal-footer button {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: 11px;
+  }
+
+  /* Compact Secondary Modals at 393px Height */
+  #dailies-modal,
+  #codex-modal,
+  #reset-modal,
+  #card-flip-modal,
+  #mythic-selector-modal,
+  #sweep-result-modal,
+  #balance-lab-modal {
+    padding: 8px;
+  }
+
+  #dailies-modal .rq-modal-shell,
+  #codex-modal .rq-modal-shell,
+  #reset-modal .rq-modal-shell,
+  #mythic-selector-modal .rq-modal-shell,
+  #sweep-result-modal .rq-modal-shell,
+  #balance-lab-modal .rq-modal-shell {
+    max-height: 94%;
+  }
+
+  #reset-modal .rq-modal-shell {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  #dailies-modal-body,
+  #mythic-selector-modal-body,
+  #sweep-modal-body,
+  #card-flip-modal-body,
+  #balance-lab-modal-body {
+    padding: 8px 10px;
+  }
+
+  .liveness-chest-art,
+  .liveness-chest-img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .checkin-grand-art,
+  .checkin-grand-img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .rq-flip-card-back,
+  .rq-flip-card-face {
+    height: 104px;
+  }
+
+  .rq-flip-crest-wrap,
+  .rq-flip-crest-img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .story-dialogue-box.rq-panel-basalt.rq-frame-bronze {
+    padding: 9px 13px;
+  }
+}
+
 
 
 

@@ -636,12 +636,12 @@
         <div class="story-backdrop" style="background-image: url('${mapMeta?.backdrop || 'assets/backdrops/chapter_1.webp'}');"></div>
         <div class="story-scrim"></div>
         <div class="story-stage">
-          <div class="story-top-bar">
+          <div class="story-top-bar rq-panel-basalt">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-extrabold">Stage ${stageId}</span>
+              <span class="rq-well-pill px-2 py-0.5 rounded-md text-amber-200 text-[11px] font-extrabold shrink-0">Stage ${stageId}</span>
               <span class="font-display text-xs font-extrabold tracking-wider text-amber-100 uppercase truncate">${story.title}</span>
             </div>
-            <button type="button" id="btn-story-skip" class="btn-steel px-3 py-1 rounded-lg text-xs font-extrabold text-slate-200 shrink-0 inline-flex items-center gap-1">
+            <button type="button" id="btn-story-skip" class="rq-btn-bronze px-3 py-1 rounded-lg text-xs font-extrabold shrink-0 inline-flex items-center gap-1">
               <span>Skip</span> ${renderUiIcon('skip', 'rq-icon-xs')}
             </button>
           </div>
@@ -652,22 +652,22 @@
             </div>
           </div>
 
-          <div class="story-dialogue-box ${isBoss ? 'is-boss' : 'is-ally'}" id="story-dialogue-card">
+          <div class="story-dialogue-box rq-panel-basalt rq-frame-bronze ${isBoss ? 'is-boss' : 'is-ally'}" id="story-dialogue-card">
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold inline-flex items-center gap-1 ${isBoss ? 'bg-rose-500/20 border-rose-400/55 text-rose-200' : 'bg-amber-500/20 border-amber-400/55 text-amber-200'}">
+                <span class="story-speaker-plate px-2.5 py-0.5 rounded-md border text-[10px] font-extrabold inline-flex items-center gap-1 ${isBoss ? 'is-boss' : 'is-ally'}">
                   ${tpl?.element ? renderElementIcon(tpl.element, 'rq-icon-xs') : renderUiIcon('star', 'rq-icon-xs')} ${beat.speakerName}
                 </span>
-                <span class="text-[11px] font-bold text-slate-400 truncate">${beat.speakerTitle || ''}</span>
+                <span class="text-[11px] font-bold text-amber-100/65 truncate">${beat.speakerTitle || ''}</span>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                ${story.beats.map((_, i) => `<span class="w-1.5 h-1.5 rounded-full ${i === beatIndex ? 'bg-amber-300' : 'bg-slate-600'}"></span>`).join('')}
+                ${story.beats.map((_, i) => `<span class="story-beat-pip ${i === beatIndex ? 'is-active' : ''}"></span>`).join('')}
               </div>
             </div>
             <p class="story-dialogue-text">${beat.line}</p>
-            <div class="flex items-center justify-between mt-3 pt-2 border-t border-amber-400/15">
-              <span class="text-[10px] font-bold text-slate-400">Tap to continue</span>
-              <button type="button" id="btn-story-next" class="${isLast ? 'btn-gold btn-cta-sheen' : 'btn-steel'} px-4 py-1.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+            <div class="flex items-center justify-between mt-3 pt-2 border-t border-amber-500/20">
+              <span class="text-[10px] font-bold text-amber-100/55">Tap to continue</span>
+              <button type="button" id="btn-story-next" class="${isLast && typeof onComplete === 'function' ? 'rq-btn-forged-gold btn-cta-sheen' : isLast ? 'btn-gold' : 'rq-btn-bronze'} py-1.5 px-4 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
                 ${isLast ? (typeof onComplete === 'function' ? `${renderUiIcon('swords', 'rq-icon-xs')} Enter Battle` : '✓ Close') : 'Next →'}
               </button>
             </div>
