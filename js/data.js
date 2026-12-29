@@ -2307,7 +2307,7 @@
     Object.freeze({
       id: 'enhance_relic',
       title: 'Enhance a Relic',
-      description: 'Upgrade any Relic by +1 in the Squad modal',
+      description: 'Enhance any Relic on the Squad screen',
       icon: '🔨',
       target: 1,
       points: 25,

@@ -762,19 +762,16 @@
 
     <!-- ==================== MODAL: RELIC FORGE ==================== -->
     <div id="relic-forge-modal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="rq-modal-shell w-full max-w-[660px] max-h-[92%] rounded-2xl flex flex-col overflow-hidden">
-        <div class="px-4 py-3 border-b border-amber-500/25 flex items-center justify-between gap-2 shrink-0">
+      <div class="rq-modal-shell forge-modal-shell rounded-2xl flex flex-col overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-amber-500/25 flex items-center justify-between gap-2 shrink-0">
           <div class="min-w-0">
             <h3 class="font-display text-sm font-bold text-amber-200 tracking-wide inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 9h16l-2.4 4.5H6.4L4 9Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 13.5 7 19.5h10l-1.5-6M9 5.5h6M12 5.5V9"/></svg>AETHER RELIC FORGE</h3>
-            <p class="text-xs text-amber-100/65">Transmute Salvage Dust into targeted Mechanical &amp; Classic Relic Sets</p>
+            <p class="text-[11px] text-amber-100/65 truncate">Transmute Salvage Dust into targeted Trait &amp; Classic Relic Sets</p>
           </div>
-          <button id="btn-close-relic-forge-modal" type="button" class="rq-modal-close rq-btn-bronze w-8 h-8 rounded-lg text-amber-200 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+          <button id="btn-close-relic-forge-modal" type="button" class="rq-modal-close rq-btn-bronze w-8 h-8 rounded-lg text-amber-200 hover:text-white flex items-center justify-center font-bold text-xs shrink-0">✕</button>
         </div>
-        <div id="relic-forge-modal-body" class="flex-1 min-h-0 p-3.5 scroll-area space-y-2.5">
+        <div id="relic-forge-modal-body" class="flex-1 min-h-0 forge-modal-body scroll-area">
           <!-- Populated dynamically by ModesUI.openRelicForgeModal -->
-        </div>
-        <div id="relic-forge-modal-footer" class="forge-modal-footer shrink-0 px-3.5 py-2.5">
-          <!-- Pinned Forge CTA injected dynamically -->
         </div>
       </div>
     </div>
@@ -929,7 +926,7 @@
               Close
             </button>
             <div id="settings-build-stamp" class="pt-1 text-center text-[10px] font-mono tracking-wide text-amber-100/50">
-              Aether Reliquary v1.8.6 • Cache v58
+              Aether Reliquary v1.8.7 • Cache v59
             </div>
           </div>
         </div>
@@ -940,7 +937,7 @@
     <div id="audio-mixer-popover" class="hidden audio-mixer-popover rq-panel-basalt" role="dialog" aria-label="Audio &amp; Volume Controls">
       <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-amber-500/25">
         <span class="font-display text-[11px] font-extrabold uppercase tracking-widest text-amber-200">Audio Mixer</span>
-        <button id="btn-close-audio-popover" type="button" class="rq-btn-bronze w-6 h-6 rounded-md text-amber-200 hover:text-white flex items-center justify-center text-[10px] font-bold" aria-label="Close Audio Mixer">✕</button>
+        <button id="btn-close-audio-popover" type="button" class="rq-btn-bronze w-7 h-7 shrink-0 rounded-md text-amber-200 hover:text-white flex items-center justify-center text-xs font-bold" aria-label="Close Audio Mixer">✕</button>
       </div>
       <div class="space-y-2.5">
         <div class="flex items-center gap-2">

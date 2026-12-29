@@ -28,6 +28,8 @@
   --battle-drawer-bottom: 60px;
   --wb-hud-clearance: 74px;
   --wb-hud-w: clamp(276px, 46cqw, 470px);
+  --safe-l: 0px;
+  --safe-r: 0px;
   /* Forged Obsidian & Antique Bronze Material System (v1.8.0+) */
   --frame-border-w: 4px;
   --bronze-bright: #f6d88b;
@@ -11791,11 +11793,34 @@ html, body {
 
 /* 8. Audio Mixer Popover, Forged Obsidian Toasts, PWA Banner & Portrait Guard */
 #audio-mixer-popover.rq-panel-basalt {
+  position: absolute;
+  top: calc(var(--hud-top-h, 44px) + 6px);
+  right: calc(12px + var(--safe-r, 0px));
+  width: 256px;
+  max-width: calc(100% - 24px - var(--safe-l, 0px) - var(--safe-r, 0px));
+  height: auto;
+  z-index: 60;
   background:
     radial-gradient(ellipse 90% 42% at 50% 0%, rgba(242, 207, 126, 0.12) 0%, transparent 66%),
     var(--surf-panel);
   border: 1.5px solid rgba(218, 172, 92, 0.64);
   backdrop-filter: none;
+}
+
+#audio-mixer-popover.rq-panel-basalt.hidden {
+  display: none;
+}
+
+#app-shell.is-battle-fullscreen #audio-mixer-popover.rq-panel-basalt {
+  top: calc(var(--battle-hud-h, 42px) + 6px);
+}
+
+#btn-close-audio-popover {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  flex-shrink: 0;
 }
 
 .rq-toast {
@@ -12682,17 +12707,25 @@ html, body {
     --safe-r: max(12px, env(safe-area-inset-right, 0px));
   }
 
+  #app-shell {
+    background: #050404;
+    padding-left: var(--safe-l);
+    padding-right: var(--safe-r);
+  }
+
   #nav-rail {
-    width: calc(56px + var(--safe-l));
+    width: 58px;
     padding-top: 10px;
-    padding-left: calc(var(--safe-l) + 2px);
-    padding-right: 6px;
+    padding-left: 4px;
+    padding-right: 4px;
     padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    border-left: 1px solid rgba(182, 128, 54, 0.42);
+    border-right: 2px solid rgba(182, 128, 54, 0.62);
   }
 
   #nav-rail::before,
   #nav-rail::after {
-    left: calc(50% + (var(--safe-l) - 4px) / 2);
+    left: 50%;
   }
 
   #nav-rail::before {
@@ -12704,34 +12737,228 @@ html, body {
   }
 
   #app-workspace {
-    padding-right: var(--safe-r);
+    background: var(--surf-shell);
+    padding-right: 0;
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   #app-shell.is-battle-fullscreen #app-workspace {
-    padding-left: max(8px, env(safe-area-inset-left, 0px));
-    padding-right: max(8px, env(safe-area-inset-right, 0px));
+    padding-left: 0;
+    padding-right: 0;
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  /* Keep slide-over Utility Drawer & Audio Mixer clear of iPhone Dynamic Island + right bezel */
+  /* Slide-over Utility Drawer sits inside #app-workspace which already clears --safe-r */
   #utility-drawer.rq-panel-basalt {
-    width: calc(min(330px, 46vw) + max(8px, env(safe-area-inset-right, 0px)));
-    padding-right: max(8px, calc(env(safe-area-inset-right, 0px) + 6px));
+    width: min(320px, 44vw);
+    padding-right: 0;
   }
 
   #utility-drawer.rq-panel-basalt > .scroll-area {
     padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
   }
 
-  #audio-mixer-popover.audio-mixer-popover {
-    right: calc(12px + max(0px, env(safe-area-inset-right, 0px)));
-    max-width: calc(100% - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
-  }
-
   #battle-log-drawer,
   #battle-unit-inspector {
     max-width: calc(100% - 20px);
+  }
+}
+
+/* ============================================================================
+   v1.8.7 RELIC FORGE ZERO-SCROLL 2-COLUMN LANDSCAPE LAYOUT
+   ============================================================================ */
+.forge-modal-shell {
+  width: 100%;
+  max-width: min(780px, 92%);
+  max-height: 92%;
+}
+
+.forge-modal-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+}
+
+.forge-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.forge-col-left,
+.forge-col-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+}
+
+.forge-col-right {
+  justify-content: space-between;
+}
+
+.forge-resource-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.forge-set-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  flex: 1 1 auto;
+}
+
+.forge-set-card {
+  padding: 7px 5px 6px;
+  gap: 3px;
+  justify-content: center;
+}
+
+.forge-set-card .forge-set-bonus {
+  font-size: 8.5px;
+  line-height: 1.18;
+  color: rgba(254, 243, 199, 0.65);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.forge-selected-panel {
+  padding: 9px 10px;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  justify-content: space-between;
+}
+
+.forge-rarity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.forge-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.forge-slot-grid .forge-option-btn {
+  padding: 5px 3px;
+  font-size: 9.5px;
+}
+
+.forge-last-forged-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(252, 211, 77, 0.65);
+  background: linear-gradient(180deg, rgba(58, 43, 20, 0.72) 0%, rgba(20, 16, 12, 0.94) 100%);
+}
+
+@media (max-height: 500px) {
+  #relic-forge-modal {
+    padding: 6px;
+  }
+
+  .forge-modal-shell {
+    max-width: min(780px, 94%);
+    max-height: 95%;
+  }
+
+  #relic-forge-modal .rq-modal-shell > div:first-child {
+    padding: 6px 11px;
+  }
+
+  .forge-modal-body {
+    padding: 7px 10px;
+  }
+
+  .forge-layout-grid {
+    gap: 8px;
+  }
+
+  .forge-col-left,
+  .forge-col-right {
+    gap: 6px;
+  }
+
+  .forge-resource-bar {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+
+  .forge-set-grid {
+    gap: 5px;
+  }
+
+  .forge-set-card {
+    padding: 5px 3px 4px;
+    gap: 2px;
+    border-radius: 9px;
+  }
+
+  .forge-set-card .relic-emblem-md {
+    width: 28px;
+    height: 28px;
+  }
+
+  .forge-set-card .forge-set-name {
+    font-size: 9.5px;
+  }
+
+  .forge-set-card .forge-set-bonus {
+    font-size: 8px;
+    -webkit-line-clamp: 1;
+  }
+
+  .forge-set-tag {
+    top: 2px;
+    right: 2px;
+    padding: 0 3px;
+    font-size: 6.5px;
+  }
+
+  .forge-selected-panel {
+    padding: 7px 8px;
+    gap: 5px;
+  }
+
+  .forge-selected-panel .relic-emblem-lg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .forge-rarity-grid .forge-option-btn {
+    padding: 5px 5px;
+    font-size: 9.5px;
+  }
+
+  .forge-slot-grid .forge-option-btn {
+    padding: 4px 2px;
+    font-size: 8.5px;
+  }
+
+  .forge-last-forged-strip {
+    padding: 4px 7px;
+    gap: 6px;
+  }
+
+  #btn-execute-relic-forge {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: 11px;
   }
 }
 

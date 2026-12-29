@@ -4490,7 +4490,7 @@
       <div class="rq-well-recessed battle-telemetry-box rounded-xl overflow-hidden">
         <button type="button" id="btn-toggle-battle-report" aria-expanded="${isExpanded ? 'true' : 'false'}" class="battle-telemetry-toggle w-full px-3 py-2 flex items-center justify-between gap-2 transition text-left">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-200 shrink-0 inline-flex items-center gap-1">${renderUiIcon('telemetry', 'rq-icon-xs text-amber-300')} Telemetry</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-200 shrink-0 inline-flex items-center gap-1">${renderUiIcon('telemetry', 'rq-icon-xs text-amber-300')} Battle Report</span>
             ${mvpTag}
           </div>
           <span class="rq-btn-bronze px-2 py-0.5 rounded-md text-[10px] font-extrabold text-amber-200 shrink-0">
@@ -4639,7 +4639,7 @@
       $('result-badge').innerHTML = isVictory ? `${renderUiIcon('duel', 'rq-icon-xs')} FRIEND DUEL VICTORY` : `${renderUiIcon('duel', 'rq-icon-xs')} FRIEND DUEL DEFEAT`;
       $('result-title').textContent = isVictory ? 'VICTORY' : 'DEFEAT';
       $('result-stars').innerHTML = `<span class="text-sm font-extrabold ${isVictory ? 'text-amber-300' : 'text-rose-300'}">vs ${challenge?.commander || 'Friend Squad'}</span>`;
-      $('result-subtitle').textContent = `Completed in ${session.round} rounds • Offline Exhibition (0 Arena Tickets used, Rating unchanged).`;
+      $('result-subtitle').textContent = `Completed in ${session.round} round${session.round === 1 ? '' : 's'} • Offline Exhibition (0 Arena Tickets used, Rating unchanged).`;
       $('result-rewards').innerHTML = `
         <div class="col-span-3 text-[11px] text-amber-100/80">
           ${alivePlayers}/${playerUnits.length} of your guardians survived • Opponent PWR: <b class="text-amber-300">${fmtNum(challenge?.power || 0)}</b>
@@ -4693,7 +4693,7 @@
         $('result-stars').innerHTML = [1, 2, 3].map((i) =>
           `<span class="${i <= starsEarned ? 'text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]' : 'text-slate-700'}">★</span>`
         ).join('');
-        $('result-subtitle').textContent = `Nightmare cleared in ${session.round} rounds with ${alivePlayers}/${playerUnits.length} guardians standing.`;
+        $('result-subtitle').textContent = `Nightmare cleared in ${session.round} round${session.round === 1 ? '' : 's'} with ${alivePlayers}/${playerUnits.length} guardians standing.`;
         $('result-rewards').innerHTML = `
           <div class="text-center">
             <div class="text-amber-300">${renderUiIcon('gold', 'rq-icon-sm')}</div>
@@ -4804,7 +4804,7 @@
         $('result-stars').innerHTML = [1, 2, 3].map((i) =>
           `<span class="${i <= starsEarned ? 'text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]' : 'text-slate-700'}">★</span>`
         ).join('');
-        $('result-subtitle').textContent = `Cleared in ${session.round} rounds • ${alivePlayers}/${playerUnits.length} surviving (HP & Rage carried over).`;
+        $('result-subtitle').textContent = `Cleared in ${session.round} round${session.round === 1 ? '' : 's'} • ${alivePlayers}/${playerUnits.length} surviving (HP & Rage carried over).`;
 
         const univHTML = res.universalShards > 0
           ? `<div class="col-span-3 text-[10.5px] font-extrabold text-amber-200 bg-amber-500/15 border border-amber-400/35 rounded-lg py-1">${renderUiIcon('shard', 'rq-icon-xs text-amber-300')} Boss Bonus: +${res.universalShards} Universal Aether Shards</div>`
@@ -4947,7 +4947,7 @@
       $('result-badge').innerHTML = isVictory ? `${renderUiIcon('swords', 'rq-icon-xs')} ARENA VICTORY • ${renderIconGlyph(res.tier.icon, 'rq-icon-xs')} ${res.tier.name}` : `${renderUiIcon('swords', 'rq-icon-xs')} ARENA DEFEAT`;
       $('result-title').textContent = isVictory ? 'VICTORY' : 'DEFEAT';
       $('result-stars').innerHTML = `<span class="text-base font-extrabold ${isVictory ? 'text-amber-300' : 'text-rose-300'} inline-flex items-center gap-1">${renderUiIcon('trophy', 'rq-icon-sm')} ${res.newRating} (${deltaText})</span>`;
-      $('result-subtitle').textContent = `vs ${res.opponent?.name || 'Challenger'} • Completed in ${session.round} rounds (${res.ticketsRemaining} battles left today).`;
+      $('result-subtitle').textContent = `vs ${res.opponent?.name || 'Challenger'} • Completed in ${session.round} round${session.round === 1 ? '' : 's'} (${res.ticketsRemaining} battles left today).`;
       $('result-rewards').innerHTML = `
         <div class="text-center">
           <div class="text-amber-300">${renderUiIcon('trophy', 'rq-icon-sm')}</div>
@@ -5076,7 +5076,7 @@
       $('result-stars').innerHTML = [1, 2, 3].map((i) =>
         `<span class="${i <= starsEarned ? 'text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]' : 'text-slate-700'}">★</span>`
       ).join('');
-      $('result-subtitle').textContent = `Completed in ${session.round} rounds with ${alivePlayers}/${playerUnits.length} guardians standing.`;
+      $('result-subtitle').textContent = `Completed in ${session.round} round${session.round === 1 ? '' : 's'} with ${alivePlayers}/${playerUnits.length} guardians standing.`;
 
       $('result-rewards').innerHTML = `
         <div class="text-center">
