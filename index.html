@@ -673,14 +673,14 @@
     </div>
 
     <!-- ==================== MODAL: AETHER SPIRE BLESSING PICKER ==================== -->
-    <div id="spire-buff-modal" class="hidden absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="rq-modal-shell w-full max-w-[600px] max-h-[88%] rounded-2xl border-purple-400/45 flex flex-col overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+    <div id="spire-buff-modal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="rq-modal-shell w-full max-w-[600px] max-h-[88%] rounded-2xl flex flex-col overflow-hidden">
+        <div class="px-4 py-3 border-b border-amber-500/25 flex items-center justify-between gap-2">
           <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-widest text-purple-300 inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.2 15.6 8l-1.1 13H9.5L8.4 8 12 2.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M6.5 21h11M9.4 12.2h5.2M9.2 16.5h5.6"/></svg>Aether Spire Run Buff</div>
-            <h3 class="font-display text-sm font-bold text-amber-200">Choose 1 of 3 Blessings</h3>
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2.2 15.6 8l-1.1 13H9.5L8.4 8 12 2.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M6.5 21h11M9.4 12.2h5.2M9.2 16.5h5.6"/></svg>Aether Spire Run Buff</div>
+            <h3 class="font-display text-sm font-bold text-amber-100">Choose 1 of 3 Blessings</h3>
           </div>
-          <button id="btn-close-spire-buff-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+          <button id="btn-close-spire-buff-modal" class="rq-modal-close rq-btn-bronze w-8 h-8 rounded-lg text-amber-200 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
         </div>
         <div id="spire-buff-modal-body" class="p-4 scroll-area space-y-2.5">
           <!-- 3 Blessing Cards injected dynamically -->
@@ -689,14 +689,14 @@
     </div>
 
     <!-- ==================== MODAL: AETHER ARENA TOKEN SHOP ==================== -->
-    <div id="arena-shop-modal" class="hidden absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="arena-shop-modal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="rq-modal-shell w-full max-w-[540px] max-h-[88%] rounded-2xl flex flex-col overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div class="px-4 py-3 border-b border-amber-500/25 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h3 class="font-display text-sm font-bold text-amber-200 tracking-wide inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 9.5 5.8 4.5h12.4L20 9.5a2.6 2.6 0 0 1-5.2 0 2.6 2.6 0 0 1-5.6 0 2.6 2.6 0 0 1-5.2 0Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5.5 12v7.8h13V12M10 19.8v-4.6h4v4.6"/></svg>ARENA TOKEN SHOP</h3>
             <p id="arena-shop-tokens" class="text-xs font-extrabold text-amber-300 inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-xs text-amber-300" aria-hidden="true" focusable="false"><circle fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" cx="12" cy="12" r="8.8"/><polygon fill="currentColor" points="12 6.4 13.7 10 17.6 10.5 14.7 13.1 15.5 17 12 15.1 8.5 17 9.3 13.1 6.4 10.5 10.3 10"/></svg>0 Tokens</p>
           </div>
-          <button id="btn-close-arena-shop-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+          <button id="btn-close-arena-shop-modal" class="rq-modal-close rq-btn-bronze w-8 h-8 rounded-lg text-amber-200 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
         </div>
         <div id="arena-shop-modal-body" class="p-4 scroll-area space-y-2">
           <!-- Shop items injected dynamically -->
@@ -772,14 +772,14 @@
     </div>
 
     <!-- ==================== MODAL: OFFLINE FRIEND DUEL ==================== -->
-    <div id="friend-duel-modal" class="hidden absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="friend-duel-modal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="rq-modal-shell w-full max-w-[580px] max-h-[90%] rounded-2xl flex flex-col overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div class="px-4 py-3 border-b border-amber-500/25 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h3 class="font-display text-sm font-bold text-amber-200 tracking-wide inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 17.5 12 4.2l7.5 13.3H4.5Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M9.5 11.5 14.5 16.5M14.5 11.5 9.5 16.5"/></svg>OFFLINE FRIEND DUEL</h3>
-            <p class="text-xs text-slate-400">Share ARDUEL squad codes &amp; battle offline • 0 Tickets</p>
+            <p class="text-xs text-amber-100/65">Share ARDUEL squad codes &amp; battle offline • 0 Tickets</p>
           </div>
-          <button id="btn-close-friend-duel-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+          <button id="btn-close-friend-duel-modal" class="rq-modal-close rq-btn-bronze w-8 h-8 rounded-lg text-amber-200 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
         </div>
         <div id="friend-duel-modal-body" class="p-4 scroll-area space-y-3">
           <!-- Populated dynamically by ModesUI.openFriendDuelModal -->
@@ -921,7 +921,7 @@
               Close
             </button>
             <div id="settings-build-stamp" class="pt-1 text-center text-[10px] font-mono tracking-wide text-slate-500">
-              Aether Reliquary v1.8.1 • Cache v53
+              Aether Reliquary v1.8.2 • Cache v54
             </div>
           </div>
         </div>

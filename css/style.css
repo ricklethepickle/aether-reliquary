@@ -9195,13 +9195,14 @@ html, body {
     0 1px 0 var(--ink-outline);
 }
 
+.btn-gold.rq-btn-forged-gold,
 .rq-btn-forged-gold {
   position: relative;
   background:
     url('../assets/ui/btn_gold_wings.svg') left 8px center / 13px 74% no-repeat,
     url('../assets/ui/btn_gold_wings.svg') right 8px center / 13px 74% no-repeat,
-    linear-gradient(180deg, rgba(255, 250, 228, 0.36) 0%, rgba(255, 236, 179, 0.08) 44%, transparent 46%),
-    linear-gradient(180deg, #e7b554 0%, #c18026 54%, #874e12 100%);
+    linear-gradient(180deg, rgba(255, 250, 228, 0.36) 0%, rgba(255, 236, 179, 0.08) 44%, transparent 46%) no-repeat,
+    linear-gradient(180deg, #e7b554 0%, #c18026 54%, #874e12 100%) no-repeat;
   border: 1px solid rgba(255, 238, 184, 0.88);
   color: #1c1104;
   text-shadow: 0 1px 0 rgba(255, 244, 206, 0.45);
@@ -9216,6 +9217,7 @@ html, body {
   transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
 
+.btn-gold.rq-btn-forged-gold:hover:not(:disabled),
 .rq-btn-forged-gold:hover:not(:disabled) {
   filter: brightness(1.08);
   box-shadow:
@@ -9226,6 +9228,7 @@ html, body {
     0 0 18px rgba(245, 176, 56, 0.48);
 }
 
+.btn-gold.rq-btn-forged-gold:active:not(:disabled),
 .rq-btn-forged-gold:active:not(:disabled) {
   transform: translateY(1px);
   box-shadow:
@@ -9608,11 +9611,13 @@ html, body {
     height: 7px;
   }
 
+  .btn-gold.rq-btn-forged-gold,
   .rq-btn-forged-gold {
     padding-left: 22px;
     padding-right: 22px;
     background-position: left 6px center, right 6px center, center, center;
-    background-size: 10px 72%, 10px 72%, auto, auto;
+    background-size: 10px 72%, 10px 72%, 100% 100%, 100% 100%;
+    background-repeat: no-repeat;
   }
 }
 
@@ -10177,7 +10182,18 @@ html, body {
   }
 
   #campaign-inspector-pane .camp-rewards-well {
-    padding: 3px 6px;
+    padding: 2px 6px;
+  }
+
+  #campaign-inspector-pane .camp-rewards-well > div:first-child {
+    font-size: 7.5px;
+    line-height: 1.05;
+    margin-bottom: 1px;
+  }
+
+  #campaign-inspector-pane .camp-rewards-well > div:last-child {
+    font-size: 9.5px;
+    line-height: 1.1;
   }
 
   #campaign-inspector-pane .inspector-footer {
@@ -10187,11 +10203,704 @@ html, body {
 
   #campaign-inspector-pane .campaign-play-btn,
   #campaign-inspector-pane .campaign-sweep-btn {
+    min-height: 30px;
     padding-top: 3px;
     padding-bottom: 3px;
     font-size: 10.5px;
   }
 }
+
+/* ============================================================================
+   UI REDESIGN PASS 3 (v1.8.2): ENDGAME REALMS MODES
+   Aether Spire, Blessing Draft, World Boss Trial, Aether Arena & Friend Duel
+   ============================================================================ */
+
+/* 1. Shared Pass 3 Controls (Disabled Forged Iron, Winged Crimson-Gold CTA, Recessed Inputs) */
+.rq-btn-disabled {
+  background: linear-gradient(180deg, #1d1a17 0%, #12100e 100%);
+  border: 1px solid rgba(125, 110, 92, 0.28);
+  color: rgba(186, 173, 154, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.05), 0 1px 0 var(--ink-outline);
+  cursor: not-allowed;
+}
+
+.rq-btn-forged-crimson {
+  position: relative;
+  background:
+    url('../assets/ui/btn_gold_wings.svg') left 8px center / 13px 74% no-repeat,
+    url('../assets/ui/btn_gold_wings.svg') right 8px center / 13px 74% no-repeat,
+    linear-gradient(180deg, rgba(255, 232, 224, 0.26) 0%, rgba(255, 196, 172, 0.06) 44%, transparent 46%),
+    linear-gradient(180deg, #c93b44 0%, #8f1f2b 54%, #521018 100%);
+  border: 1px solid rgba(246, 198, 134, 0.84);
+  color: #fff5e6;
+  text-shadow: 0 1px 2px rgba(24, 4, 8, 0.82);
+  box-shadow:
+    inset 0 0 0 2px rgba(72, 14, 20, 0.45),
+    inset 0 1px 0 rgba(255, 238, 208, 0.48),
+    inset 0 -2px 0 rgba(48, 8, 12, 0.85),
+    0 2px 0 var(--ink-outline),
+    0 6px 18px rgba(185, 36, 52, 0.4);
+  padding-left: 28px;
+  padding-right: 28px;
+  transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rq-btn-forged-crimson:hover:not(:disabled) {
+  filter: brightness(1.09);
+  box-shadow:
+    inset 0 0 0 2px rgba(96, 20, 26, 0.48),
+    inset 0 1px 0 rgba(255, 244, 220, 0.62),
+    inset 0 -2px 0 rgba(48, 8, 12, 0.85),
+    0 2px 0 var(--ink-outline),
+    0 0 20px rgba(244, 63, 94, 0.48);
+}
+
+.rq-btn-forged-crimson:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 6px rgba(42, 6, 10, 0.72), 0 1px 0 var(--ink-outline);
+}
+
+.rq-input-obsidian {
+  background: var(--surf-well);
+  border: 1px solid rgba(168, 126, 53, 0.36);
+  color: #f6ead2;
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.88),
+    0 1px 0 rgba(242, 207, 126, 0.12);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rq-input-obsidian::placeholder {
+  color: rgba(190, 174, 152, 0.48);
+}
+
+.rq-input-obsidian:focus {
+  outline: none;
+  border-color: rgba(246, 216, 139, 0.82);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(246, 216, 139, 0.32);
+}
+
+/* Engraved Weekly Boon Relic Plaque (Shared across Spire & World Boss) */
+.rq-weekly-boon-pill {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 214, 0.12) 0%, transparent 46%),
+    linear-gradient(90deg, rgba(58, 42, 20, 0.94) 0%, rgba(26, 21, 16, 0.96) 50%, rgba(48, 35, 18, 0.94) 100%);
+  border: 1px solid rgba(218, 172, 92, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.82),
+    0 2px 0 var(--ink-outline),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.weekly-anomaly-detail.rq-well-recessed {
+  border-color: rgba(182, 128, 54, 0.42);
+}
+
+/* Shared Forged Preset Pills & Pinned Footers in Spire / World Boss / Arena */
+.spire-inspector-footer,
+.wb-inspector-footer {
+  background:
+    linear-gradient(180deg, rgba(24, 19, 15, 0.96) 0%, rgba(12, 10, 9, 0.99) 100%);
+  border-top: 1px solid rgba(207, 161, 82, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.1);
+}
+
+.wb-inspector-footer .preset-pill-wrap,
+.arena-presets-well .preset-pill-wrap {
+  background: linear-gradient(180deg, #272019 0%, #15120f 100%);
+  border-color: rgba(182, 128, 54, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.12), 0 1px 0 var(--ink-outline);
+}
+
+/* 2. Aether Spire — Floor Ladder, Vitality Sockets & 3-Card Blessing Draft */
+.spire-banner-cta {
+  border: 1px solid rgba(218, 172, 92, 0.68);
+  background:
+    linear-gradient(180deg, rgba(255, 244, 214, 0.12) 0%, transparent 48%),
+    linear-gradient(90deg, rgba(62, 42, 18, 0.95) 0%, rgba(28, 22, 16, 0.96) 55%, rgba(56, 38, 16, 0.95) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.24),
+    0 2px 0 var(--ink-outline),
+    0 6px 16px rgba(0, 0, 0, 0.56);
+}
+
+.spire-banner-cta.is-weekly {
+  border-color: rgba(74, 222, 128, 0.62);
+  background:
+    linear-gradient(180deg, rgba(209, 250, 229, 0.1) 0%, transparent 48%),
+    linear-gradient(90deg, rgba(16, 48, 36, 0.95) 0%, rgba(22, 24, 19, 0.96) 55%, rgba(44, 34, 18, 0.95) 100%);
+}
+
+.spire-banner-pill {
+  background: linear-gradient(180deg, #f2cf7e 0%, #c8872b 100%);
+  color: #1c1104;
+  border: 1px solid rgba(255, 244, 206, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 251, 232, 0.55), 0 1px 0 var(--ink-outline);
+}
+
+.spire-floor-card {
+  background:
+    linear-gradient(180deg, rgba(32, 26, 21, 0.92) 0%, rgba(16, 14, 12, 0.96) 100%);
+  border: 1px solid rgba(168, 126, 53, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.1),
+    0 2px 0 var(--ink-outline),
+    0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.spire-floor-card.is-current {
+  background:
+    radial-gradient(ellipse 85% 65% at 15% 0%, rgba(242, 207, 126, 0.14) 0%, transparent 68%),
+    linear-gradient(180deg, rgba(48, 36, 22, 0.96) 0%, rgba(20, 16, 13, 0.98) 100%);
+  border-color: rgba(246, 216, 139, 0.76);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.28),
+    0 2px 0 var(--ink-outline),
+    0 0 16px rgba(245, 158, 11, 0.22);
+}
+
+.spire-floor-card.is-cleared {
+  border-color: rgba(52, 211, 153, 0.34);
+  opacity: 0.78;
+}
+
+.spire-floor-card.is-locked {
+  border-color: rgba(125, 115, 102, 0.26);
+  background: linear-gradient(180deg, rgba(22, 19, 17, 0.84) 0%, rgba(12, 11, 10, 0.92) 100%);
+  opacity: 0.68;
+}
+
+.spire-floor-badge {
+  background: linear-gradient(180deg, rgba(207, 161, 82, 0.24) 0%, rgba(92, 60, 22, 0.32) 100%);
+  border: 1px solid rgba(218, 172, 92, 0.52);
+  color: #fde68a;
+}
+
+.spire-boss-tag {
+  background: rgba(185, 28, 48, 0.28);
+  border: 1px solid rgba(251, 113, 133, 0.52);
+  color: #fecdd3;
+}
+
+.spire-badge-cleared {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.44);
+  color: #6ee7b7;
+}
+
+.spire-badge-locked {
+  background: linear-gradient(180deg, #1d1a17 0%, #12100e 100%);
+  border: 1px solid rgba(134, 124, 112, 0.36);
+  color: rgba(186, 174, 156, 0.68);
+}
+
+.spire-vitality-tile.is-ko {
+  border-color: rgba(244, 63, 94, 0.48);
+  opacity: 0.62;
+}
+
+.spire-ko-veil {
+  background: rgba(11, 9, 8, 0.72);
+}
+
+.spire-hp-track {
+  background: #0b0908;
+  border: 1px solid rgba(125, 95, 45, 0.24);
+}
+
+.spire-enemy-portrait {
+  border: 1px solid rgba(207, 161, 82, 0.42);
+}
+
+/* 3-Card Blessing Draft Plaques (#spire-buff-modal) */
+.spire-blessing-card {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 244, 214, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #27211a 0%, #15120f 100%);
+  border: 1.5px solid rgba(196, 146, 68, 0.54);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.18),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.78),
+    0 2px 0 var(--ink-outline),
+    0 8px 18px rgba(0, 0, 0, 0.56);
+  transition: transform 0.12s ease, border-color 0.16s ease, box-shadow 0.16s ease, filter 0.15s ease;
+}
+
+.spire-blessing-card[data-rarity="epic"] {
+  border-color: rgba(218, 172, 92, 0.78);
+  background:
+    radial-gradient(ellipse 80% 70% at 12% 50%, rgba(218, 172, 92, 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #2d2318 0%, #17130f 100%);
+}
+
+.spire-blessing-card[data-rarity="mythic"] {
+  border-color: rgba(251, 211, 114, 0.92);
+  background:
+    radial-gradient(ellipse 85% 75% at 15% 50%, rgba(245, 165, 42, 0.22) 0%, transparent 72%),
+    linear-gradient(180deg, #362614 0%, #1a140e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.34),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.8),
+    0 2px 0 var(--ink-outline),
+    0 0 18px rgba(245, 158, 11, 0.28);
+}
+
+.spire-blessing-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 232, 163, 0.95);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.35),
+    0 3px 0 var(--ink-outline),
+    0 10px 22px rgba(0, 0, 0, 0.68),
+    0 0 16px rgba(245, 158, 11, 0.28);
+}
+
+.spire-blessing-card:active {
+  transform: translateY(1px);
+}
+
+.spire-blessing-pick {
+  background: linear-gradient(180deg, rgba(207, 161, 82, 0.2) 0%, rgba(92, 60, 22, 0.28) 100%);
+  border: 1px solid rgba(218, 172, 92, 0.5);
+}
+
+.spire-cat-offense {
+  color: #fda4af;
+  background: rgba(185, 28, 48, 0.2);
+  border-color: rgba(251, 113, 133, 0.44);
+}
+
+.spire-cat-defense {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.44);
+}
+
+.spire-cat-tempo {
+  color: #fde68a;
+  background: rgba(207, 161, 82, 0.18);
+  border-color: rgba(242, 207, 126, 0.48);
+}
+
+/* 3. World Boss Trial — Attempts Pips, Sculpted Chest Milestones & Ember Plaque */
+.wb-weekly-badge {
+  background: linear-gradient(180deg, #6ee7b7 0%, #10b981 100%);
+  color: #06251b;
+}
+
+.wb-claim-all-cta {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 214, 0.14) 0%, transparent 48%),
+    linear-gradient(90deg, rgba(66, 44, 18, 0.96) 0%, rgba(28, 21, 15, 0.98) 55%, rgba(56, 38, 16, 0.96) 100%);
+  border: 1px solid rgba(246, 216, 139, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.28),
+    0 2px 0 var(--ink-outline),
+    0 6px 16px rgba(0, 0, 0, 0.6);
+}
+
+.wb-claim-all-chest {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85));
+}
+
+.wb-milestone-card {
+  background:
+    linear-gradient(180deg, rgba(31, 25, 20, 0.94) 0%, rgba(16, 13, 11, 0.97) 100%);
+  border: 1px solid rgba(168, 126, 53, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.1),
+    0 2px 0 var(--ink-outline);
+}
+
+.wb-milestone-card.is-claimable {
+  border-color: rgba(246, 216, 139, 0.88);
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(245, 165, 42, 0.2) 0%, transparent 68%),
+    linear-gradient(180deg, rgba(46, 34, 19, 0.96) 0%, rgba(20, 16, 12, 0.98) 100%);
+}
+
+.wb-milestone-card.is-claimed {
+  border-color: rgba(52, 211, 153, 0.36);
+  opacity: 0.76;
+}
+
+.wb-chest-art {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wb-chest-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.88));
+}
+
+.wb-milestone-card.is-claimed .wb-chest-img {
+  opacity: 0.55;
+  filter: grayscale(0.4);
+}
+
+.wb-milestone-track {
+  background: #0a0908;
+  border: 1px solid rgba(168, 126, 53, 0.34);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.92);
+}
+
+.wb-milestone-fill {
+  background: linear-gradient(90deg, #b86f1c 0%, #f2cf7e 100%);
+  box-shadow: 0 0 8px rgba(245, 176, 56, 0.42);
+}
+
+.wb-meta-pill {
+  background: rgba(13, 11, 9, 0.88);
+  border: 1px solid rgba(182, 128, 54, 0.42);
+}
+
+.wb-attempt-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+.wb-attempt-pip.is-filled {
+  background: linear-gradient(135deg, #fff3c4 0%, #f59e0b 58%, #b45309 100%);
+  border: 1px solid rgba(255, 244, 206, 0.85);
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.72);
+}
+
+.wb-attempt-pip.is-spent {
+  background: #14110f;
+  border: 1px solid rgba(140, 122, 98, 0.35);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* 4. Aether Arena — Challenger Dossiers, VS Crest, Daily Chest & Token Shop */
+.arena-opp-card.rq-panel-basalt {
+  border-color: rgba(182, 128, 54, 0.46);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.14),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.74),
+    0 2px 0 var(--ink-outline),
+    0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+.arena-opp-card.rq-panel-basalt:hover {
+  border-color: rgba(246, 216, 139, 0.72);
+}
+
+.arena-vs-crest {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arena-vs-crest-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.88));
+}
+
+.arena-opp-tag {
+  background: rgba(207, 161, 82, 0.16);
+  border: 1px solid rgba(218, 172, 92, 0.44);
+  color: #fde68a;
+}
+
+.arena-opp-commander {
+  max-width: 112px;
+  min-width: 0;
+}
+
+.arena-elo-shield {
+  border-color: rgba(207, 161, 82, 0.48);
+}
+
+.arena-tier-track {
+  background: #0a0908;
+  border: 1px solid rgba(168, 126, 53, 0.36);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.92);
+}
+
+.arena-tier-fill {
+  background: linear-gradient(90deg, #b87320 0%, #f6d88b 100%);
+  box-shadow: 0 0 8px rgba(246, 216, 139, 0.44);
+}
+
+.arena-daily-chest-btn.is-ready {
+  background:
+    linear-gradient(180deg, rgba(255, 248, 224, 0.16) 0%, transparent 48%),
+    linear-gradient(180deg, rgba(78, 52, 20, 0.96) 0%, rgba(30, 21, 12, 0.98) 100%);
+  border: 1px solid rgba(246, 216, 139, 0.84);
+  color: #fff3cc;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.3),
+    0 2px 0 var(--ink-outline),
+    0 0 14px rgba(245, 158, 11, 0.28);
+}
+
+.arena-daily-chest-btn.is-claimed {
+  background: linear-gradient(180deg, rgba(16, 40, 31, 0.72) 0%, rgba(12, 20, 17, 0.9) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+  cursor: default;
+}
+
+.arena-chest-art,
+.arena-chest-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.86));
+}
+
+.arena-daily-chest-btn.is-claimed .arena-chest-img {
+  opacity: 0.55;
+  filter: grayscale(0.45);
+}
+
+.arena-shop-row {
+  background:
+    linear-gradient(180deg, rgba(33, 27, 21, 0.94) 0%, rgba(16, 14, 12, 0.97) 100%);
+  border: 1px solid rgba(182, 128, 54, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.1), 0 2px 0 var(--ink-outline);
+}
+
+.arena-shop-row.is-sold-out {
+  opacity: 0.58;
+  border-color: rgba(125, 115, 102, 0.28);
+}
+
+/* 5. Offline Friend Duel Preview Card */
+.duel-preview-card.rq-panel-basalt {
+  border-color: rgba(52, 211, 153, 0.54);
+}
+
+.duel-vs-crest,
+.duel-vs-crest-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.88));
+}
+
+/* 6. Mobile-Landscape (852x393) Pass 3 Compactness & Overflow Guards */
+@media (max-height: 500px) {
+  .rq-btn-forged-crimson {
+    padding-left: 22px;
+    padding-right: 22px;
+    background-position: left 6px center, right 6px center, center, center;
+    background-size: 10px 72%, 10px 72%, 100% 100%, 100% 100%;
+    background-repeat: no-repeat;
+  }
+
+  /* Spire & World Boss & Arena ladder/list shells */
+  .spire-ladder-shell,
+  .wb-milestones-shell,
+  .arena-challengers-shell {
+    padding: 5px;
+    border-radius: 12px;
+  }
+
+  .spire-floor-card {
+    padding: 7px 9px;
+    border-radius: 12px;
+  }
+
+  /* Spire Blessing Draft Modal: guarantee all 3 plaques fit cleanly in 393px height with zero clipping */
+  #spire-buff-modal {
+    padding: 8px;
+  }
+
+  #spire-buff-modal .rq-modal-shell {
+    max-height: 94%;
+  }
+
+  #spire-buff-modal .rq-modal-shell > div:first-child {
+    padding: 7px 12px;
+  }
+
+  #spire-buff-modal-body {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  #spire-buff-modal-body > * + * {
+    margin-top: 6px;
+  }
+
+  .spire-blessing-card {
+    padding: 7px 10px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .spire-blessing-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .spire-blessing-title {
+    font-size: 11px;
+    line-height: 1.15;
+  }
+
+  .spire-blessing-desc {
+    font-size: 9.5px;
+    line-height: 1.2;
+  }
+
+  .spire-blessing-pick {
+    padding: 3px 7px;
+    font-size: 10px;
+  }
+
+  /* World Boss 852x393: keep Attempts Pips inline & smooth clearance above footer */
+  .wb-switcher-well {
+    padding: 5px 6px;
+    border-radius: 12px;
+  }
+
+  .wb-milestone-card {
+    padding: 6px;
+    gap: 4px;
+  }
+
+  .wb-chest-art,
+  .wb-chest-img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .wb-attempt-pip {
+    width: 6px;
+    height: 6px;
+  }
+
+  .wb-inspector-footer {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+
+  .wb-inspector-footer > * + * {
+    margin-top: 4px;
+  }
+
+  .wb-inspector-footer .formation-presets-bar,
+  .arena-presets-well .formation-presets-bar {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .wb-inspector-footer .preset-pills-group,
+  .arena-presets-well .preset-pills-group {
+    flex-wrap: nowrap;
+    gap: 3px;
+  }
+
+  .wb-inspector-footer .btn-preset-apply,
+  .arena-presets-well .btn-preset-apply {
+    padding: 2px 5px;
+    font-size: 9px;
+    gap: 2px;
+  }
+
+  .wb-inspector-footer .preset-count-hint,
+  .arena-presets-well .preset-count-hint {
+    display: none;
+  }
+
+  /* Arena 852x393: crisp dossier rows with 20x20 VS crest & zero horizontal squeeze */
+  .arena-opp-card.rq-panel-basalt {
+    padding: 7px 9px;
+    border-radius: 12px;
+  }
+
+  .arena-opp-card.rq-panel-basalt > * + * {
+    margin-top: 5px;
+  }
+
+  .arena-opp-dossier-head {
+    gap: 6px;
+  }
+
+  .arena-vs-crest,
+  .arena-vs-crest-img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .arena-opp-commander {
+    max-width: 72px;
+  }
+
+  .arena-opp-meta {
+    font-size: 9px;
+    gap: 4px;
+  }
+
+  .arena-opp-footer {
+    padding-top: 4px;
+  }
+
+  .arena-opp-icon {
+    width: 23px;
+    height: 23px;
+  }
+
+  .arena-opp-weather {
+    font-size: 8px;
+    padding: 1.5px 5px;
+  }
+
+  .arena-daily-chest-btn {
+    padding: 6px 8px;
+    font-size: 10.5px;
+  }
+
+  .arena-chest-art,
+  .arena-chest-img {
+    width: 19px;
+    height: 19px;
+  }
+
+  /* Friend Duel & Arena Shop modals compact at 393px height */
+  #friend-duel-modal,
+  #arena-shop-modal {
+    padding: 8px;
+  }
+
+  #friend-duel-modal-body,
+  #arena-shop-modal-body {
+    padding: 10px;
+  }
+}
+
 
 
 

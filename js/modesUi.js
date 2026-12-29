@@ -58,7 +58,7 @@
     if (!anomaly) return '';
     return `
       <div class="weekly-anomaly-wrap" data-anomaly-scope="${scopeId}">
-        <button type="button" class="weekly-anomaly-pill" data-anomaly-toggle="${scopeId}" aria-expanded="false" title="Weekly Reliquary Anomaly — tap for details">
+        <button type="button" class="weekly-anomaly-pill rq-weekly-boon-pill" data-anomaly-toggle="${scopeId}" aria-expanded="false" title="Weekly Reliquary Anomaly — tap for details">
           <span class="weekly-anomaly-pill-left">
             <span class="weekly-anomaly-kicker">${renderUiIcon(anomaly.icon || 'spark', 'rq-icon-xs text-amber-300')} WEEKLY BOON</span>
             <span class="weekly-anomaly-name">${anomaly.name}</span>
@@ -66,7 +66,7 @@
           </span>
           <span class="weekly-anomaly-caret" aria-hidden="true">▾</span>
         </button>
-        <div id="${scopeId}-anomaly-detail" class="weekly-anomaly-detail hidden">
+        <div id="${scopeId}-anomaly-detail" class="weekly-anomaly-detail rq-well-recessed hidden">
           <div class="weekly-anomaly-desc">${anomaly.description}</div>
           ${anomaly.tip ? `<div class="weekly-anomaly-tip">${renderUiIcon('tip', 'rq-icon-xs text-amber-300')} <span>${anomaly.tip}</span></div>` : ''}
         </div>
@@ -107,13 +107,13 @@
       ? status.activeBuffs.map((b) => {
           const rStyle = RARITY_STYLES[b.rarity] || RARITY_STYLES[RARITY.RARE];
           return `
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[9.5px] font-bold ${rStyle.badge}" title="${b.name}: ${b.description}">
+            <span class="spire-active-buff-chip inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[9.5px] font-bold ${rStyle.badge}" title="${b.name}: ${b.description}">
               <span>${renderIconGlyph(b.icon, 'rq-icon-xs')}</span>
               <span>${b.name}</span>
             </span>
           `;
         }).join('')
-      : `<span class="text-[10px] text-slate-400">Clear floors to collect stackable Run Blessings (1 of 3 per floor).</span>`;
+      : `<span class="text-[10px] text-amber-100/65">Clear floors to collect stackable Run Blessings (1 of 3 per floor).</span>`;
 
     const vitalityStripHTML = squad.length > 0
       ? squad.map((s) => {
@@ -123,16 +123,16 @@
           const hpPct = carry ? Math.round((carry.hpPct || 0) * 100) : 100;
           const rage = carry ? (carry.rage || 0) : 0;
           return `
-            <div class="rounded-xl bg-slate-950/75 border ${alive ? 'border-slate-800' : 'border-rose-500/45 opacity-55'} p-1.5 flex flex-col items-center gap-1">
+            <div class="spire-vitality-tile rq-well-recessed rounded-xl p-1.5 flex flex-col items-center gap-1 ${alive ? '' : 'is-ko'}">
               <div class="rq-portrait-stage relative w-9 h-9 rounded-lg overflow-hidden ${alive ? '' : 'grayscale'}" data-element="${c.element || 'light'}">
                 ${renderCreatureSVG(c.id, c.stars, { bare: true })}
-                ${!alive ? '<span class="absolute inset-0 bg-slate-950/70 flex items-center justify-center text-[8px] font-extrabold text-rose-300 z-10">KO</span>' : ''}
+                ${!alive ? '<span class="spire-ko-veil absolute inset-0 flex items-center justify-center text-[8px] font-extrabold text-rose-300 z-10">KO</span>' : ''}
               </div>
               <div class="w-full space-y-0.5">
-                <div class="w-full h-1 rounded-full bg-slate-800 overflow-hidden">
+                <div class="spire-hp-track w-full h-1 rounded-full overflow-hidden">
                   <div class="h-full ${hpPct > 55 ? 'bg-emerald-400' : hpPct > 25 ? 'bg-amber-400' : 'bg-rose-500'}" style="width: ${alive ? hpPct : 0}%"></div>
                 </div>
-                <div class="flex items-center justify-between text-[7.5px] font-bold text-slate-400 leading-none">
+                <div class="flex items-center justify-between text-[7.5px] font-bold text-amber-100/70 leading-none">
                   <span>${alive ? `${hpPct}%` : 'KO'}</span>
                   <span class="text-amber-300 inline-flex items-center gap-0.5">${renderUiIcon('spark', 'rq-icon-xs')}${rage}</span>
                 </div>
@@ -140,31 +140,31 @@
             </div>
           `;
         }).join('')
-      : `<div class="col-span-6 text-center text-[10px] text-slate-400 py-2">Assign guardians in the Squad tab first.</div>`;
+      : `<div class="col-span-6 text-center text-[10px] text-amber-100/65 py-2">Assign guardians in the Squad tab first.</div>`;
 
     const weeklyResetBannerHTML = status.weeklyResetReady
       ? `
-        <button id="btn-spire-weekly-fresh" class="w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-emerald-500/25 via-amber-500/25 to-purple-500/25 border border-emerald-300/75 text-emerald-100 text-xs font-extrabold flex items-center justify-between shadow-lg animate-pulse">
-          <span class="inline-flex items-center gap-1.5">${renderUiIcon('calendar', 'rq-icon-sm text-emerald-300')} New Week Ready — Start Fresh Run (${status.unclaimedFloorsCount}/${status.totalFloors} Rewards!)</span>
-          <span class="px-2 py-0.5 rounded-lg bg-emerald-400 text-slate-950 text-[10px] font-extrabold shrink-0">Reset F1 →</span>
+        <button id="btn-spire-weekly-fresh" class="spire-banner-cta is-weekly w-full py-2.5 px-3 rounded-2xl text-xs font-extrabold flex items-center justify-between shadow-lg">
+          <span class="inline-flex items-center gap-1.5 text-emerald-100">${renderUiIcon('calendar', 'rq-icon-sm text-emerald-300')} New Week Ready — Start Fresh Run (${status.unclaimedFloorsCount}/${status.totalFloors} Rewards!)</span>
+          <span class="spire-banner-pill px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold shrink-0">Reset F1 →</span>
         </button>
       `
       : '';
 
     const floorJumpBannerHTML = status.canFloorJump
       ? `
-        <button id="btn-spire-floor-jump" class="w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-sky-500/25 via-indigo-500/25 to-purple-500/25 border border-sky-300/75 text-sky-100 text-xs font-extrabold flex items-center justify-between shadow-lg">
-          <span class="text-left"><span class="inline-flex items-center gap-1">${renderUiIcon('spark', 'rq-icon-xs text-sky-300')} Floor-Jump to F${status.floorJumpTarget}</span> <span class="font-normal text-[10px] text-sky-200/90 block">Claim skipped rewards &amp; draft ${status.floorJumpTarget - 1} Blessings at full HP!</span></span>
-          <span class="px-2.5 py-1 rounded-lg bg-sky-400 text-slate-950 text-[10px] font-extrabold shrink-0">Jump →</span>
+        <button id="btn-spire-floor-jump" class="spire-banner-cta is-jump w-full py-2.5 px-3 rounded-2xl text-xs font-extrabold flex items-center justify-between shadow-lg">
+          <span class="text-left"><span class="inline-flex items-center gap-1 text-amber-100">${renderUiIcon('spark', 'rq-icon-xs text-amber-300')} Floor-Jump to F${status.floorJumpTarget}</span> <span class="font-normal text-[10px] text-amber-100/80 block">Claim skipped rewards &amp; draft ${status.floorJumpTarget - 1} Blessings at full HP!</span></span>
+          <span class="spire-banner-pill px-2.5 py-1 rounded-lg text-[10px] font-extrabold shrink-0">Jump →</span>
         </button>
       `
       : '';
 
     const pendingBannerHTML = status.pendingBuffs.length > 0
       ? `
-        <button id="btn-spire-open-blessings" class="w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-amber-500/25 via-purple-500/25 to-sky-500/25 border border-amber-300/70 text-amber-200 text-xs font-extrabold flex items-center justify-between shadow-lg animate-pulse">
-          <span class="inline-flex items-center gap-1.5">${renderUiIcon('xp', 'rq-icon-sm text-amber-300')} Choose Your Run Blessing (${status.pendingBuffTotal > 1 ? `${status.pendingBuffTotal} Picks Ready!` : '1 of 3 Ready!'})</span>
-          <span class="px-2 py-0.5 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-extrabold">Pick →</span>
+        <button id="btn-spire-open-blessings" class="spire-banner-cta is-blessing w-full py-2.5 px-3 rounded-2xl text-xs font-extrabold flex items-center justify-between shadow-lg animate-pulse">
+          <span class="inline-flex items-center gap-1.5 text-amber-100">${renderUiIcon('xp', 'rq-icon-sm text-amber-300')} Choose Your Run Blessing (${status.pendingBuffTotal > 1 ? `${status.pendingBuffTotal} Picks Ready!` : '1 of 3 Ready!'})</span>
+          <span class="spire-banner-pill px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold shrink-0">Pick →</span>
         </button>
       `
       : '';
@@ -172,56 +172,50 @@
     const floorsHTML = (SPIRE_FLOORS || []).map((fl) => {
       const clearedThisRun = fl.floor < status.currentFloor;
       const isCurrent = fl.floor === status.currentFloor && !status.runComplete;
-      const isLocked = fl.floor > status.currentFloor;
       const claimedWeekly = Boolean(status.claimedFloors[String(fl.floor)]);
       const weather = getFieldWeatherById(fl.weatherId);
       const enemyIcons = [...new Set(fl.enemies.map((e) => CREATURE_MAP[e.templateId].element))].map((elId) => renderElementIcon(elId, 'rq-icon-xs')).join(' ');
       const pwrColor = squadPower >= fl.recPower ? 'text-emerald-300' : 'text-amber-300';
       const canClimb = isCurrent && status.pendingBuffs.length === 0 && status.livingSquadCount > 0;
+      const stateCls = isCurrent ? 'is-current' : clearedThisRun ? 'is-cleared' : 'is-locked';
 
       return `
-        <div class="rounded-2xl border p-3 transition ${
-          isCurrent
-            ? 'border-purple-400/70 bg-gradient-to-r from-[#241a29] to-[#171416] shadow-lg'
-            : clearedThisRun
-              ? 'border-emerald-500/35 bg-slate-950/55 opacity-75'
-              : 'border-slate-800/80 bg-slate-950/60 opacity-60'
-        }">
+        <div class="spire-floor-card ${stateCls} rounded-2xl p-3 transition">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0 space-y-1">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-1.5 py-0.5 rounded bg-purple-500/25 border border-purple-400/45 text-purple-200 text-[10px] font-extrabold">F${fl.floor}</span>
-                <span class="text-xs font-extrabold text-white truncate">${fl.name}</span>
-                ${fl.isBoss ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/25 border border-rose-400/50 text-rose-300 text-[8px] font-extrabold uppercase">Boss</span>' : ''}
+                <span class="spire-floor-badge px-1.5 py-0.5 rounded text-[10px] font-extrabold">F${fl.floor}</span>
+                <span class="text-xs font-extrabold text-amber-50 truncate">${fl.name}</span>
+                ${fl.isBoss ? '<span class="spire-boss-tag px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase">Boss</span>' : ''}
                 ${weather ? `<span class="px-1.5 py-0.5 rounded border text-[8.5px] font-bold inline-flex items-center gap-0.5 ${weather.badgeClass}" title="${weather.description}">${renderIconGlyph(weather.icon, 'rq-icon-xs')} ${weather.name}</span>` : ''}
               </div>
-              <div class="flex items-center gap-2 text-[10px] text-slate-400">
+              <div class="flex items-center gap-2 text-[10px] text-amber-100/65">
                 <span class="inline-flex items-center gap-1">Foes: ${fl.enemies.length} (${enemyIcons})</span>
                 <span>•</span>
                 <span class="${pwrColor} font-bold">Rec ${fmtNum(fl.recPower)}</span>
               </div>
               <div class="flex items-center gap-2 text-[10px] font-semibold">
                 ${claimedWeekly
-                  ? `<span class="text-slate-400 inline-flex items-center gap-1">Weekly claimed • Practice: ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')} 100 ${renderUiIcon('xp', 'rq-icon-xs text-emerald-300')} 60</span>`
+                  ? `<span class="text-amber-100/55 inline-flex items-center gap-1">Weekly claimed • Practice: ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')} 100 ${renderUiIcon('xp', 'rq-icon-xs text-emerald-300')} 60</span>`
                   : `
                     <span class="text-amber-300 inline-flex items-center gap-0.5">${renderUiIcon('gold', 'rq-icon-xs')} ${fmtNum(fl.rewards.gold)}</span>
                     <span class="text-emerald-300 inline-flex items-center gap-0.5">${renderUiIcon('xp', 'rq-icon-xs')} ${fmtNum(fl.rewards.xp)}</span>
                     <span class="text-sky-300 inline-flex items-center gap-0.5">${renderUiIcon('gem', 'rq-icon-xs')} ${fmtNum(fl.rewards.gems)}</span>
-                    ${fl.rewards.relicMinRarity ? `<span class="text-purple-300 inline-flex items-center gap-0.5">${renderUiIcon('chest', 'rq-icon-xs')} ${fl.rewards.relicMinRarity}+ Relic</span>` : ''}
+                    ${fl.rewards.relicMinRarity ? `<span class="text-amber-200 inline-flex items-center gap-0.5">${renderUiIcon('chest', 'rq-icon-xs text-amber-300')} ${fl.rewards.relicMinRarity}+ Relic</span>` : ''}
                   `}
               </div>
             </div>
 
             <div class="shrink-0">
               ${clearedThisRun
-                ? `<span class="px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold">✓ Cleared</span>`
+                ? `<span class="spire-badge-cleared px-2.5 py-1 rounded-xl text-[10px] font-extrabold">✓ Cleared</span>`
                 : isCurrent
                   ? `<button data-spire-floor="${fl.floor}" class="btn-spire-climb px-3 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0 whitespace-nowrap inline-flex items-center gap-1 ${
-                      canClimb ? 'btn-arcane' : 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed'
+                      canClimb ? 'btn-gold' : 'rq-btn-disabled'
                     }" ${canClimb ? '' : 'disabled'}>
                       ${status.pendingBuffs.length > 0 ? 'Pick Buff' : status.livingSquadCount === 0 ? 'Squad KO' : `${renderUiIcon('swords', 'rq-icon-xs')} Climb`}
                     </button>`
-                  : `<span class="px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-800 text-slate-500 text-[10px] font-bold inline-flex items-center gap-1">${renderUiIcon('lock', 'rq-icon-xs')} F${fl.floor}</span>`
+                  : `<span class="spire-badge-locked px-2.5 py-1 rounded-xl text-[10px] font-bold inline-flex items-center gap-1">${renderUiIcon('lock', 'rq-icon-xs')} F${fl.floor}</span>`
               }
             </div>
           </div>
@@ -238,16 +232,16 @@
           const canClimb = status.pendingBuffs.length === 0 && status.livingSquadCount > 0;
           const claimedWeekly = Boolean(status.claimedFloors[String(ef.floor)]);
           return `
-            <div id="spire-endless-card" class="rounded-2xl border-2 border-amber-400/70 bg-gradient-to-br from-[#291d24] via-[#1c1619] to-[#12100f] p-3 space-y-2 shadow-xl">
+            <div id="spire-endless-card" class="spire-endless-card rq-panel-basalt rounded-2xl p-3 space-y-2 shadow-xl">
               <div class="flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9.5px] font-black inline-flex items-center gap-0.5">${renderUiIcon('infinity', 'rq-icon-xs')} F${ef.floor}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-amber-400 text-[#1c1104] text-[9.5px] font-black inline-flex items-center gap-0.5">${renderUiIcon('infinity', 'rq-icon-xs')} F${ef.floor}</span>
                     <span class="font-display text-xs font-extrabold text-amber-200 truncate">${ef.name}</span>
-                    ${ef.isBoss ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/25 border border-rose-400/60 text-rose-200 text-[8px] font-extrabold uppercase">Endless Boss</span>' : ''}
-                    ${ef.archetypeTag ? `<span class="px-1.5 py-0.5 rounded bg-purple-500/25 border border-purple-400/45 text-purple-200 text-[8px] font-bold">${ef.archetypeTag}</span>` : ''}
+                    ${ef.isBoss ? '<span class="spire-boss-tag px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase">Endless Boss</span>' : ''}
+                    ${ef.archetypeTag ? `<span class="spire-floor-badge px-1.5 py-0.2 rounded text-[8px] font-bold">${ef.archetypeTag}</span>` : ''}
                   </div>
-                  <div class="flex items-center gap-2 text-[10px] text-slate-300 mt-1 flex-wrap">
+                  <div class="flex items-center gap-2 text-[10px] text-amber-100/75 mt-1 flex-wrap">
                     <span class="inline-flex items-center gap-1">Foes: ${ef.enemies.length} (${enemyIcons})</span>
                     <span>•</span>
                     <span class="${pwrColor} font-extrabold">Mirror PWR ${fmtNum(ef.recPower)}</span>
@@ -255,7 +249,7 @@
                   </div>
                   <div class="flex items-center gap-2 text-[10px] font-bold mt-1 flex-wrap">
                     ${claimedWeekly
-                      ? `<span class="text-slate-400 inline-flex items-center gap-1">Weekly claimed • Practice: ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')} 100 ${renderUiIcon('xp', 'rq-icon-xs text-emerald-300')} 60</span>`
+                      ? `<span class="text-amber-100/55 inline-flex items-center gap-1">Weekly claimed • Practice: ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')} 100 ${renderUiIcon('xp', 'rq-icon-xs text-emerald-300')} 60</span>`
                       : `
                         <span class="text-amber-300 inline-flex items-center gap-0.5">${renderUiIcon('shard', 'rq-icon-xs')} +${ef.rewards.universalShards || 6} Univ. Shards</span>
                         <span class="text-amber-200 inline-flex items-center gap-0.5">${renderUiIcon('gold', 'rq-icon-xs')} ${fmtNum(ef.rewards.gold)}</span>
@@ -265,12 +259,12 @@
                   </div>
                 </div>
                 <button data-spire-floor="${ef.floor}" class="btn-spire-climb px-3 py-2 rounded-xl text-[11px] font-extrabold shrink-0 inline-flex items-center gap-1 ${
-                  canClimb ? 'btn-gold' : 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed'
+                  canClimb ? 'btn-gold' : 'rq-btn-disabled'
                 }" ${canClimb ? '' : 'disabled'}>
                   ${status.pendingBuffs.length > 0 ? 'Pick Buff' : status.livingSquadCount === 0 ? 'Squad KO' : `${renderUiIcon('swords', 'rq-icon-xs')} F${ef.floor}`}
                 </button>
               </div>
-              <div class="text-[9px] text-slate-400 border-t border-slate-800/80 pt-1.5 inline-flex items-center gap-1">
+              <div class="text-[9px] text-amber-100/65 border-t border-amber-500/20 pt-1.5 inline-flex items-center gap-1">
                 ${renderUiIcon('infinity', 'rq-icon-xs text-amber-300')} Dynamically scaled to your Top-6 Power (${fmtNum(status.top6Power)}) • Every 5th floor drops an Epic/Mythic Relic!
               </div>
             </div>
@@ -286,63 +280,65 @@
     const currentEnemyIcons = currentFloorObj
       ? currentFloorObj.enemies.slice(0, 6).map((e) => {
           const tpl = CREATURE_MAP[e.templateId];
-          return `<div class="rq-portrait-stage w-9 h-9 rounded-lg overflow-hidden border border-slate-700/90" data-element="${tpl?.element || 'fire'}" title="${tpl?.name || ''} Lv.${e.level}">${renderCreatureSVG(e.templateId, e.stars || 3, { bare: true })}</div>`;
+          return `<div class="spire-enemy-portrait rq-portrait-stage w-9 h-9 rounded-lg overflow-hidden" data-element="${tpl?.element || 'fire'}" title="${tpl?.name || ''} Lv.${e.level}">${renderCreatureSVG(e.templateId, e.stars || 3, { bare: true })}</div>`;
         }).join('')
       : '';
 
     container.innerHTML = `
       <div class="split-pane">
-        <!-- Left Pane: Spire Alerts + Scrollable Floor Ladder -->
+        <!-- Left Pane: Spire Alerts + Basalt-Framed Scrollable Floor Ladder -->
         <div class="split-col gap-2">
           ${weeklyResetBannerHTML}
           ${floorJumpBannerHTML}
           ${pendingBannerHTML}
-          <div class="flex-1 min-h-0 scroll-area space-y-2 pr-1">
-            ${endlessCardHTML}
-            ${floorsHTML}
-            ${!status.isEndlessActive ? `
-              <div class="rounded-2xl border border-amber-400/35 bg-gradient-to-r from-[#231b1a] to-[#161412] p-3 flex items-center justify-between gap-2.5">
-                <div class="min-w-0">
-                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 inline-flex items-center gap-1">${renderUiIcon('infinity', 'rq-icon-xs')} Endless Mirror Spire (Floors 16+)</div>
-                  <div class="text-[11px] text-slate-300 leading-snug mt-0.5">
-                    ${status.endlessUnlocked
-                      ? `Unlocked! Clear Floor 15 to push past Best Endless F${Math.max(15, status.endlessBestFloor)}.`
-                      : 'Clear Floor 15 to unlock infinitely scaling Mirror Squads!'}
+          <div class="spire-ladder-shell rq-well-recessed flex-1 min-h-0 rounded-2xl p-2 flex flex-col overflow-hidden">
+            <div class="flex-1 min-h-0 scroll-area space-y-2 pr-1">
+              ${endlessCardHTML}
+              ${floorsHTML}
+              ${!status.isEndlessActive ? `
+                <div class="spire-endless-teaser rq-panel-basalt rounded-2xl p-3 flex items-center justify-between gap-2.5">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 inline-flex items-center gap-1">${renderUiIcon('infinity', 'rq-icon-xs')} Endless Mirror Spire (Floors 16+)</div>
+                    <div class="text-[11px] text-amber-100/75 leading-snug mt-0.5">
+                      ${status.endlessUnlocked
+                        ? `Unlocked! Clear Floor 15 to push past Best Endless F${Math.max(15, status.endlessBestFloor)}.`
+                        : 'Clear Floor 15 to unlock infinitely scaling Mirror Squads!'}
+                    </div>
                   </div>
+                  <span class="rq-well-pill px-2.5 py-1 rounded-xl text-amber-200 text-[11px] font-extrabold shrink-0 inline-flex items-center gap-1">
+                    ${status.endlessUnlocked ? `Best F${Math.max(15, status.endlessBestFloor)}` : `${renderUiIcon('lock', 'rq-icon-xs')} F16+`}
+                  </span>
                 </div>
-                <span class="px-2.5 py-1 rounded-xl bg-slate-900/90 border border-amber-400/35 text-amber-200 text-[11px] font-extrabold shrink-0 inline-flex items-center gap-1">
-                  ${status.endlessUnlocked ? `Best F${Math.max(15, status.endlessBestFloor)}` : `${renderUiIcon('lock', 'rq-icon-xs')} F16+`}
-                </span>
-              </div>
-            ` : ''}
+              ` : ''}
+            </div>
           </div>
         </div>
 
-        <!-- Right Pane: Unified Single-Scroll Spire Run Inspector + Pinned Primary Climb CTA -->
-        <div class="split-col rpg-panel rpg-panel-arcane rounded-2xl overflow-hidden shadow-xl">
+        <!-- Right Pane: Unified Single-Scroll Spire Run Inspector + Pinned Forged-Gold Climb CTA -->
+        <div class="split-col rpg-panel rq-panel-basalt spire-inspector-pane rounded-2xl overflow-hidden shadow-xl">
           <div class="flex-1 min-h-0 scroll-area">
-            <div class="inspector-banner banner-hero px-4 py-3 border-b border-purple-400/35 flex items-center justify-between gap-2">
+            <div class="inspector-banner banner-hero px-4 py-3 border-b border-amber-400/35 flex items-center justify-between gap-2">
               <div class="banner-art-layer" style="background-image: url('assets/ui/banner_spire.webp');"></div>
               <div class="banner-scrim-layer"></div>
-              <div class="banner-fx-layer banner-fx-arcane"></div>
+              <div class="banner-fx-layer banner-fx-brass"></div>
               <div class="banner-content min-w-0">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-purple-200 drop-shadow truncate inline-flex items-center gap-1">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 drop-shadow truncate inline-flex items-center gap-1">
                   ${status.isEndlessActive ? `${renderUiIcon('infinity', 'rq-icon-xs')} Endless Mirror Spire` : `${renderUiIcon('spire', 'rq-icon-xs')} Roguelike Tower • HP & Rage Carry`}
                 </div>
-                <div class="font-display text-base font-extrabold text-amber-200 flex items-center gap-2 flex-wrap drop-shadow">
+                <div class="font-display text-base font-extrabold text-amber-100 flex items-center gap-2 flex-wrap drop-shadow">
                   <span>${status.isEndlessActive ? `Endless Floor ${status.currentFloor}` : `Floor ${status.currentFloor} / ${status.totalFloors}`}</span>
-                  <span class="text-xs font-sans font-bold text-slate-200">Best: F${status.bestFloor}</span>
+                  <span class="text-xs font-sans font-bold text-amber-200/80">Best: F${status.bestFloor}</span>
                 </div>
               </div>
               <div class="banner-content flex items-center gap-1.5 shrink-0">
                 <button id="btn-spire-sanctuary" class="px-2 py-1 rounded-lg text-[11px] font-extrabold transition inline-flex items-center gap-1 ${
                   status.canUseSanctuary
                     ? 'btn-emerald'
-                    : 'bg-slate-900/75 border border-slate-800 text-slate-500 cursor-not-allowed'
+                    : 'rq-btn-disabled'
                 }" ${status.canUseSanctuary ? '' : 'disabled'} title="Once per run: heal all living squad members by +35% Max HP">
                   ${renderUiIcon('rest', 'rq-icon-xs')} ${status.sanctuaryUsed ? 'Used' : 'Rest +35%'}
                 </button>
-                <button id="btn-spire-reset-run" class="btn-steel px-2 py-1 rounded-lg text-[11px] font-extrabold" title="Start a fresh Floor 1 run">
+                <button id="btn-spire-reset-run" class="rq-btn-bronze px-2 py-1 rounded-lg text-[11px] font-extrabold" title="Start a fresh Floor 1 run">
                   ↺ New
                 </button>
               </div>
@@ -353,8 +349,8 @@
               <!-- Active Squad Vitality -->
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-xs">
-                  <span class="font-bold text-slate-200">Squad Vitality (${status.livingSquadCount}/${status.totalSquadCount} Ready)</span>
-                  <button id="btn-spire-swap-squad" class="text-sky-300 hover:text-sky-200 font-extrabold">Swap Bench →</button>
+                  <span class="font-bold text-amber-100">Squad Vitality (${status.livingSquadCount}/${status.totalSquadCount} Ready)</span>
+                  <button id="btn-spire-swap-squad" class="text-amber-300 hover:text-amber-200 font-extrabold">Swap Bench →</button>
                 </div>
                 <div class="grid grid-cols-6 gap-1.5">
                   ${vitalityStripHTML}
@@ -362,7 +358,7 @@
               </div>
 
               <!-- Active Run Blessings -->
-              <div class="rounded-xl bg-slate-950/65 border border-slate-800/90 p-2.5 space-y-1.5">
+              <div class="rq-well-recessed rounded-xl p-2.5 space-y-1.5">
                 <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-200">
                   Active Blessings (${status.activeBuffs.length})
                 </div>
@@ -373,25 +369,25 @@
 
               <!-- Current Floor Briefing -->
               ${currentFloorObj ? `
-                <div class="rounded-xl bg-slate-950/70 border border-purple-400/30 p-2.5 space-y-2">
+                <div class="rq-well-recessed rounded-xl p-2.5 space-y-2">
                   <div class="flex items-center justify-between gap-2">
-                    <div class="font-extrabold text-xs text-white truncate">Next: F${currentFloorObj.floor} • ${currentFloorObj.name}</div>
+                    <div class="font-extrabold text-xs text-amber-50 truncate">Next: F${currentFloorObj.floor} • ${currentFloorObj.name}</div>
                     ${currentWeather ? `<span class="px-2 py-0.5 rounded border text-[10px] font-bold shrink-0 inline-flex items-center gap-1 ${currentWeather.badgeClass}">${renderIconGlyph(currentWeather.icon, 'rq-icon-xs')} ${currentWeather.name}</span>` : ''}
                   </div>
                   <div class="flex items-center gap-1.5 flex-wrap">${currentEnemyIcons}</div>
-                  <div class="text-[11px] text-slate-300 flex items-center justify-between">
+                  <div class="text-[11px] text-amber-100/75 flex items-center justify-between">
                     <span>Recommended PWR: <b class="${squadPower >= currentFloorObj.recPower ? 'text-emerald-300' : 'text-amber-300'}">${fmtNum(currentFloorObj.recPower)}</b></span>
-                    <span>Your PWR: <b class="text-sky-300">${fmtNum(squadPower)}</b></span>
+                    <span>Your PWR: <b class="text-amber-200">${fmtNum(squadPower)}</b></span>
                   </div>
                 </div>
               ` : ''}
             </div>
           </div>
 
-          <div class="inspector-footer shrink-0 p-3 border-t border-slate-800/90 bg-slate-950/75">
+          <div class="inspector-footer spire-inspector-footer shrink-0 p-3">
             ${currentFloorObj ? `
               <button data-spire-floor="${currentFloorObj.floor}" class="btn-spire-climb w-full py-2 rounded-xl text-sm font-extrabold transition inline-flex items-center justify-center gap-1.5 ${
-                canClimbCurrent ? 'btn-arcane btn-cta-sheen' : 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed'
+                canClimbCurrent ? 'rq-btn-forged-gold btn-cta-sheen' : 'rq-btn-disabled'
               }" ${canClimbCurrent ? '' : 'disabled'}>
                 ${status.pendingBuffs.length > 0 ? `${renderUiIcon('xp', 'rq-icon-sm')} Pick Your Pending Blessing First` : status.livingSquadCount === 0 ? 'Squad KO — Swap Bench or Start New Run' : `${renderUiIcon('swords', 'rq-icon-sm')} Climb Floor ${currentFloorObj.floor}`}
               </button>
@@ -411,7 +407,7 @@
       const res = economy.useSpireSanctuaryRest();
       if (res.ok) {
         SoundFX.heal();
-        showToast(`🏕️ Sanctuary Rest healed ${res.healedCount} guardian${res.healedCount > 1 ? 's' : ''} (+35% HP)!`, 'success');
+        showToast(`Sanctuary Rest healed ${res.healedCount} guardian${res.healedCount > 1 ? 's' : ''} (+35% HP)!`, 'success');
         renderSpireView(ctx);
       }
     });
@@ -419,14 +415,14 @@
     document.getElementById('btn-spire-reset-run')?.addEventListener('click', () => {
       SoundFX.click();
       economy.resetSpireRun();
-      showToast('🗼 Fresh Aether Spire run started at Floor 1!', 'info');
+      showToast('Fresh Aether Spire run started at Floor 1!', 'info');
       renderSpireView(ctx);
     });
 
     document.getElementById('btn-spire-weekly-fresh')?.addEventListener('click', () => {
       SoundFX.click();
       economy.resetSpireRun();
-      showToast('🗓️ New Weekly Spire Run started at Floor 1 — rewards ready!', 'success');
+      showToast('New Weekly Spire Run started at Floor 1 — rewards ready!', 'success');
       renderSpireView(ctx);
     });
 
@@ -435,13 +431,13 @@
       if (res.ok) {
         SoundFX.victory();
         const parts = [];
-        if (res.gold) parts.push(`+🪙 ${fmtNum(res.gold)}`);
-        if (res.xp) parts.push(`+✨ ${fmtNum(res.xp)}`);
-        if (res.gems) parts.push(`+💎 ${fmtNum(res.gems)}`);
-        if (res.universalShards) parts.push(`+🌟 ${res.universalShards}`);
+        if (res.gold) parts.push(`+${fmtNum(res.gold)} Gold`);
+        if (res.xp) parts.push(`+${fmtNum(res.xp)} XP`);
+        if (res.gems) parts.push(`+${fmtNum(res.gems)} Gems`);
+        if (res.universalShards) parts.push(`+${res.universalShards} Shards`);
         if (res.relics?.length) parts.push(`+${res.relics.length} Relic${res.relics.length > 1 ? 's' : ''}`);
-        const rewardSummary = parts.length ? ` (${parts.join(' ')})` : '';
-        showToast(`⚡ Jumped to Spire F${res.jumpTarget}! Draft ${res.pendingBuffTotal} Blessings${rewardSummary}`, 'success');
+        const rewardSummary = parts.length ? ` (${parts.join(' • ')})` : '';
+        showToast(`Jumped to Spire F${res.jumpTarget}! Draft ${res.pendingBuffTotal} Blessings${rewardSummary}`, 'success');
         renderSpireView(ctx);
         openSpireBuffModal(ctx);
       }
@@ -481,28 +477,29 @@
     }
 
     const catColors = {
-      Offense: 'text-rose-300 bg-rose-500/15 border-rose-400/40',
-      Defense: 'text-emerald-300 bg-emerald-500/15 border-emerald-400/40',
-      Tempo: 'text-sky-300 bg-sky-500/15 border-sky-400/40',
+      Offense: 'spire-cat-offense',
+      Defense: 'spire-cat-defense',
+      Tempo: 'spire-cat-tempo',
     };
 
     body.innerHTML = status.pendingBuffs.map((buff) => {
+      const rarityKey = String(buff.rarity || RARITY.RARE).toLowerCase();
       const rStyle = RARITY_STYLES[buff.rarity] || RARITY_STYLES[RARITY.RARE];
-      const catCls = catColors[buff.category] || 'text-slate-300 bg-slate-800 border-slate-700';
+      const catCls = catColors[buff.category] || 'spire-cat-tempo';
       return `
-        <button data-pick-spire-buff="${buff.id}" class="btn-pick-spire-buff w-full text-left rounded-2xl p-3 bg-[#1a1714] hover:bg-[#26211b] border-2 ${rStyle.border} transition flex items-center gap-3 shadow-md">
-          <div class="w-11 h-11 rounded-xl bg-slate-950/90 border ${rStyle.border} flex items-center justify-center text-amber-300 shrink-0">
+        <button data-pick-spire-buff="${buff.id}" data-rarity="${rarityKey}" class="btn-pick-spire-buff spire-blessing-card w-full text-left rounded-2xl p-3 transition flex items-center gap-3">
+          <div class="spire-blessing-icon rq-well-recessed w-11 h-11 rounded-xl flex items-center justify-center text-amber-300 shrink-0">
             ${renderIconGlyph(buff.icon, 'rq-icon-lg')}
           </div>
           <div class="min-w-0 flex-1 space-y-1">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-xs font-extrabold text-white">${buff.name}</span>
+              <span class="spire-blessing-title text-xs font-extrabold text-amber-50">${buff.name}</span>
               <span class="px-1.5 py-0.2 rounded border text-[8px] font-extrabold ${rStyle.badge}">${buff.rarity}</span>
-              <span class="px-1.5 py-0.2 rounded border text-[8px] font-bold ${catCls}">${buff.category}</span>
+              <span class="spire-blessing-cat px-1.5 py-0.2 rounded border text-[8px] font-bold ${catCls}">${buff.category}</span>
             </div>
-            <p class="text-[10.5px] text-slate-300 leading-snug">${buff.description}</p>
+            <p class="spire-blessing-desc text-[10.5px] text-amber-100/80 leading-snug">${buff.description}</p>
           </div>
-          <span class="text-amber-300 font-extrabold text-xs shrink-0">Pick →</span>
+          <span class="spire-blessing-pick px-2.5 py-1 rounded-lg text-amber-200 font-extrabold text-[11px] shrink-0">Pick →</span>
         </button>
       `;
     }).join('');
@@ -515,7 +512,7 @@
         const res = economy.pickSpireBuff(buffId);
         if (res.ok) {
           SoundFX.victory();
-          showToast(`✨ Blessing gained: ${res.buff.icon} ${res.buff.name}!`, 'success');
+          showToast(`Blessing gained: ${res.buff.name}!`, 'success');
           if (typeof onSpireBuffPicked === 'function') onSpireBuffPicked(res.buff);
           renderSpireView(ctx);
           if (res.hasMorePending) {
@@ -561,34 +558,40 @@
       const pwrColor = squadPower >= estPower ? 'text-emerald-300' : 'text-amber-300';
       const icons = opp.squad.slice(0, 6).map((u) => {
         const tpl = CREATURE_MAP[u.templateId];
-        return `<div class="arena-opp-icon rq-portrait-stage w-7 h-7 rounded-md overflow-hidden border border-amber-500/30 shrink-0" data-element="${tpl?.element || 'fire'}" title="${tpl?.name || ''} Lv.${u.level} ${u.stars}★">${renderCreatureSVG(u.templateId, u.stars, { bare: true })}</div>`;
+        return `<div class="arena-opp-icon rq-portrait-stage w-7 h-7 rounded-md overflow-hidden border border-amber-500/35 shrink-0" data-element="${tpl?.element || 'fire'}" title="${tpl?.name || ''} Lv.${u.level} ${u.stars}★">${renderCreatureSVG(u.templateId, u.stars, { bare: true })}</div>`;
       }).join('');
       const canFight = status.ticketsRemaining > 0;
 
       return `
-        <div class="arena-opp-card rq-subcard rounded-2xl hover:border-amber-400/50 p-3 space-y-2 transition">
+        <div class="arena-opp-card rq-panel-basalt rounded-2xl p-3 space-y-2 transition">
           <div class="flex items-center justify-between gap-2 min-w-0">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-extrabold text-white truncate max-w-full">${opp.name}</span>
-                <span class="px-1.5 py-0.2 rounded bg-amber-500/15 border border-amber-400/35 text-amber-200 text-[8.5px] font-extrabold shrink-0">${opp.tag}</span>
-              </div>
-              <div class="arena-opp-meta flex items-center flex-wrap gap-x-1.5 gap-y-0.5 text-[10px] text-slate-400 mt-0.5">
-                <span class="truncate max-w-[120px]">${opp.commander}</span>
-                <span>•</span>
-                <span class="text-amber-300 font-bold whitespace-nowrap inline-flex items-center gap-0.5">${renderUiIcon('trophy', 'rq-icon-xs')} ${opp.rating}</span>
-                <span>•</span>
-                <span class="${pwrColor} font-bold whitespace-nowrap">PWR ~${fmtNum(estPower)}</span>
+            <div class="arena-opp-dossier-head flex items-center gap-2 min-w-0 flex-1">
+              <span class="arena-vs-crest shrink-0" aria-hidden="true">
+                <img src="assets/ui/crest_vs_swords.webp" alt="" draggable="false" class="arena-vs-crest-img" width="24" height="24" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden text-amber-300">${renderUiIcon('swords', 'rq-icon-sm')}</span>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-xs font-extrabold text-amber-50 truncate">${opp.name}</span>
+                  <span class="arena-opp-tag px-1.5 py-0.2 rounded text-[8.5px] font-extrabold shrink-0">${opp.tag}</span>
+                </div>
+                <div class="arena-opp-meta flex items-center flex-nowrap gap-x-1.5 text-[10px] text-amber-100/65 mt-0.5 min-w-0">
+                  <span class="arena-opp-commander truncate">${opp.commander}</span>
+                  <span class="shrink-0">•</span>
+                  <span class="text-amber-300 font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-0.5">${renderUiIcon('trophy', 'rq-icon-xs')} ${opp.rating}</span>
+                  <span class="shrink-0">•</span>
+                  <span class="${pwrColor} font-bold whitespace-nowrap shrink-0">PWR ~${fmtNum(estPower)}</span>
+                </div>
               </div>
             </div>
             <button data-arena-opponent="${opp.id}" class="btn-arena-fight px-3 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0 whitespace-nowrap inline-flex items-center gap-1 ${
-              canFight ? 'btn-gold' : 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed'
+              canFight ? 'btn-gold' : 'rq-btn-disabled'
             }" ${canFight ? '' : 'disabled'}>
               ${renderUiIcon('swords', 'rq-icon-xs')} Fight
             </button>
           </div>
 
-          <div class="arena-opp-footer flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80 min-w-0">
+          <div class="arena-opp-footer flex items-center justify-between gap-2 pt-1.5 border-t border-amber-500/20 min-w-0">
             <div class="arena-opp-squad flex items-center gap-1 min-w-0 overflow-hidden">${icons}</div>
             ${weather ? `<span class="arena-opp-weather px-1.5 py-0.5 rounded border text-[8.5px] font-bold shrink-0 whitespace-nowrap inline-flex items-center gap-0.5 ${weather.badgeClass}" title="${weather.description}">${renderIconGlyph(weather.icon, 'rq-icon-xs')} ${weather.name}</span>` : ''}
           </div>
@@ -598,24 +601,26 @@
 
     container.innerHTML = `
       <div class="split-pane">
-        <!-- Left Pane: Seeded Challengers Selector List -->
-        <div class="split-col gap-2.5">
+        <!-- Left Pane: Seeded Challengers Dossier List -->
+        <div class="split-col gap-2">
           <div class="shrink-0 flex items-center justify-between gap-2 px-1 min-w-0">
             <div class="min-w-0 flex items-center gap-2 flex-wrap">
               <span class="font-display text-xs font-extrabold text-amber-300 tracking-wider uppercase whitespace-nowrap">Seeded Challengers</span>
-              <span class="text-[11px] font-bold text-slate-400 whitespace-nowrap">Your PWR ${fmtNum(squadPower)}</span>
+              <span class="rq-well-pill px-2 py-0.5 rounded-full text-[10.5px] font-bold text-amber-200 whitespace-nowrap tabular-nums">Your PWR ${fmtNum(squadPower)}</span>
             </div>
-            <button id="btn-arena-refresh" class="btn-steel px-2.5 py-1.5 rounded-lg text-xs font-extrabold shrink-0 whitespace-nowrap">
+            <button id="btn-arena-refresh" class="rq-btn-bronze px-2.5 py-1.5 rounded-lg text-xs font-extrabold shrink-0 whitespace-nowrap">
               ↻ Refresh
             </button>
           </div>
-          <div class="flex-1 min-h-0 scroll-area space-y-2 pr-1">
-            ${opponentsHTML}
+          <div class="arena-challengers-shell rq-well-recessed flex-1 min-h-0 rounded-2xl p-2 flex flex-col overflow-hidden">
+            <div class="flex-1 min-h-0 scroll-area space-y-2 pr-1">
+              ${opponentsHTML}
+            </div>
           </div>
         </div>
 
         <!-- Right Pane: Unified Single-Scroll Arena Rank Inspector + Daily Chest + Shop & Friend Duel -->
-        <div class="split-col rpg-panel rpg-panel-gold rounded-2xl overflow-hidden shadow-xl">
+        <div class="split-col rpg-panel rq-panel-basalt arena-inspector-pane rounded-2xl overflow-hidden shadow-xl">
           <div class="flex-1 min-h-0 scroll-area">
             <div class="inspector-banner banner-hero px-4 py-3 border-b border-amber-400/35 flex items-center justify-between gap-2">
               <div class="banner-art-layer" style="background-image: url('assets/ui/banner_arena.webp');"></div>
@@ -628,59 +633,64 @@
                   </span>
                   <span class="text-base font-extrabold text-amber-200 tabular-nums drop-shadow inline-flex items-center gap-1">${renderUiIcon('trophy', 'rq-icon-sm text-amber-300')} ${status.rating}</span>
                 </div>
-                <div class="text-xs text-slate-200 drop-shadow">
+                <div class="text-xs text-amber-100/85 drop-shadow">
                   Record: <b class="text-emerald-300">${status.wins}W</b> / <b class="text-rose-300">${status.losses}L</b> • Best: <span class="inline-flex items-center gap-0.5">${renderUiIcon('trophy', 'rq-icon-xs text-amber-300')} ${status.bestRating}</span>
                 </div>
               </div>
               <div class="banner-content flex flex-col items-end gap-1 shrink-0">
-                <span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs font-extrabold inline-flex items-center gap-1" title="Arena Tokens">
+                <span class="rq-well-pill px-2 py-0.5 rounded-full text-amber-200 text-xs font-extrabold inline-flex items-center gap-1 tabular-nums" title="Arena Tokens">
                   ${renderUiIcon('token', 'rq-icon-xs text-amber-300')} ${fmtNum(status.tokens)}
                 </span>
-                <span class="px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-200 text-xs font-extrabold inline-flex items-center gap-1" title="Daily Arena Challenges">
-                  ${renderUiIcon('ticket', 'rq-icon-xs text-sky-300')} ${status.ticketsRemaining}/${status.maxTickets}
+                <span class="rq-well-pill px-2 py-0.5 rounded-full text-amber-100 text-xs font-extrabold inline-flex items-center gap-1 tabular-nums" title="Daily Arena Challenges">
+                  ${renderUiIcon('ticket', 'rq-icon-xs text-amber-300')} ${status.ticketsRemaining}/${status.maxTickets}
                 </span>
               </div>
             </div>
 
             <div class="inspector-body p-3.5 space-y-2.5">
               ${status.rating < 1200 ? `
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/45 text-sky-200 text-[11px] font-extrabold">
+                <div class="arena-elo-shield rq-well-recessed inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-amber-200 text-[11px] font-extrabold">
                   ${renderUiIcon('shield', 'rq-icon-xs text-sky-300')} Bronze Elo Shield: 0 Loss • +1.25× Win Climb
                 </div>
               ` : ''}
 
-              <div class="rounded-xl bg-slate-950/65 border border-slate-800/90 p-2.5 space-y-1.5">
-                <div class="flex items-center justify-between text-xs text-slate-300 font-bold">
+              <div class="rq-well-recessed rounded-xl p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between text-xs text-amber-100/85 font-bold">
                   <span class="truncate inline-flex items-center gap-1">${status.nextTier ? `Next Tier: ${renderIconGlyph(status.nextTier.icon, 'rq-icon-xs text-amber-300')} ${status.nextTier.name} (${status.nextTier.minRating})` : `${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} Top Sovereign Tier Reached!`}</span>
-                  <span class="text-amber-200 shrink-0 ml-2">${tierProgress}%</span>
+                  <span class="text-amber-200 shrink-0 ml-2 tabular-nums">${tierProgress}%</span>
                 </div>
-                <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
-                  <div class="h-full bg-gradient-to-r from-amber-400 to-purple-400 transition-all" style="width: ${tierProgress}%"></div>
+                <div class="arena-tier-track w-full h-2 rounded-full overflow-hidden">
+                  <div class="arena-tier-fill h-full transition-all" style="width: ${tierProgress}%"></div>
                 </div>
               </div>
 
               ${typeof renderFormationPresetBarHTML === 'function' ? `
-                <div class="rounded-xl bg-slate-950/65 border border-slate-800/90 px-2.5 py-2">
+                <div class="arena-presets-well rq-well-recessed rounded-xl px-2.5 py-2">
                   ${renderFormationPresetBarHTML({ showSave: false, compact: true })}
                 </div>
               ` : ''}
 
               <div class="grid grid-cols-1 gap-2">
-                <button id="btn-arena-daily-chest" class="w-full py-2 px-3 rounded-xl text-xs font-extrabold border transition inline-flex items-center justify-center gap-1.5 ${
+                <button id="btn-arena-daily-chest" class="arena-daily-chest-btn w-full py-2 px-3 rounded-xl text-xs font-extrabold transition inline-flex items-center justify-center gap-2 ${
                   status.dailyChestClaimed
-                    ? 'bg-emerald-500/10 border-emerald-400/30 text-emerald-300 cursor-default'
-                    : 'bg-amber-500/20 border-amber-300/75 text-amber-200 hover:bg-amber-500/30 animate-pulse'
+                    ? 'is-claimed'
+                    : 'is-ready ready-chest-glow ui-sheen ui-sheen-slow'
                 }" ${status.dailyChestClaimed ? 'disabled' : ''}>
-                  ${status.dailyChestClaimed
+                  <span class="arena-chest-art shrink-0" aria-hidden="true">
+                    <img src="assets/ui/chest_tier_epic.webp" alt="" draggable="false" class="arena-chest-img" width="22" height="22" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+                    <span class="hidden">${renderUiIcon('chest', 'rq-icon-sm text-amber-300')}</span>
+                  </span>
+                  <span>${status.dailyChestClaimed
                     ? '✓ Daily Rank Chest Claimed'
-                    : `${renderUiIcon('chest', 'rq-icon-sm')} Claim Daily Rank Chest (+${renderUiIcon('gem', 'rq-icon-xs text-sky-300')}${chest.gems} ${renderUiIcon('token', 'rq-icon-xs text-amber-300')}${chest.tokens})`}
+                    : `Claim Daily Rank Chest (+${chest.gems} Gems • +${chest.tokens} Tokens)`}</span>
                 </button>
-                <button id="btn-arena-open-shop" class="btn-arcane w-full py-2 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5">
-                  ${renderUiIcon('shop', 'rq-icon-sm')} Open Arena Token Shop (${renderUiIcon('token', 'rq-icon-xs text-amber-300')} ${fmtNum(status.tokens)})
+                <button id="btn-arena-open-shop" class="rq-btn-bronze w-full py-2 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5">${renderUiIcon('shop', 'rq-icon-sm text-amber-300')} Open Arena Token Shop</span>
+                  <span class="rq-well-pill px-2 py-0.5 rounded-md text-[10.5px] text-amber-200 inline-flex items-center gap-1 tabular-nums shrink-0">${renderUiIcon('token', 'rq-icon-xs text-amber-300')} ${fmtNum(status.tokens)}</span>
                 </button>
-                <button id="btn-arena-friend-duel" class="btn-aether w-full py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-between">
-                  <span class="inline-flex items-center gap-1.5">${renderUiIcon('duel', 'rq-icon-sm')} Offline Friend Duel (ARDUEL Codes)</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-950/35 border border-sky-200/40 text-[10px] text-white shrink-0">0 Tickets</span>
+                <button id="btn-arena-friend-duel" class="rq-btn-bronze w-full py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5">${renderUiIcon('duel', 'rq-icon-sm text-amber-300')} Offline Friend Duel (ARDUEL Codes)</span>
+                  <span class="rq-well-pill px-2 py-0.5 rounded-md text-[10px] text-amber-200 shrink-0">0 Tickets</span>
                 </button>
               </div>
             </div>
@@ -693,7 +703,7 @@
       const res = economy.claimArenaDailyChest();
       if (res.ok) {
         SoundFX.playUiChime();
-        showToast(`🎁 ${res.tier.name} Chest: +💎 ${res.gems}, +🏅 ${res.tokens} Tokens, +🪙 ${fmtNum(res.gold)}!`, 'success');
+        showToast(`${res.tier.name} Chest: +${res.gems} Gems, +${res.tokens} Tokens, +${fmtNum(res.gold)} Gold!`, 'success');
         renderArenaView(ctx);
       }
     });
@@ -752,7 +762,7 @@
 
     const relicBanner = lastShopRelic && typeof renderRelicLootCardHTML === 'function'
       ? `
-        <div class="rounded-xl bg-amber-500/10 border border-amber-400/45 p-2.5 space-y-1.5">
+        <div class="rq-well-recessed rounded-xl border border-amber-400/50 p-2.5 space-y-1.5">
           <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 inline-flex items-center gap-1">${renderUiIcon('chest', 'rq-icon-xs')} Relic Acquired!</div>
           ${renderRelicLootCardHTML(lastShopRelic)}
         </div>
@@ -764,19 +774,19 @@
       ${status.shopItems.map((item) => {
         const periodLabel = item.period === 'weekly' ? 'this week' : 'today';
         return `
-          <div class="rounded-2xl border ${item.remaining > 0 ? 'rq-subcard' : 'border-slate-800/60 bg-slate-950/60 opacity-60'} p-3 flex items-center justify-between gap-2.5">
+          <div class="arena-shop-row ${item.remaining > 0 ? '' : 'is-sold-out'} rounded-2xl p-3 flex items-center justify-between gap-2.5">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-9 h-9 rounded-xl bg-slate-950 border border-slate-700/80 flex items-center justify-center text-amber-300 shrink-0">${renderIconGlyph(item.icon, 'rq-icon-md')}</span>
+              <span class="arena-shop-icon rq-well-recessed w-9 h-9 rounded-xl flex items-center justify-center text-amber-300 shrink-0">${renderIconGlyph(item.icon, 'rq-icon-md')}</span>
               <div class="min-w-0">
-                <div class="text-xs font-extrabold text-white truncate">${item.name}</div>
-                <div class="text-[10px] text-slate-400 leading-snug">${item.description}</div>
-                <div class="text-[9px] font-bold ${item.remaining > 0 ? 'text-sky-300' : 'text-slate-500'} mt-0.5">
+                <div class="text-xs font-extrabold text-amber-50 truncate">${item.name}</div>
+                <div class="text-[10px] text-amber-100/65 leading-snug">${item.description}</div>
+                <div class="text-[9px] font-bold ${item.remaining > 0 ? 'text-amber-300/90' : 'text-amber-100/40'} mt-0.5">
                   Stock: ${item.remaining}/${item.limit} ${periodLabel}
                 </div>
               </div>
             </div>
             <button data-buy-shop="${item.id}" class="btn-arena-buy px-3 py-1.5 rounded-xl text-[10.5px] font-extrabold shrink-0 inline-flex items-center gap-1 ${
-              item.canBuy ? 'btn-gold' : 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed'
+              item.canBuy ? 'btn-gold' : 'rq-btn-disabled'
             }" ${item.canBuy ? '' : 'disabled'}>
               ${item.remaining === 0 ? 'Sold Out' : `${renderUiIcon('token', 'rq-icon-xs')} ${item.cost}`}
             </button>
@@ -796,7 +806,7 @@
           renderArenaShopModal(ctx);
           renderArenaView(ctx);
         } else if (res.error === 'INSUFFICIENT_TOKENS') {
-          showToast(`Need 🏅 ${res.required} Arena Tokens!`, 'warn');
+          showToast(`Need ${res.required} Arena Tokens!`, 'warn');
         }
       });
     });
@@ -1691,7 +1701,6 @@
 
     const themeByBoss = {
       aether_leviathan: {
-        heroBg: 'from-[#11212b] via-[#15171a] to-[#0f0e0d] border-sky-400/50',
         frameBorder: 'border-sky-400/80 shadow-sky-500/20',
         kickerColor: 'text-sky-300',
         elemTag: `${renderElementIcon(bossElem.id, 'rq-icon-xs')} ${bossElem.name}`,
@@ -1699,7 +1708,6 @@
         fxClass: 'banner-fx-brass',
       },
       pyroclast: {
-        heroBg: 'from-[#2e140e] via-[#1d1412] to-[#100d0b] border-orange-400/55',
         frameBorder: 'border-orange-400/85 shadow-orange-500/25',
         kickerColor: 'text-orange-300',
         elemTag: `${renderElementIcon(bossElem.id, 'rq-icon-xs')} ${bossElem.name}`,
@@ -1707,15 +1715,20 @@
         fxClass: 'banner-fx-ember',
       },
       aethel_nyx: {
-        heroBg: 'from-[#241928] via-[#191518] to-[#100e0f] border-purple-400/55',
-        frameBorder: 'border-amber-300/80 shadow-purple-500/25',
-        kickerColor: 'text-purple-300',
+        frameBorder: 'border-amber-300/85 shadow-amber-500/25',
+        kickerColor: 'text-amber-300',
         elemTag: `${renderElementIcon('light', 'rq-icon-xs')}↔${renderElementIcon('shadow', 'rq-icon-xs')} Light / Shadow`,
         bannerUrl: 'assets/ui/banner_worldboss.webp',
-        fxClass: 'banner-fx-arcane',
+        fxClass: 'banner-fx-brass',
       },
     };
     const theme = themeByBoss[cfg.id] || themeByBoss.aether_leviathan;
+
+    const getWorldBossChestArt = (tierId) => {
+      if (tierId === 'wb_diamond' || tierId === 'wb_sovereign') return 'assets/ui/chest_tier_grand.webp';
+      if (tierId === 'wb_gold' || tierId === 'wb_platinum') return 'assets/ui/chest_tier_epic.webp';
+      return 'assets/ui/chest_tier_bronze.webp';
+    };
 
     const bossSubtitleEl = document.getElementById('realms-header-subtitle');
     if (bossSubtitleEl && !document.getElementById('worldboss-view')?.classList.contains('hidden')) {
@@ -1726,29 +1739,32 @@
       const isSelected = b.id === cfg.id;
       const isWeekly = b.id === weeklyBoss.id;
       const iconHTML = b.mechanic === 'polarity_shift'
-        ? renderUiIcon('polarity', 'rq-icon-xs text-purple-300')
+        ? renderUiIcon('polarity', 'rq-icon-xs text-amber-300')
         : (ELEMENTS[b.element] ? renderElementIcon(b.element, 'rq-icon-xs') : renderUiIcon('dragon', 'rq-icon-xs text-amber-300'));
       const shortName = b.id === 'aether_leviathan' ? 'Leviathan' : b.name;
       return `
         <button
           type="button"
           data-wb-select="${b.id}"
-          class="btn-wb-select relative flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl border text-[10px] font-extrabold transition ${
-            isSelected
-              ? 'bg-amber-500/25 border-amber-300 text-amber-100 shadow-md'
-              : 'bg-slate-950/75 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-600'
+          class="btn-wb-select rq-tab-forged relative flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[10px] font-extrabold transition ${
+            isSelected ? 'is-active' : ''
           }"
           title="${b.name} — ${b.mechanicName}${isWeekly ? ' (This Week\'s Featured Boss)' : ' (Practice Switch)'}"
         >
           <span class="inline-flex">${iconHTML}</span>
           <span class="truncate">${shortName}</span>
-          ${isWeekly ? '<span class="px-1 py-[0.5px] rounded bg-emerald-400/90 text-slate-950 text-[7px] font-black leading-none shrink-0">WK</span>' : ''}
+          ${isWeekly ? '<span class="wb-weekly-badge px-1 py-[0.5px] rounded text-[7px] font-black leading-none shrink-0">WK</span>' : ''}
         </button>
       `;
     }).join('');
 
+    const attemptPipsHTML = Array.from({ length: Math.max(1, status.maxAttempts || 3) }, (_, idx) => {
+      const filled = idx < status.attemptsRemaining;
+      return `<span class="wb-attempt-pip ${filled ? 'is-filled' : 'is-spent'}" aria-hidden="true"></span>`;
+    }).join('');
+
     const phasesHTML = (cfg.phases || []).map((p) => `
-      <div class="rounded-xl border px-2 py-1.5 text-left ${p.badgeClass}">
+      <div class="wb-phase-tile rq-well-recessed rounded-xl px-2 py-1.5 text-left ${p.badgeClass}">
         <div class="text-[9px] font-extrabold uppercase tracking-wider">Rd ${p.startRound}+ • Phase ${p.phase}</div>
         <div class="text-[8.5px] opacity-90 leading-tight mt-0.5">${p.phase === 1 ? 'Base Form' : p.phase === 2 ? '+25% ATK / +15% SPD' : '+55% ATK / +30% SPD'}</div>
       </div>
@@ -1756,44 +1772,52 @@
 
     const claimAllHTML = status.claimableCount > 0
       ? `
-        <button id="btn-wb-claim-all" class="ready-chest-glow ui-sheen w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-amber-500/25 via-emerald-500/20 to-amber-500/20 border border-amber-300/80 text-amber-100 text-xs font-extrabold flex items-center justify-between shadow-lg">
-          <span class="inline-flex items-center gap-1.5">${renderUiIcon('chest', 'rq-icon-sm text-amber-300')} ${status.claimableCount} Weekly Milestone Chest${status.claimableCount > 1 ? 's' : ''} Ready!</span>
-          <span class="px-2 py-0.5 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-extrabold">Claim All</span>
+        <button id="btn-wb-claim-all" class="wb-claim-all-cta ready-chest-glow ui-sheen w-full py-2 px-3 rounded-2xl text-amber-100 text-xs font-extrabold flex items-center justify-between gap-2 shadow-lg">
+          <span class="inline-flex items-center gap-2 min-w-0">
+            <img src="assets/ui/chest_tier_grand.webp" alt="" draggable="false" class="wb-claim-all-chest shrink-0" width="22" height="22" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+            <span class="hidden">${renderUiIcon('chest', 'rq-icon-sm text-amber-300')}</span>
+            <span class="truncate">${status.claimableCount} Weekly Milestone Chest${status.claimableCount > 1 ? 's' : ''} Ready!</span>
+          </span>
+          <span class="spire-banner-pill px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold shrink-0">Claim All</span>
         </button>
       `
       : '';
 
     const milestonesHTML = status.milestones.map((m) => {
       const r = m.rewards || {};
+      const chestSrc = getWorldBossChestArt(m.id);
       const rewardTags = [
         r.gems ? `<span class="text-sky-300 inline-flex items-center gap-0.5">${renderUiIcon('gem', 'rq-icon-xs')}${fmtNum(r.gems)}</span>` : '',
         r.universalShards ? `<span class="text-amber-300 inline-flex items-center gap-0.5">${renderUiIcon('shard', 'rq-icon-xs')}+${r.universalShards}</span>` : '',
         r.gold ? `<span class="text-amber-200 inline-flex items-center gap-0.5">${renderUiIcon('gold', 'rq-icon-xs')}${fmtNum(r.gold)}</span>` : '',
-        r.relicMinRarity ? `<span class="${r.relicMinRarity === RARITY.MYTHIC ? 'text-rose-300' : 'text-purple-300'} font-extrabold inline-flex items-center gap-0.5">${renderUiIcon('chest', 'rq-icon-xs')}${r.relicMinRarity}</span>` : '',
+        r.relicMinRarity ? `<span class="${r.relicMinRarity === RARITY.MYTHIC ? 'text-rose-300' : 'text-amber-200'} font-extrabold inline-flex items-center gap-0.5">${renderUiIcon('chest', 'rq-icon-xs text-amber-300')}${r.relicMinRarity}</span>` : '',
       ].filter(Boolean).join(' ');
 
+      const cardState = m.canClaim
+        ? 'is-claimable ready-chest-glow ui-sheen ui-sheen-slow'
+        : m.claimed
+          ? 'is-claimed'
+          : 'is-locked';
+
       return `
-        <div class="rounded-xl border p-2 flex flex-col justify-between gap-1.5 transition ${
-          m.canClaim
-            ? 'border-amber-400/80 rq-subcard-active ready-chest-glow ui-sheen ui-sheen-slow'
-            : m.claimed
-              ? 'border-emerald-500/35 bg-slate-950/60 opacity-75'
-              : 'rq-subcard'
-        }">
+        <div class="wb-milestone-card ${cardState} rounded-xl p-2 flex flex-col justify-between gap-1.5 transition">
           <div class="flex items-start justify-between gap-1.5">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1 leading-tight">
-                <span class="text-xs text-amber-300 shrink-0">${renderIconGlyph(m.icon, 'rq-icon-xs')}</span>
-                <span class="text-[11px] font-extrabold text-white truncate">${m.name}</span>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="wb-chest-art shrink-0" aria-hidden="true">
+                <img src="${chestSrc}" alt="" draggable="false" class="wb-chest-img" width="26" height="26" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden text-amber-300">${renderIconGlyph(m.icon, 'rq-icon-sm')}</span>
+              </span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-extrabold text-amber-50 truncate leading-tight">${m.name}</div>
+                <div class="text-[9px] font-extrabold text-amber-300 tabular-nums mt-0.5">${fmtNum(m.damageRequired)} DMG</div>
               </div>
-              <div class="text-[9px] font-extrabold text-amber-300 tabular-nums mt-0.5">${fmtNum(m.damageRequired)} DMG</div>
             </div>
             <div class="shrink-0">
               ${m.claimed
-                ? `<span class="px-1.5 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[9px] font-extrabold">✓</span>`
+                ? `<span class="spire-badge-cleared px-1.5 py-0.5 rounded-lg text-[9px] font-extrabold">✓</span>`
                 : m.canClaim
                   ? `<button data-wb-tier="${m.id}" class="btn-wb-claim px-2 py-0.5 rounded-lg btn-gold text-[9.5px] font-extrabold">Claim</button>`
-                  : `<span class="px-1.5 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-400 text-[9px] font-bold tabular-nums">${m.pct}%</span>`
+                  : `<span class="rq-well-pill px-1.5 py-0.5 rounded-md text-amber-100/70 text-[9px] font-bold tabular-nums">${m.pct}%</span>`
               }
             </div>
           </div>
@@ -1801,8 +1825,8 @@
             ${rewardTags}
           </div>
           ${!m.unlocked ? `
-            <div class="w-full h-1 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
-              <div class="h-full bg-gradient-to-r from-sky-400 to-amber-400" style="width:${m.pct}%"></div>
+            <div class="wb-milestone-track w-full h-1.5 rounded-full overflow-hidden">
+              <div class="wb-milestone-fill h-full" style="width:${m.pct}%"></div>
             </div>
           ` : ''}
         </div>
@@ -1817,9 +1841,9 @@
       <div class="split-pane">
         <!-- Left Pane: 3-Boss Rotation Switcher + Compact 2-Column Weekly Cumulative Damage Chests -->
         <div class="split-col gap-2">
-          <div class="shrink-0 rounded-2xl bg-slate-950/80 border border-slate-800/90 p-2 space-y-1.5">
+          <div class="wb-switcher-well rq-well-recessed shrink-0 rounded-2xl p-2 space-y-1.5">
             <div class="flex items-center justify-between gap-2 px-1 text-[9.5px] font-extrabold uppercase tracking-wider">
-              <span class="text-slate-300 truncate inline-flex items-center gap-1">${renderUiIcon('calendar', 'rq-icon-xs text-amber-300')} 3-Boss Rotation</span>
+              <span class="text-amber-200/85 truncate inline-flex items-center gap-1">${renderUiIcon('calendar', 'rq-icon-xs text-amber-300')} 3-Boss Rotation</span>
               <span class="${status.isPracticeOverride ? 'text-amber-300' : 'text-emerald-300'} truncate">
                 ${status.isPracticeOverride ? 'Practice Switch' : `Weekly: ${weeklyBoss.name}`}
               </span>
@@ -1834,15 +1858,17 @@
           <div class="shrink-0 font-display text-[11px] font-extrabold text-amber-300 tracking-wider uppercase px-1">
             Weekly Cumulative Damage Chests
           </div>
-          <div class="flex-1 min-h-0 scroll-area pr-0.5">
-            <div class="grid grid-cols-2 gap-1.5 pb-1">
-              ${milestonesHTML}
+          <div class="wb-milestones-shell rq-well-recessed flex-1 min-h-0 rounded-2xl p-2 flex flex-col overflow-hidden">
+            <div class="flex-1 min-h-0 scroll-area pr-0.5">
+              <div class="wb-milestones-grid grid grid-cols-2 gap-1.5 pb-1">
+                ${milestonesHTML}
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Right Pane: Unified Single-Scroll World Boss Inspector + Pinned Primary Challenge CTA -->
-        <div class="split-col rpg-panel rpg-panel-crimson ${animateBossInspector ? 'ui-inspector-enter' : ''} rounded-2xl overflow-hidden shadow-xl">
+        <!-- Right Pane: Unified Single-Scroll World Boss Inspector + Pinned Forged Crimson-Gold Challenge CTA -->
+        <div class="split-col rpg-panel rq-panel-basalt wb-inspector-pane ${animateBossInspector ? 'ui-inspector-enter' : ''} rounded-2xl overflow-hidden shadow-xl">
           <div class="flex-1 min-h-0 scroll-area">
             <div class="inspector-banner banner-hero px-4 py-3 border-b border-orange-400/35 flex items-center justify-between gap-2">
               <div class="banner-art-layer" style="background-image: url('${theme.bannerUrl || 'assets/ui/banner_worldboss.webp'}');"></div>
@@ -1857,31 +1883,32 @@
                     ${renderUiIcon('dragon', 'rq-icon-xs')} ${status.isPracticeOverride ? 'Practice Trial' : 'Weekly 10-Rd Trial'}
                   </div>
                   <div class="font-display text-base font-extrabold text-amber-200 leading-tight drop-shadow truncate">${cfg.name}</div>
-                  <div class="flex items-center gap-1 text-[10.5px] text-slate-200 drop-shadow">
-                    <span class="whitespace-nowrap">${cfg.title}</span>
-                    <span class="px-1 py-[0.5px] rounded bg-slate-950/90 border border-slate-700 text-[8.5px] font-extrabold text-amber-200 shrink-0">∞ HP</span>
+                  <div class="flex items-center gap-1 text-[10.5px] text-amber-100/85 drop-shadow">
+                    <span class="whitespace-nowrap truncate">${cfg.title}</span>
+                    <span class="wb-meta-pill px-1 py-[0.5px] rounded text-[8.5px] font-extrabold text-amber-200 shrink-0">∞ HP</span>
                   </div>
                   <div class="flex items-center gap-1 flex-wrap pt-0.5">
-                    <span class="px-1.5 py-[0.5px] rounded bg-slate-900/90 border border-slate-700 text-[9.5px] font-bold text-slate-200 inline-flex items-center gap-1">${theme.elemTag}</span>
+                    <span class="wb-meta-pill px-1.5 py-[0.5px] rounded text-[9.5px] font-bold text-amber-100 inline-flex items-center gap-1">${theme.elemTag}</span>
                     ${weather ? `<span class="px-1.5 py-[0.5px] rounded border text-[9.5px] font-bold inline-flex items-center gap-1 ${weather.badgeClass}">${renderIconGlyph(weather.icon, 'rq-icon-xs')} ${weather.name}</span>` : ''}
                   </div>
                 </div>
               </div>
               <div class="banner-content flex flex-col items-end gap-1 shrink-0">
-                <span class="px-2 py-0.5 rounded-full bg-amber-950/65 border border-amber-400/45 text-amber-200 text-[10.5px] font-extrabold whitespace-nowrap inline-flex items-center gap-1">
-                  ${renderUiIcon('ticket', 'rq-icon-xs text-amber-300')} ${status.attemptsRemaining}/${status.maxAttempts}
+                <span class="wb-attempts-pill rq-well-pill px-2 py-0.5 rounded-full text-amber-200 text-[10.5px] font-extrabold whitespace-nowrap inline-flex items-center gap-1.5 tabular-nums" title="Daily World Boss Attempts">
+                  <span class="wb-attempts-pips inline-flex items-center gap-1">${attemptPipsHTML}</span>
+                  <span>${status.attemptsRemaining}/${status.maxAttempts}</span>
                 </span>
-                <span class="text-[10.5px] font-bold text-amber-300 whitespace-nowrap tabular-nums">Best: ${fmtNum(status.bestDamage)}</span>
+                <span class="text-[10.5px] font-bold text-amber-300 whitespace-nowrap tabular-nums drop-shadow">Best: ${fmtNum(status.bestDamage)}</span>
               </div>
             </div>
 
             <div class="inspector-body p-3.5 space-y-2.5">
               ${renderWeeklyAnomalyCardHTML(status.weeklyAnomaly, 'worldboss')}
               <!-- Signature Mechanic & Stagger/Break Bar Info -->
-              <div class="rounded-xl bg-slate-950/75 border border-amber-400/30 p-2.5 space-y-1.5">
+              <div class="rq-well-recessed rounded-xl p-2.5 space-y-1.5">
                 <div class="text-xs font-extrabold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('swords', 'rq-icon-xs text-amber-300')} Signature Mechanic — ${cfg.mechanicName}</div>
-                <p class="text-[11px] text-slate-300 leading-snug">${cfg.mechanicDesc}</p>
-                <div class="pt-1 border-t border-slate-800/80 text-[10px] text-amber-300/95 font-bold">
+                <p class="text-[11px] text-amber-100/80 leading-snug">${cfg.mechanicDesc}</p>
+                <div class="pt-1 border-t border-amber-500/20 text-[10px] text-amber-300/95 font-bold">
                   ${renderUiIcon('spark', 'rq-icon-xs')} Stagger (0→100): Weak +15 • Stun/Slow/DEF↓/Strip +20 → Break skips 1 Boss turn &amp; +35% DMG!
                 </div>
               </div>
@@ -1891,30 +1918,30 @@
               </div>
 
               <!-- Weekly Cumulative Damage Progress -->
-              <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-2.5 space-y-1.5">
+              <div class="rq-well-recessed rounded-xl p-2.5 space-y-1.5">
                 <div class="flex items-center justify-between text-xs">
                   <span class="font-extrabold text-amber-200">Weekly Damage: ${fmtNum(status.weeklyDamage)}</span>
-                  <span class="font-bold text-sky-300 tabular-nums">${status.overallPct}%</span>
+                  <span class="font-bold text-amber-300 tabular-nums">${status.overallPct}%</span>
                 </div>
-                <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-700/80">
-                  <div class="h-full bg-gradient-to-r from-sky-400 via-purple-400 to-amber-300 transition-all" style="width:${Math.max(2, status.overallPct)}%"></div>
+                <div class="wb-milestone-track w-full h-2 rounded-full overflow-hidden">
+                  <div class="wb-milestone-fill h-full transition-all" style="width:${Math.max(2, status.overallPct)}%"></div>
                 </div>
-                <div class="text-[10.5px] text-slate-400 flex items-center justify-between gap-2">
+                <div class="text-[10.5px] text-amber-100/70 flex items-center justify-between gap-2">
                   <span class="truncate">${nextGoalText}</span>
                   <span class="shrink-0">Runs: ${status.runsThisWeek}</span>
                 </div>
               </div>
 
-              <p class="text-[10.5px] text-slate-400 text-center">
+              <p class="text-[10.5px] text-amber-100/70 text-center">
                 ${renderUiIcon('tip', 'rq-icon-xs text-amber-300')} ${cfg.tipText || 'Single-target Strikers, DEF Shred & Controllers maximize Break Damage!'}
               </p>
             </div>
           </div>
 
-          <div class="inspector-footer shrink-0 p-3 border-t border-orange-400/20 bg-slate-950/75 space-y-2">
+          <div class="inspector-footer wb-inspector-footer shrink-0 p-3 space-y-2">
             ${typeof renderFormationPresetBarHTML === 'function' ? renderFormationPresetBarHTML({ showSave: false, compact: true }) : ''}
             <button id="btn-wb-challenge" class="w-full py-2 rounded-xl text-sm font-extrabold transition inline-flex items-center justify-center gap-1.5 ${
-              canChallenge ? 'btn-crimson btn-cta-sheen' : 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed'
+              canChallenge ? 'rq-btn-forged-crimson btn-cta-sheen' : 'rq-btn-disabled'
             }" ${canChallenge ? '' : 'disabled'}>
               ${canChallenge ? `${renderUiIcon('dragon', 'rq-icon-sm')} Challenge ${cfg.name} (10 Rounds)` : 'No Daily Attempts Left (Resets at Midnight)'}
             </button>
@@ -1949,11 +1976,11 @@
       if (res.ok) {
         SoundFX.playUiChime();
         const parts = [];
-        if (res.gems) parts.push(`+💎 ${fmtNum(res.gems)}`);
-        if (res.universalShards) parts.push(`+🌟 ${res.universalShards}`);
-        if (res.gold) parts.push(`+🪙 ${fmtNum(res.gold)}`);
+        if (res.gems) parts.push(`+${fmtNum(res.gems)} Gems`);
+        if (res.universalShards) parts.push(`+${res.universalShards} Shards`);
+        if (res.gold) parts.push(`+${fmtNum(res.gold)} Gold`);
         if (res.relics?.length) parts.push(`+${res.relics.length} Relic${res.relics.length > 1 ? 's' : ''}!`);
-        showToast(`🐉 Claimed ${res.claimedCount} Boss Chests: ${parts.join(' ')}`, 'success');
+        showToast(`Claimed ${res.claimedCount} Boss Chests: ${parts.join(' • ')}`, 'success');
         renderWorldBossView(ctx);
       }
     });
@@ -1964,10 +1991,10 @@
         if (res.ok) {
           SoundFX.playUiChime();
           const parts = [];
-          if (res.gems) parts.push(`+💎 ${fmtNum(res.gems)}`);
-          if (res.universalShards) parts.push(`+🌟 ${res.universalShards}`);
+          if (res.gems) parts.push(`+${fmtNum(res.gems)} Gems`);
+          if (res.universalShards) parts.push(`+${res.universalShards} Shards`);
           if (res.droppedRelic) parts.push(`+${res.droppedRelic.rarity} Relic!`);
-          showToast(`${res.tier.icon} ${res.tier.name} Chest: ${parts.join(' ')}`, 'success');
+          showToast(`${res.tier.name} Chest: ${parts.join(' • ')}`, 'success');
           renderWorldBossView(ctx);
         }
       });
@@ -2045,42 +2072,52 @@
 
     const { economy, SoundFX, fmtNum, showToast, startFriendDuel } = ctx;
     const weatherOptions = [
-      { id: 'clear', icon: '☀️', name: 'Clear Sky' },
-      ...Object.values(FIELD_WEATHER || {}).map((w) => ({ id: w.id, icon: w.icon, name: w.name })),
+      { id: 'clear', iconHtml: renderUiIcon('el_light', 'rq-icon-xs text-amber-300'), name: 'Clear Sky' },
+      ...Object.values(FIELD_WEATHER || {}).map((w) => ({
+        id: w.id,
+        iconHtml: renderIconGlyph(w.icon, 'rq-icon-xs'),
+        name: w.name,
+      })),
     ];
 
     const statusCls = _friendDuelState.statusTone === 'ok'
       ? 'text-emerald-300 font-bold'
       : _friendDuelState.statusTone === 'err'
         ? 'text-rose-300 font-bold'
-        : 'text-slate-400';
+        : 'text-amber-100/65';
 
     const ch = _friendDuelState.decodedChallenge;
     const previewHTML = ch
       ? `
-        <div id="friend-duel-preview-card" class="rounded-xl bg-gradient-to-r from-[#211d17] to-[#151311] border border-emerald-400/55 p-3 space-y-2">
+        <div id="friend-duel-preview-card" class="duel-preview-card rq-panel-basalt rounded-2xl p-3 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-300">Challenger Ready</div>
-              <div class="text-xs font-extrabold text-white truncate">${escapeDuelHtml(ch.commander)}</div>
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="duel-vs-crest shrink-0" aria-hidden="true">
+                <img src="assets/ui/crest_vs_swords.webp" alt="" draggable="false" class="duel-vs-crest-img" width="28" height="28" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden text-amber-300">${renderUiIcon('swords', 'rq-icon-md')}</span>
+              </span>
+              <div class="min-w-0">
+                <div class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-300">Challenger Ready</div>
+                <div class="text-xs font-extrabold text-amber-50 truncate">${escapeDuelHtml(ch.commander)}</div>
+              </div>
             </div>
-            <span class="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[10px] font-extrabold shrink-0">
+            <span class="rq-well-pill px-2.5 py-0.5 rounded-lg text-amber-200 text-[10px] font-extrabold shrink-0 tabular-nums">
               PWR ${fmtNum(ch.power)}
             </span>
           </div>
-          <div class="grid grid-cols-6 gap-1">
+          <div class="grid grid-cols-6 gap-1.5">
             ${ch.units.map((u) => {
               const tpl = CREATURE_MAP[u.templateId];
               return `
-                <div class="rounded-lg border border-slate-700 bg-slate-950/90 p-0.5 text-center" title="${tpl?.name || ''} Lv.${u.level} ${u.stars}★">
+                <div class="rq-well-recessed rounded-lg p-1 text-center" title="${tpl?.name || ''} Lv.${u.level} ${u.stars}★">
                   <div class="rq-portrait-stage w-full aspect-square rounded overflow-hidden" data-element="${tpl?.element || 'light'}">${renderCreatureSVG(u.templateId, u.stars, { bare: true })}</div>
                   <div class="text-[7.5px] font-bold text-amber-200 leading-none mt-0.5">Lv${u.level}</div>
                 </div>
               `;
             }).join('')}
           </div>
-          <button id="btn-duel-launch" class="w-full py-2.5 rounded-xl btn-gold text-xs font-extrabold">
-            ⚔️ Start Offline Duel (0 Tickets)
+          <button id="btn-duel-launch" class="w-full py-2.5 rounded-xl rq-btn-forged-gold btn-cta-sheen text-xs font-extrabold inline-flex items-center justify-center gap-1.5">
+            ${renderUiIcon('swords', 'rq-icon-sm')} Start Offline Duel (0 Tickets)
           </button>
         </div>
       `
@@ -2088,40 +2125,40 @@
 
     body.innerHTML = `
       <!-- Step 1: Share Your Squad Code -->
-      <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 space-y-2">
+      <div class="rq-well-recessed rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">1. Share Your Active Squad</span>
-          <span class="text-[9.5px] font-bold text-sky-300">PWR ${fmtNum(economy.getSquadPower())}</span>
+          <span class="text-[9.5px] font-bold text-amber-300 tabular-nums">PWR ${fmtNum(economy.getSquadPower())}</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <input id="input-duel-commander" type="text" maxlength="24" value="${escapeDuelHtml(_friendDuelState.commanderName)}" placeholder="Your Commander Name" class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-[11px] text-white focus:outline-none focus:border-amber-400" />
-          <button id="btn-duel-copy-code" class="shrink-0 px-3 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/50 text-sky-200 hover:bg-sky-500/30 text-[10px] font-extrabold transition">
-            📋 Copy Code
+          <input id="input-duel-commander" type="text" maxlength="24" value="${escapeDuelHtml(_friendDuelState.commanderName)}" placeholder="Your Commander Name" class="rq-input-obsidian flex-1 min-w-0 rounded-lg px-2.5 py-1.5 text-[11px]" />
+          <button id="btn-duel-copy-code" class="rq-btn-bronze shrink-0 px-3 py-1.5 rounded-lg text-[10px] font-extrabold inline-flex items-center gap-1">
+            ${renderUiIcon('export', 'rq-icon-xs text-amber-300')} Copy Code
           </button>
         </div>
-        <button id="btn-duel-mirror" class="w-full py-1.5 rounded-lg bg-indigo-500/15 border border-indigo-400/40 text-indigo-200 hover:bg-indigo-500/25 text-[10px] font-extrabold transition">
-          🪞 Load My Own Squad (Mirror Match)
+        <button id="btn-duel-mirror" class="rq-btn-bronze w-full py-1.5 rounded-lg text-[10px] font-extrabold inline-flex items-center justify-center gap-1.5">
+          ${renderUiIcon('duel', 'rq-icon-xs text-amber-300')} Load My Own Squad (Mirror Match)
         </button>
       </div>
 
       <!-- Step 2: Paste Friend's Code or Pick Showcase -->
-      <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 space-y-2">
-        <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">2. Challenge a Friend's ARDUEL Code</span>
-        <textarea id="input-duel-code" rows="2" placeholder="Paste ARDUEL:... squad code here" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-[10px] font-mono text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-400 resize-none">${escapeDuelHtml(_friendDuelState.lastCodeInput)}</textarea>
+      <div class="rq-well-recessed rounded-xl p-3 space-y-2">
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">2. Challenge a Friend's ARDUEL Code</span>
+        <textarea id="input-duel-code" rows="2" placeholder="Paste ARDUEL:... squad code here" class="rq-input-obsidian w-full rounded-lg px-2.5 py-1.5 text-[10px] font-mono resize-none">${escapeDuelHtml(_friendDuelState.lastCodeInput)}</textarea>
         <div class="flex items-center justify-between gap-2">
           <span id="friend-duel-status" class="text-[9.5px] ${statusCls} truncate">${escapeDuelHtml(_friendDuelState.statusMessage)}</span>
-          <button id="btn-duel-decode" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/55 text-emerald-200 hover:bg-emerald-500/30 text-[10px] font-extrabold transition">
-            🔍 Load Code
+          <button id="btn-duel-decode" class="rq-btn-bronze shrink-0 px-3 py-1.5 rounded-lg text-[10px] font-extrabold inline-flex items-center gap-1">
+            ${renderUiIcon('import', 'rq-icon-xs text-emerald-300')} Load Code
           </button>
         </div>
 
-        <div class="pt-1 border-t border-slate-800/80 space-y-1">
-          <div class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Or Try Featured Offline Builds:</div>
+        <div class="pt-1.5 border-t border-amber-500/20 space-y-1.5">
+          <div class="text-[9px] font-bold text-amber-100/65 uppercase tracking-wider">Or Try Featured Offline Builds:</div>
           <div class="grid grid-cols-3 gap-1.5">
             ${(FRIEND_DUEL_PRESETS || []).map((p) => `
-              <button data-duel-preset="${p.id}" class="btn-duel-preset py-1.5 px-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-amber-400/50 text-center transition">
+              <button data-duel-preset="${p.id}" class="btn-duel-preset rq-tab-forged py-1.5 px-1.5 rounded-lg text-center transition">
                 <div class="text-[9.5px] font-extrabold text-amber-200 truncate">${p.name}</div>
-                <div class="text-[8px] text-slate-400 truncate">${p.tag}</div>
+                <div class="text-[8px] text-amber-100/65 truncate">${p.tag}</div>
               </button>
             `).join('')}
           </div>
@@ -2129,15 +2166,13 @@
       </div>
 
       <!-- Step 3: Weather Picker -->
-      <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-2.5 space-y-1.5">
-        <span class="text-[10px] font-extrabold uppercase tracking-wider text-purple-300">3. Battlefield Weather</span>
+      <div class="rq-well-recessed rounded-xl p-2.5 space-y-1.5">
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">3. Battlefield Weather</span>
         <div class="flex flex-wrap gap-1">
           ${weatherOptions.map((w) => `
-            <button data-duel-weather="${w.id}" class="btn-duel-weather px-2 py-1 rounded-lg border text-[9.5px] font-bold transition ${
-              _friendDuelState.selectedWeatherId === w.id
-                ? 'bg-amber-500/25 border-amber-300 text-amber-200'
-                : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
-            }">${w.icon} ${w.name}</button>
+            <button data-duel-weather="${w.id}" class="btn-duel-weather rq-tab-forged px-2 py-1 rounded-lg text-[9.5px] font-bold inline-flex items-center gap-1 transition ${
+              _friendDuelState.selectedWeatherId === w.id ? 'is-active' : ''
+            }">${w.iconHtml} <span>${w.name}</span></button>
           `).join('')}
         </div>
       </div>
@@ -2168,7 +2203,7 @@
       _friendDuelState.statusMessage = copied
         ? `✓ Copied ARDUEL code (${res.code.length} chars, PWR ${fmtNum(res.power)})!`
         : `✓ Generated ARDUEL code (${res.code.length} chars) in box below!`;
-      showToast(copied ? '📋 Squad ARDUEL code copied!' : '📋 Squad ARDUEL code generated!', 'success');
+      showToast(copied ? 'Squad ARDUEL code copied!' : 'Squad ARDUEL code generated!', 'success');
       renderFriendDuelModal(ctx);
     });
 
@@ -2203,7 +2238,7 @@
         _friendDuelState.decodedChallenge = res.challenge;
         _friendDuelState.statusTone = 'ok';
         _friendDuelState.statusMessage = `✓ Decoded ${res.challenge.commander} (${res.challenge.units.length} units, PWR ${fmtNum(res.challenge.power)})!`;
-        showToast(`🤝 Loaded ${res.challenge.commander}!`, 'success');
+        showToast(`Loaded ${res.challenge.commander}!`, 'success');
       }
       renderFriendDuelModal(ctx);
     });

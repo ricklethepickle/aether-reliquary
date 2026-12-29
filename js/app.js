@@ -7250,7 +7250,7 @@
             ` : ''}
           ` : ''}
           <button data-stage-index="${selIdx}" data-stage-nm="${isNightmare ? '1' : '0'}" class="campaign-play-btn flex-1 py-2 rounded-xl text-sm font-extrabold inline-flex items-center justify-center gap-1.5 ${
-            stUnlocked ? (isNightmare ? 'btn-arcane btn-cta-sheen' : 'btn-gold rq-btn-forged-gold btn-cta-sheen') : 'rq-well-recessed text-slate-500 cursor-not-allowed'
+            stUnlocked ? (isNightmare ? 'rq-btn-forged-crimson btn-cta-sheen' : 'rq-btn-forged-gold btn-cta-sheen') : 'rq-well-recessed text-slate-500 cursor-not-allowed'
           }" ${stUnlocked ? '' : 'disabled'}>
             ${stUnlocked ? `${renderUiIcon('swords', 'rq-icon-sm')} Enter Stage ${st.id}` : `${renderUiIcon('lock', 'rq-icon-sm')} Clear Previous Stage to Unlock`}
           </button>
