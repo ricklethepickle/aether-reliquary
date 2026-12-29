@@ -5179,22 +5179,19 @@
           ${presets.map((p) => {
             const isActiveMatch = p.isActive && p.matchesCurrent && p.filledCount > 0;
             const isActiveSlot = p.isActive;
+            const isPresetActive = isActiveMatch || isActiveSlot;
             const countHint = p.filledCount > 0 ? `${p.filledCount}/6` : 'Empty';
             return `
               <div class="preset-pill-wrap inline-flex items-center rounded-lg overflow-hidden border ${
-                isActiveMatch
-                  ? 'border-amber-300/80 bg-amber-500/20'
-                  : isActiveSlot
-                    ? 'border-amber-400/55 bg-amber-500/12'
-                    : 'border-slate-700/90 bg-slate-950/85'
+                isPresetActive ? 'is-preset-active' : 'is-preset-inactive'
               }">
                 <button type="button" data-preset-apply="${p.id}" class="btn-preset-apply px-2 py-1 font-extrabold transition whitespace-nowrap inline-flex items-center justify-center gap-1 ${
-                  isActiveMatch || isActiveSlot ? 'text-amber-100' : 'text-slate-200 hover:text-amber-200'
+                  isPresetActive ? 'text-amber-50' : 'text-amber-100/75 hover:text-amber-100'
                 }" title="${p.filledCount > 0 ? `Load ${p.name} team (${p.filledCount}/6 • PWR ${fmtNum(p.power)})` : `Save current squad into ${p.name}`}">
                   <span class="preset-pill-icon">${renderIconGlyph(p.icon, 'rq-icon-xs text-amber-300')}</span><span class="preset-pill-name">${p.name}</span> <span class="preset-count-hint text-[8.5px] opacity-80">${countHint}</span>
                 </button>
                 ${showSave ? `
-                  <button type="button" data-preset-save="${p.id}" class="btn-preset-save btn-preset-save-per px-1.5 py-1 border-l border-slate-700/80 text-[9.5px] font-bold text-amber-300/90 hover:bg-amber-500/25 transition inline-flex items-center justify-center" title="Save current squad to ${p.name} preset">
+                  <button type="button" data-preset-save="${p.id}" class="btn-preset-save btn-preset-save-per px-1.5 py-1 border-l border-amber-500/25 text-[9.5px] font-bold text-amber-200 hover:bg-amber-500/25 transition inline-flex items-center justify-center" title="Save current squad to ${p.name} preset">
                     ${renderUiIcon('save', 'rq-icon-xs')}
                   </button>
                 ` : ''}
@@ -5202,7 +5199,7 @@
             `;
           }).join('')}
           ${showSave && inlineHeader && activePreset ? `
-            <button type="button" data-preset-save="${activePreset.id}" class="btn-preset-save btn-preset-save-active rounded-lg border border-amber-400/50 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 transition shrink-0 inline-flex items-center justify-center" title="Save current squad to active ${activePreset.name} preset" aria-label="Save ${activePreset.name} preset">
+            <button type="button" data-preset-save="${activePreset.id}" class="btn-preset-save btn-preset-save-active rq-btn-bronze rounded-lg text-amber-200 transition shrink-0 inline-flex items-center justify-center" title="Save current squad to active ${activePreset.name} preset" aria-label="Save ${activePreset.name} preset">
               ${renderUiIcon('save', 'rq-icon-sm text-amber-300')}
             </button>
           ` : ''}
@@ -5299,7 +5296,7 @@
             isSelected ? 'is-slot-selected' : ''
           } transition">
             <span class="squad-slot-badge top-0.5 left-0.5 ${rowBadgeColor}">${rowLabel}</span>
-            <span class="text-base font-bold text-slate-500">${isSelected ? '✦' : '+'}</span>
+            <span class="text-base font-bold text-amber-200/40">${isSelected ? '✦' : '+'}</span>
           </button>
         `;
       }
@@ -5463,7 +5460,7 @@
         const pactTooltip = pInfo ? `Duo Pact (${pInfo.pactNames.join(', ')}) with ${pInfo.partnerNames.join(', ')}` : '';
 
         return `
-          <div data-creature-id="${id}" data-rarity="${c.rarity.toLowerCase()}" class="roster-card relative rounded-xl bg-[#1b1815] ${
+          <div data-creature-id="${id}" data-rarity="${c.rarity.toLowerCase()}" class="roster-card relative rounded-xl ${
             AppState.selectedFormationSlot !== null
               ? 'is-swap-target'
               : isInspected
@@ -5480,10 +5477,10 @@
 
             <div class="roster-card-meta leading-tight">
               <div class="flex items-center justify-between gap-1">
-                <span class="text-[10.5px] font-extrabold text-white truncate min-w-0">${c.name}</span>
+                <span class="text-[10.5px] font-extrabold text-amber-50 truncate min-w-0">${c.name}</span>
                 <span class="text-[9.5px] font-bold text-amber-300 shrink-0 tabular-nums">Lv${owned.level}</span>
               </div>
-              <div class="roster-card-subrow flex items-center justify-between gap-1 text-[9px] text-slate-400 mt-0.5">
+              <div class="roster-card-subrow flex items-center justify-between gap-1 text-[9px] text-amber-100/65 mt-0.5">
                 <span class="truncate min-w-0 inline-flex items-center gap-1">${renderElementIcon(c.element, 'rq-icon-xs')} <span class="truncate">${c.role}</span></span>
                 <span class="${rStyle.text} font-bold shrink-0">${c.rarity}</span>
               </div>
@@ -5592,7 +5589,7 @@
             <span>${set.name} 2pc ${set.bonusLabel}</span>
           </span>
         `).join('')
-      : `<span class="text-[9px] text-slate-400">Equip 2 matching relics for Set Bonus</span>`;
+      : `<span class="text-[9px] text-amber-100/60">Equip 2 matching relics for Set Bonus</span>`;
 
     const slotsHTML = RELIC_SLOT_ORDER.map((slotId) => {
       const slotDef = RELIC_SLOTS[slotId];
@@ -5601,33 +5598,26 @@
 
       if (!relic) {
         return `
-          <button data-relic-slot="${slotId}" class="relic-slot-btn relative rounded-xl border border-dashed p-1.5 flex flex-col items-center justify-between h-[72px] transition ${
-            isSelected
-              ? 'border-amber-300 bg-amber-500/15 ring-2 ring-amber-400/50'
-              : 'border-slate-700/90 bg-slate-950/60 hover:border-slate-500'
+          <button data-relic-slot="${slotId}" class="relic-slot-btn is-empty relative rounded-xl p-1.5 flex flex-col items-center justify-between h-[72px] transition ${
+            isSelected ? 'is-selected' : ''
           }">
-            <span class="text-[8px] font-bold uppercase tracking-wider text-slate-400">${slotDef.name}</span>
-            <span class="text-base opacity-45 text-amber-200">${renderIconGlyph(slotDef.icon, 'rq-icon-md')}</span>
-            <span class="text-[9px] font-bold text-slate-500">+ ${slotDef.statLabel}</span>
+            <span class="text-[8px] font-bold uppercase tracking-wider text-amber-100/60">${slotDef.name}</span>
+            <span class="text-base opacity-50 text-amber-200">${renderIconGlyph(slotDef.icon, 'rq-icon-md')}</span>
+            <span class="text-[9px] font-bold text-amber-100/45">+ ${slotDef.statLabel}</span>
           </button>
         `;
       }
 
-      const setDef = RELIC_SETS[relic.setId];
       const rStyle = RARITY_STYLES[relic.rarity] || RARITY_STYLES[RARITY.RARE];
       const mainStat = getRelicMainStat(relic);
-      const bgTint = relic.rarity === RARITY.MYTHIC
-        ? 'bg-amber-950/40'
-        : relic.rarity === RARITY.EPIC
-          ? 'bg-purple-950/40'
-          : 'bg-sky-950/35';
+      const rarityKey = String(relic.rarity || RARITY.RARE).toLowerCase();
 
       return `
-        <button data-relic-slot="${slotId}" class="relic-slot-btn relative rounded-xl border p-1.5 flex flex-col items-center justify-between h-[72px] transition ${rStyle.border} ${bgTint} ${
-          isSelected ? 'ring-2 ring-amber-400/75' : 'hover:brightness-110'
+        <button data-relic-slot="${slotId}" data-rarity="${rarityKey}" class="relic-slot-btn is-equipped relative rounded-xl p-1.5 flex flex-col items-center justify-between h-[72px] transition ${
+          isSelected ? 'is-selected' : ''
         }">
           <div class="w-full flex items-center justify-between text-[8px] leading-none">
-            <span class="font-bold text-slate-300 truncate">${slotDef.name}</span>
+            <span class="font-bold text-amber-100/80 truncate">${slotDef.name}</span>
             <span class="font-extrabold text-amber-300">+${relic.level}</span>
           </div>
           <div class="relic-slot-emblem-stage">
@@ -5670,32 +5660,30 @@
               const nextHint = nextSub && nextSub.formatted !== s.formatted
                 ? ` <span class="text-amber-300">→ ${nextSub.formatted.split(' ')[0]}</span>`
                 : '';
-              return `<span class="px-1.5 py-0.5 rounded bg-slate-900/95 border border-sky-400/30 text-[8.5px] font-bold text-sky-200">${s.formatted}${nextHint}</span>`;
+              return `<span class="relic-substat-chip px-1.5 py-0.5 rounded text-[8.5px] font-bold">${s.formatted}${nextHint}</span>`;
             }).join('')}</div>`
           : '';
         const enhanceCost = economy.getRelicEnhanceCost(currentRelic);
         const canEnhance = !isMax && enhanceCost !== null && economy.state.currencies.gold >= enhanceCost;
 
         currentCardHTML = `
-          <div class="rounded-lg bg-slate-950/90 border ${rStyle.border} p-2 space-y-1.5">
+          <div class="relic-current-card rq-panel-basalt rounded-xl p-2 space-y-1.5" data-rarity="${String(currentRelic.rarity || RARITY.RARE).toLowerCase()}">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   ${renderRelicSetEmblemHTML(currentRelic.setId, 'relic-emblem-sm')}
-                  <span class="text-[11px] font-extrabold text-white truncate">${getRelicName(currentRelic.setId, currentRelic.slot)}</span>
+                  <span class="text-[11px] font-extrabold text-amber-50 truncate">${getRelicName(currentRelic.setId, currentRelic.slot)}</span>
                   <span class="px-1 py-0.2 rounded border text-[8px] font-extrabold ${rStyle.badge}">${currentRelic.rarity} +${currentRelic.level}</span>
                 </div>
-                <div class="text-[9px] text-slate-300 mt-0.5">
+                <div class="text-[9px] text-amber-100/80 mt-0.5">
                   <b class="text-emerald-300">+${mainStat.value} ${mainStat.label}</b>${nextStat ? ` <span class="text-amber-300">→ +${nextStat.value}</span>` : ' <span class="text-amber-300">(MAX)</span>'}
-                  • <span class="text-slate-400">${setDef.name} (${setDef.bonusLabel})</span>
+                  • <span class="text-amber-100/60">${setDef.name} (${setDef.bonusLabel})</span>
                 </div>
                 ${subBadgesHTML}
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <button data-lock-uid="${currentRelic.uid}" class="btn-relic-lock px-1.5 py-1 rounded-lg border text-[10px] font-extrabold transition ${
-                  currentRelic.locked
-                    ? 'bg-amber-500/25 border-amber-300/75 text-amber-200'
-                    : 'bg-slate-800/90 border-slate-700 text-slate-400 hover:text-amber-200'
+                <button data-lock-uid="${currentRelic.uid}" class="btn-relic-lock rq-btn-bronze px-1.5 py-1 rounded-lg text-[10px] font-extrabold transition ${
+                  currentRelic.locked ? 'is-relic-locked text-amber-200' : 'text-amber-100/65 hover:text-amber-200'
                 }" title="${currentRelic.locked ? 'Locked (protected from salvage) — Click to unlock' : 'Lock relic to prevent accidental salvage'}">
                   ${renderUiIcon(currentRelic.locked ? 'lock' : 'unlock', 'rq-icon-xs')}
                 </button>
@@ -5704,10 +5692,8 @@
                 </button>
               </div>
             </div>
-            <button data-enhance-uid="${currentRelic.uid}" class="btn-relic-enhance w-full py-1.5 rounded-lg text-[10px] font-extrabold transition ${
-              isMax
-                ? 'bg-slate-800 text-slate-500 border border-slate-700'
-                : 'btn-gold'
+            <button data-enhance-uid="${currentRelic.uid}" class="btn-relic-enhance w-full py-1.5 rounded-lg text-[10px] font-extrabold transition inline-flex items-center justify-center gap-1 ${
+              isMax ? 'rq-btn-disabled' : 'btn-gold'
             }" ${canEnhance ? '' : 'disabled'}>
               ${isMax ? '★ Max Enhancement (+5)' : `Enhance +1 (${renderUiIcon('gold', 'rq-icon-xs')} ${fmtNum(enhanceCost)} Gold)`}
             </button>
@@ -5729,57 +5715,58 @@
             const canEnhance = !isMax && enhanceCost !== null && economy.state.currencies.gold >= enhanceCost;
             const salvageGold = !ownerId ? getRelicSalvageValue(relic) : 0;
             const salvageDust = !ownerId ? getRelicSalvageDust(relic) : 0;
+            const isSwap = Boolean(currentRelic || ownerName);
 
             return `
-              <div class="flex items-center justify-between gap-2 rounded-lg bg-slate-950/70 border border-slate-800 px-2 py-1.5">
+              <div class="relic-inv-row flex items-center justify-between gap-2 rounded-lg px-2 py-1.5">
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     ${renderRelicSetEmblemHTML(relic.setId, 'relic-emblem-sm')}
-                    <span class="text-[10px] font-extrabold text-slate-100 truncate">${getRelicName(relic.setId, relic.slot)}</span>
+                    <span class="text-[10px] font-extrabold text-amber-50 truncate">${getRelicName(relic.setId, relic.slot)}</span>
                     <span class="px-1 rounded border text-[8px] font-extrabold ${rStyle.badge}">${relic.rarity} +${relic.level}</span>
                     ${ownerName ? `<span class="px-1 rounded bg-amber-500/20 text-amber-300 text-[8px] font-bold">On ${ownerName}</span>` : ''}
                   </div>
-                  <div class="text-[9px] text-slate-400">
+                  <div class="text-[9px] text-amber-100/65">
                     <b class="text-emerald-300">+${mainStat.value} ${mainStat.label}</b> • ${setDef.name} 2pc ${setDef.bonusLabel}
                   </div>
-                  ${subText ? `<div class="text-[8.5px] font-bold text-sky-300/90 truncate">${subText}</div>` : ''}
+                  ${subText ? `<div class="text-[8.5px] font-bold text-amber-200/85 truncate">${subText}</div>` : ''}
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
-                  <button data-lock-uid="${relic.uid}" class="btn-relic-lock px-1.5 py-1 rounded-lg border text-[9px] font-extrabold transition ${
-                    relic.locked
-                      ? 'bg-amber-500/25 border-amber-300/75 text-amber-200'
-                      : 'bg-slate-800/85 border-slate-700 text-slate-400 hover:text-amber-200'
+                  <button data-lock-uid="${relic.uid}" class="btn-relic-lock rq-btn-bronze px-1.5 py-1 rounded-lg text-[9px] font-extrabold transition ${
+                    relic.locked ? 'is-relic-locked text-amber-200' : 'text-amber-100/65 hover:text-amber-200'
                   }" title="${relic.locked ? 'Locked (salvage protected) — Click to unlock' : 'Lock relic to protect from salvage'}">
                     ${renderUiIcon(relic.locked ? 'lock' : 'unlock', 'rq-icon-xs')}
                   </button>
                   ${!ownerId ? (
                     relic.locked
-                      ? `<span class="px-1.5 py-1 rounded-lg bg-slate-900 border border-amber-400/30 text-amber-300/70 text-[8.5px] font-extrabold inline-flex items-center gap-0.5" title="Unlock relic to salvage">${renderUiIcon('lock', 'rq-icon-xs')} Safe</span>`
+                      ? `<span class="rq-well-pill px-1.5 py-1 rounded-lg text-amber-300/75 text-[8.5px] font-extrabold inline-flex items-center gap-0.5" title="Unlock relic to salvage">${renderUiIcon('lock', 'rq-icon-xs')} Safe</span>`
                       : `<button data-salvage-uid="${relic.uid}" class="btn-relic-salvage px-1.5 py-1 rounded-lg bg-rose-500/15 border border-rose-400/35 text-rose-200 text-[9px] font-extrabold hover:bg-rose-500/30 transition inline-flex items-center gap-0.5" title="Salvage for +${fmtNum(salvageGold)} Gold &amp; +${fmtNum(salvageDust)} Relic Dust">
                           ${renderUiIcon('salvage', 'rq-icon-xs')}+${fmtNum(salvageGold)}
                         </button>`
                   ) : ''}
                   ${!isMax ? `
-                    <button data-enhance-uid="${relic.uid}" class="btn-relic-enhance px-1.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[9px] font-extrabold hover:bg-amber-500/30 transition disabled:opacity-40 inline-flex items-center gap-0.5" ${canEnhance ? '' : 'disabled'} title="Enhance +1 for ${fmtNum(enhanceCost)} Gold">
-                      +1 ${renderUiIcon('gold', 'rq-icon-xs')}${fmtNum(enhanceCost)}
+                    <button data-enhance-uid="${relic.uid}" class="btn-relic-enhance rq-btn-bronze px-1.5 py-1 rounded-lg text-amber-200 text-[9px] font-extrabold transition disabled:opacity-40 inline-flex items-center gap-0.5" ${canEnhance ? '' : 'disabled'} title="Enhance +1 for ${fmtNum(enhanceCost)} Gold">
+                      +1 ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')}${fmtNum(enhanceCost)}
                     </button>
                   ` : ''}
-                  <button data-equip-uid="${relic.uid}" class="btn-relic-equip px-2 py-1 rounded-lg btn-aether text-[10px] font-extrabold">
-                    ${currentRelic || ownerName ? 'Swap' : 'Equip'}
+                  <button data-equip-uid="${relic.uid}" class="btn-relic-equip px-2 py-1 rounded-lg text-[10px] font-extrabold ${
+                    isSwap ? 'rq-btn-bronze' : 'btn-gold'
+                  }">
+                    ${isSwap ? 'Swap' : 'Equip'}
                   </button>
                 </div>
               </div>
             `;
           }).join('')
         : (!currentRelic
-            ? `<div class="text-center py-2.5 text-[10px] text-slate-500">No ${slotDef.name} relics owned yet. Clear Campaign stages for drops!</div>`
-            : `<div class="text-center py-1 text-[9px] text-slate-500">No other ${slotDef.name} relics in inventory.</div>`);
+            ? `<div class="text-center py-2.5 text-[10px] text-amber-100/55">No ${slotDef.name} relics owned yet. Clear Campaign stages for drops!</div>`
+            : `<div class="text-center py-1 text-[9px] text-amber-100/55">No other ${slotDef.name} relics in inventory.</div>`);
 
       pickerHTML = `
-        <div id="relic-inline-picker" class="rounded-xl bg-slate-950/80 border border-amber-400/35 p-2.5 space-y-2">
+        <div id="relic-inline-picker" class="rq-well-recessed rounded-xl p-2.5 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-extrabold text-amber-200 inline-flex items-center gap-1">${renderIconGlyph(slotDef.icon, 'rq-icon-xs text-amber-300')} ${slotDef.name} Relics (${slotDef.statLabel})</span>
-            <button id="btn-close-relic-picker" class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-slate-300 hover:text-white">✕</button>
+            <button id="btn-close-relic-picker" class="rq-btn-bronze px-1.5 py-0.5 rounded text-[10px] font-bold text-amber-200 hover:text-white">✕</button>
           </div>
           ${currentCardHTML}
           <div class="space-y-1.5 max-h-40 overflow-y-auto scroll-area">
@@ -5795,17 +5782,17 @@
       : { count: 0, totalGold: 0 };
     const relicPresets = economy.getRelicPresets();
     const relicPresetsHTML = `
-      <div id="relic-presets-bar" class="flex items-center justify-between gap-1.5 flex-wrap pt-1 border-t border-slate-800/80">
-        <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 shrink-0">Loadouts:</span>
+      <div id="relic-presets-bar" class="flex items-center justify-between gap-1.5 flex-wrap pt-1.5 border-t border-amber-500/20">
+        <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-amber-200/75 shrink-0">Loadouts:</span>
         <div class="flex items-center gap-1 flex-wrap justify-end">
           ${relicPresets.map((rp) => `
-            <div class="inline-flex items-center rounded-lg overflow-hidden border border-slate-700/85 bg-slate-950/85">
+            <div class="relic-loadout-pill inline-flex items-center rounded-lg overflow-hidden">
               <button type="button" data-relic-preset-apply="${rp.id}" class="btn-relic-preset-apply px-2 py-0.5 text-[9.5px] font-extrabold inline-flex items-center gap-1 ${
-                rp.filledCount > 0 ? 'text-amber-200 hover:bg-amber-500/20' : 'text-slate-400 hover:text-slate-200'
+                rp.filledCount > 0 ? 'text-amber-200 hover:bg-amber-500/20' : 'text-amber-100/60 hover:text-amber-100'
               } transition" title="${rp.filledCount > 0 ? `Equip ${rp.name} (${rp.filledCount}/4 relics)` : `Save current equipped relics into ${rp.name}`}">
                 ${renderIconGlyph(rp.icon, 'rq-icon-xs text-amber-300')} ${rp.name} <span class="text-[8px] opacity-75">${rp.filledCount}/4</span>
               </button>
-              <button type="button" data-relic-preset-save="${rp.id}" class="btn-relic-preset-save px-1.5 py-0.5 border-l border-slate-700/80 text-[9px] text-amber-300/90 hover:bg-amber-500/25 transition inline-flex items-center justify-center" title="Save equipped relics to ${rp.name}">
+              <button type="button" data-relic-preset-save="${rp.id}" class="btn-relic-preset-save px-1.5 py-0.5 border-l border-amber-500/25 text-[9px] text-amber-300/90 hover:bg-amber-500/25 transition inline-flex items-center justify-center" title="Save equipped relics to ${rp.name}">
                 ${renderUiIcon('save', 'rq-icon-xs')}
               </button>
             </div>
@@ -5817,24 +5804,24 @@
     const relicDustVal = Math.max(0, Math.floor(Number(economy.state.relicDust || 0)));
 
     return `
-      <div id="modal-relics-section" class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 space-y-2">
+      <div id="modal-relics-section" class="rq-well-recessed rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-1.5">
             <span class="text-xs font-bold text-amber-200">Relics</span>
-            <span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/35 text-[9px] font-extrabold text-amber-200 tabular-nums inline-flex items-center gap-1" title="Relic Dust earned from salvaging unused Relics — spend in the Relic Forge">${renderUiIcon('dust', 'rq-icon-xs text-amber-300')} ${fmtNum(relicDustVal)}</span>
+            <span class="rq-well-pill px-1.5 py-0.5 rounded text-[9px] font-extrabold text-amber-200 tabular-nums inline-flex items-center gap-1" title="Relic Dust earned from salvaging unused Relics — spend in the Relic Forge">${renderUiIcon('dust', 'rq-icon-xs text-amber-300')} ${fmtNum(relicDustVal)}</span>
           </div>
           <div class="flex items-center gap-1 flex-wrap">
             <button id="btn-relic-forge-open" class="px-2 py-1 rounded-lg btn-gold text-[9.5px] font-extrabold transition inline-flex items-center gap-1" title="Forge targeted Mechanical &amp; Classic Relics with Dust">
               ${renderUiIcon('relic', 'rq-icon-xs')} Forge
             </button>
-            <button id="btn-relic-auto-equip" class="px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[9.5px] font-extrabold hover:bg-amber-500/25 transition inline-flex items-center gap-1" title="Equip strongest unequipped relics for this creature's role">
-              ${renderUiIcon('spark', 'rq-icon-xs')} Auto-Equip
+            <button id="btn-relic-auto-equip" class="rq-btn-bronze px-2 py-1 rounded-lg text-[9.5px] font-extrabold inline-flex items-center gap-1" title="Equip strongest unequipped relics for this creature's role">
+              ${renderUiIcon('spark', 'rq-icon-xs text-amber-300')} Auto-Equip
             </button>
-            <button id="btn-relic-salvage-rares" class="px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-200 text-[9.5px] font-extrabold hover:bg-amber-500/25 transition disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1" ${unusedRares.count > 0 ? '' : 'disabled'} title="Salvage all unlocked unequipped Rare +0 relics for Gold &amp; Relic Dust">
-              ${renderUiIcon('salvage', 'rq-icon-xs')} Rare +0${unusedRares.count > 0 ? ` (${unusedRares.count} • +${fmtNum(unusedRares.totalDust)})` : ''}
+            <button id="btn-relic-salvage-rares" class="rq-btn-bronze px-2 py-1 rounded-lg text-[9.5px] font-extrabold disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1" ${unusedRares.count > 0 ? '' : 'disabled'} title="Salvage all unlocked unequipped Rare +0 relics for Gold &amp; Relic Dust">
+              ${renderUiIcon('salvage', 'rq-icon-xs text-amber-300')} Rare +0${unusedRares.count > 0 ? ` (${unusedRares.count} • +${fmtNum(unusedRares.totalDust)})` : ''}
             </button>
-            <button id="btn-relic-salvage-epics" class="px-2 py-1 rounded-lg bg-purple-500/15 border border-purple-400/40 text-purple-200 text-[9.5px] font-extrabold hover:bg-purple-500/25 transition disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1" ${unusedEpics.count > 0 ? '' : 'disabled'} title="Salvage all unlocked unequipped Epic +0 relics for Gold &amp; Relic Dust">
-              ${renderUiIcon('salvage', 'rq-icon-xs')} Epic +0${unusedEpics.count > 0 ? ` (${unusedEpics.count} • +${fmtNum(unusedEpics.totalDust)})` : ''}
+            <button id="btn-relic-salvage-epics" class="rq-btn-bronze px-2 py-1 rounded-lg text-[9.5px] font-extrabold disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1" ${unusedEpics.count > 0 ? '' : 'disabled'} title="Salvage all unlocked unequipped Epic +0 relics for Gold &amp; Relic Dust">
+              ${renderUiIcon('salvage', 'rq-icon-xs text-amber-300')} Epic +0${unusedEpics.count > 0 ? ` (${unusedEpics.count} • +${fmtNum(unusedEpics.totalDust)})` : ''}
             </button>
           </div>
         </div>
@@ -5905,15 +5892,15 @@
     const eqRelicsCount = Object.values(economy.getEquippedRelics(id)).filter(Boolean).length;
 
     const tabsHTML = useTabs ? `
-      <div class="grid grid-cols-3 gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800/90">
-        <button type="button" data-sq-tab="overview" class="btn-sq-tab py-1.5 rounded-lg text-xs font-extrabold border transition ${
-          activeTab === 'overview' ? 'bg-amber-500/20 border-amber-400/50 text-amber-200' : 'border-transparent text-slate-400 hover:text-slate-200'
+      <div class="rq-well-recessed grid grid-cols-3 gap-1 p-1 rounded-xl">
+        <button type="button" data-sq-tab="overview" class="btn-sq-tab rq-tab-forged py-1.5 rounded-lg text-xs font-extrabold transition ${
+          activeTab === 'overview' ? 'is-active' : ''
         }">Skills &amp; Info</button>
-        <button type="button" data-sq-tab="upgrade" class="btn-sq-tab relative py-1.5 rounded-lg text-xs font-extrabold border transition ${
-          activeTab === 'upgrade' ? 'bg-amber-500/20 border-amber-400/50 text-amber-200' : 'border-transparent text-slate-400 hover:text-slate-200'
+        <button type="button" data-sq-tab="upgrade" class="btn-sq-tab rq-tab-forged relative py-1.5 rounded-lg text-xs font-extrabold transition ${
+          activeTab === 'upgrade' ? 'is-active' : ''
         }">Upgrade${canStar ? ' ★' : ''}</button>
-        <button type="button" data-sq-tab="relics" class="btn-sq-tab py-1.5 rounded-lg text-xs font-extrabold border transition ${
-          activeTab === 'relics' ? 'bg-amber-500/20 border-amber-400/50 text-amber-200' : 'border-transparent text-slate-400 hover:text-slate-200'
+        <button type="button" data-sq-tab="relics" class="btn-sq-tab rq-tab-forged py-1.5 rounded-lg text-xs font-extrabold transition ${
+          activeTab === 'relics' ? 'is-active' : ''
         }">Relics (${eqRelicsCount}/4)</button>
       </div>
     ` : '';
@@ -5931,15 +5918,15 @@
         <div class="flex-1 min-w-0 space-y-1.5">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold ${rStyle.badge} ${c.rarity === RARITY.MYTHIC || c.rarity === RARITY.RARE ? 'ui-sheen ui-sheen-slow' : ''}">${c.rarity}</span>
-            <span class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200 inline-flex items-center gap-1">${renderElementIcon(c.element, 'rq-icon-xs')} ${c.role}</span>
-            <span class="text-xs font-extrabold text-amber-300">PWR ${fmtNum(power)}</span>
+            <span class="sanctuary-role-pill rq-well-pill px-2 py-0.5 rounded-md text-[10px] font-bold text-amber-100 inline-flex items-center gap-1">${renderElementIcon(c.element, 'rq-icon-xs')} ${c.role}</span>
+            <span class="text-xs font-extrabold text-amber-300 tabular-nums">PWR ${fmtNum(power)}</span>
           </div>
-          <div class="flex items-center justify-between gap-2 text-xs font-bold text-slate-200">
-            <span>Lv <span class="text-amber-300">${owned.level}</span>/${levelCap} <span class="ml-1.5 text-amber-300">${'★'.repeat(owned.stars)}<span class="text-slate-600">${'★'.repeat(5 - owned.stars)}</span></span></span>
+          <div class="flex items-center justify-between gap-2 text-xs font-bold text-amber-100">
+            <span>Lv <span class="text-amber-300">${owned.level}</span>/${levelCap} <span class="ml-1.5 text-amber-300">${'★'.repeat(owned.stars)}<span class="text-amber-100/25">${'★'.repeat(5 - owned.stars)}</span></span></span>
             <button data-role="quick-assign" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${
               inSlot !== -1
-                ? 'bg-rose-500/20 border border-rose-400/40 text-rose-300 hover:bg-rose-500/30'
-                : 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30'
+                ? 'bg-rose-500/20 border border-rose-400/45 text-rose-200 hover:bg-rose-500/30'
+                : 'bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 hover:bg-emerald-500/30'
             } transition">
               ${inSlot !== -1 ? `Remove (${inSlot < 3 ? `F${inSlot + 1}` : `B${inSlot - 2}`})` : 'Quick Deploy'}
             </button>
@@ -5962,30 +5949,26 @@
       ${showRelics ? renderRelicSectionHTML(id) : ''}
 
       ${showUpgrade ? `
-        <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 space-y-2">
+        <div class="rq-well-recessed rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-1.5 text-xs font-bold flex-wrap">
             <div class="flex items-center gap-1.5">
-              <span class="text-slate-200">Level Up</span>
+              <span class="text-amber-100">Level Up</span>
               ${Object.keys(economy.state.roster).length >= 2 ? `
-                <button data-role="swap-toggle" class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold transition ${
-                  AppState.swappingCultivation
-                    ? 'bg-sky-500/25 border-sky-400/60 text-sky-200'
-                    : 'bg-slate-800/90 border-slate-700 text-sky-300 hover:text-sky-200 hover:border-sky-400/40'
+                <button data-role="swap-toggle" class="rq-tab-forged px-2 py-0.5 rounded-md text-[10px] font-extrabold transition ${
+                  AppState.swappingCultivation ? 'is-active' : ''
                 }" title="1-Tap Cultivation Swap: exchange Level &amp; equipped Relics with another guardian">
                   ⇄ Swap
                 </button>
               ` : ''}
               ${resetPreview.canReset ? `
-                <button data-role="reset-toggle" class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold transition ${
-                  AppState.confirmingUnitReset
-                    ? 'bg-amber-500/25 border-amber-400/60 text-amber-200'
-                    : 'bg-slate-800/90 border-slate-700 text-slate-300 hover:text-amber-200 hover:border-amber-400/40'
+                <button data-role="reset-toggle" class="rq-tab-forged px-2 py-0.5 rounded-md text-[10px] font-extrabold transition ${
+                  AppState.confirmingUnitReset ? 'is-active' : ''
                 }" title="Reset to Lv. 1 and refund 100% Gold &amp; XP">
                   ↺ Reset
                 </button>
               ` : ''}
             </div>
-            <span class="text-[11px] text-slate-400 shrink-0">${owned.level >= levelCap ? 'Ascend ★ to raise cap' : `Next: ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')}${fmtNum(lvCost1.gold)} ${renderUiIcon('xp', 'rq-icon-xs text-emerald-300')}${fmtNum(lvCost1.xp)}`}</span>
+            <span class="text-[11px] text-amber-100/65 shrink-0">${owned.level >= levelCap ? 'Ascend ★ to raise cap' : `Next: ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')}${fmtNum(lvCost1.gold)} ${renderUiIcon('xp', 'rq-icon-xs text-emerald-300')}${fmtNum(lvCost1.xp)}`}</span>
           </div>
           ${AppState.swappingCultivation ? (() => {
             const candidates = Object.keys(economy.state.roster)
@@ -5998,18 +5981,17 @@
               }))
               .sort((a, b) => b.owned.level - a.owned.level || b.relicCount - a.relicCount);
             return `
-              <div class="rounded-xl bg-slate-950/90 border border-sky-400/40 p-2.5 space-y-1.5">
-                <div class="flex items-center justify-between text-[11px] font-extrabold text-sky-200">
+              <div class="sanctuary-subdrawer rq-panel-basalt rounded-xl p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-extrabold text-amber-200">
                   <span>⇄ Swap Level &amp; Relics with ${c.name} (Lv.${owned.level})</span>
-                  <button data-role="swap-close" class="text-slate-400 hover:text-white">✕</button>
+                  <button data-role="swap-close" class="rq-btn-bronze px-1.5 py-0.5 rounded text-[10px] text-amber-200 hover:text-white">✕</button>
                 </div>
                 <div class="space-y-1 max-h-36 overflow-y-auto scroll-area pr-0.5">
                   ${candidates.map((cand) => {
-                    const cel = ELEMENTS[cand.tpl.element];
                     return `
-                      <button data-swap-target="${cand.id}" class="btn-cultivation-swap w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-900/90 hover:bg-sky-500/20 border border-slate-800 hover:border-sky-400/50 text-left transition">
-                        <span class="text-xs font-bold text-white truncate inline-flex items-center gap-1">${renderElementIcon(cand.tpl.element, 'rq-icon-xs')} ${cand.tpl.name} <span class="text-amber-300">Lv.${cand.owned.level}</span></span>
-                        <span class="text-[10px] font-bold text-slate-400 shrink-0">${cand.relicCount} Relics • <b class="text-sky-300">Swap →</b></span>
+                      <button data-swap-target="${cand.id}" class="btn-cultivation-swap relic-inv-row w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-left transition">
+                        <span class="text-xs font-bold text-amber-50 truncate inline-flex items-center gap-1">${renderElementIcon(cand.tpl.element, 'rq-icon-xs')} ${cand.tpl.name} <span class="text-amber-300">Lv.${cand.owned.level}</span></span>
+                        <span class="text-[10px] font-bold text-amber-100/65 shrink-0">${cand.relicCount} Relics • <b class="text-amber-300">Swap →</b></span>
                       </button>
                     `;
                   }).join('')}
@@ -6018,7 +6000,7 @@
             `;
           })() : ''}
           ${AppState.confirmingUnitReset && resetPreview.canReset ? `
-            <div class="rounded-xl bg-slate-950/90 border border-amber-400/40 p-2.5 space-y-2">
+            <div class="sanctuary-subdrawer rq-panel-basalt rounded-xl p-2.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-extrabold text-amber-200">Reset ${c.name} (Lv.${owned.level} → Lv.1)?</span>
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${
@@ -6027,19 +6009,17 @@
                     : 'bg-sky-500/20 border border-sky-400/45 text-sky-200'
                 }">${resetPreview.isFree ? 'FREE (≤ Lv.20)' : `${renderUiIcon('gem', 'rq-icon-xs')} ${resetPreview.gemCost} Gems`}</span>
               </div>
-              <div class="flex items-center justify-between text-[11px] bg-slate-900/90 rounded-lg px-2.5 py-1.5 border border-slate-800">
-                <span class="text-slate-400 font-semibold">100% Refund:</span>
+              <div class="rq-well-recessed flex items-center justify-between text-[11px] rounded-lg px-2.5 py-1.5">
+                <span class="text-amber-100/70 font-semibold">100% Refund:</span>
                 <span class="font-extrabold space-x-2">
                   <span class="text-amber-300">+${renderUiIcon('gold', 'rq-icon-xs')} ${fmtNum(resetPreview.refundGold)}</span>
                   <span class="text-emerald-300">+${renderUiIcon('xp', 'rq-icon-xs')} ${fmtNum(resetPreview.refundXp)}</span>
                 </span>
               </div>
               <div class="grid grid-cols-2 gap-1.5">
-                <button data-role="reset-cancel" class="py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white transition">Cancel</button>
+                <button data-role="reset-cancel" class="rq-btn-bronze py-1.5 rounded-lg text-xs font-bold">Cancel</button>
                 <button data-role="reset-confirm" class="py-1.5 rounded-lg text-xs font-extrabold transition ${
-                  resetPreview.canAfford
-                    ? 'bg-amber-500/25 border border-amber-400/60 text-amber-200 hover:bg-amber-500/35'
-                    : 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed'
+                  resetPreview.canAfford ? 'btn-gold' : 'rq-btn-disabled'
                 }" ${resetPreview.canAfford ? '' : 'disabled'}>
                   ${resetPreview.isFree ? 'Confirm Free Reset' : `Confirm (${renderUiIcon('gem', 'rq-icon-xs')} ${resetPreview.gemCost})`}
                 </button>
@@ -6047,22 +6027,22 @@
             </div>
           ` : ''}
           <div class="grid grid-cols-2 gap-2">
-            <button data-role="lv1" class="btn-aether py-2 rounded-xl text-xs font-extrabold" ${canLv1 ? '' : 'disabled'}>
+            <button data-role="lv1" class="py-2 rounded-xl text-xs font-extrabold ${canLv1 ? 'rq-btn-bronze' : 'rq-btn-disabled'}" ${canLv1 ? '' : 'disabled'}>
               Level Up +1
             </button>
-            <button data-role="lv5" class="btn-gold py-2 rounded-xl text-xs font-extrabold" ${canLv5 ? '' : 'disabled'}>
+            <button data-role="lv5" class="py-2 rounded-xl text-xs font-extrabold ${canLv5 ? 'btn-gold' : 'rq-btn-disabled'}" ${canLv5 ? '' : 'disabled'}>
               Level Up +${steps5 || 5}
             </button>
           </div>
         </div>
 
-        <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 space-y-2">
+        <div class="rq-well-recessed rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between text-xs font-bold">
             <span class="text-amber-200">Star Ascension (${owned.stars}★ → ${Math.min(5, owned.stars + 1)}★)</span>
-            <span class="text-xs text-purple-300 font-extrabold">${starCost ? `${shards} / ${starCost} Shards` : 'MAX ★'}</span>
+            <span class="text-xs text-amber-300 font-extrabold tabular-nums">${starCost ? `${shards} / ${starCost} Shards` : 'MAX ★'}</span>
           </div>
-          <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
-            <div class="h-full bg-gradient-to-r from-purple-500 to-amber-300 transition-all" style="width: ${starCost ? Math.min(100, (shards / starCost) * 100) : 100}%"></div>
+          <div class="sanctuary-ascension-track w-full h-2 rounded-full overflow-hidden">
+            <div class="sanctuary-ascension-fill h-full transition-all" style="width: ${starCost ? Math.min(100, (shards / starCost) * 100) : 100}%"></div>
           </div>
           ${starCost && (economy.state.universalShards || 0) > 0 ? (() => {
             const uShards = economy.state.universalShards || 0;
@@ -6072,14 +6052,16 @@
               <div class="flex items-center justify-between gap-1.5 rounded-lg bg-amber-500/10 border border-amber-400/35 px-2.5 py-1.5 text-[11px]">
                 <span class="text-amber-200 font-bold truncate inline-flex items-center gap-1">${renderUiIcon('shard', 'rq-icon-xs text-amber-300')} Universal: <b>${uShards}</b></span>
                 <div class="flex items-center gap-1 shrink-0">
-                  <button data-conv-univ="1" class="btn-conv-univ px-2 py-0.5 rounded bg-slate-800 border border-amber-400/40 text-amber-200 font-extrabold hover:bg-amber-500/20">+1</button>
-                  ${uShards >= 5 ? '<button data-conv-univ="5" class="btn-conv-univ px-2 py-0.5 rounded bg-slate-800 border border-amber-400/40 text-amber-200 font-extrabold hover:bg-amber-500/20">+5</button>' : ''}
-                  ${fillAmt > 1 ? `<button data-conv-univ="${fillAmt}" class="btn-conv-univ px-2 py-0.5 rounded bg-amber-500/25 border border-amber-300/60 text-amber-100 font-extrabold hover:bg-amber-500/35">+${fillAmt}</button>` : ''}
+                  <button data-conv-univ="1" class="btn-conv-univ rq-btn-bronze px-2 py-0.5 rounded font-extrabold">+1</button>
+                  ${uShards >= 5 ? '<button data-conv-univ="5" class="btn-conv-univ rq-btn-bronze px-2 py-0.5 rounded font-extrabold">+5</button>' : ''}
+                  ${fillAmt > 1 ? `<button data-conv-univ="${fillAmt}" class="btn-conv-univ btn-gold px-2 py-0.5 rounded font-extrabold">+${fillAmt}</button>` : ''}
                 </div>
               </div>
             `;
           })() : ''}
-          <button data-role="starup" class="w-full py-2 rounded-xl btn-arcane text-xs font-extrabold" ${canStar ? '' : 'disabled'}>
+          <button data-role="starup" class="w-full py-2 rounded-xl text-xs font-extrabold ${
+            canStar ? 'rq-btn-forged-gold btn-cta-sheen' : 'rq-btn-disabled'
+          }" ${canStar ? '' : 'disabled'}>
             ${starCost ? (canStar ? `★ Ascend to ${owned.stars + 1}★ (+${nextStarGainPct}% Stats & +15 Cap)` : `Need ${starCost - shards} More Shards`) : '★ Maximum Ascension Reached'}
           </button>
         </div>
@@ -6088,24 +6070,24 @@
       ${showOverview ? `
         <div class="space-y-2 text-xs">
           ${c.apexTrait ? `
-            <div class="sanctuary-skill-card is-apex rounded-xl p-2.5 border border-amber-300/65 bg-gradient-to-r from-amber-950/50 via-purple-950/45 to-slate-950/80 shadow">
+            <div class="sanctuary-skill-card is-apex rounded-xl p-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-extrabold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} Apex Interrupt • ${c.apexTrait.name}</span>
-                <span class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 text-[9px] font-black">INNATE</span>
+                <span class="px-1.5 py-0.2 rounded bg-amber-400 text-[#1c1104] text-[9px] font-black">INNATE</span>
               </div>
-              <p class="text-slate-200 text-[11px] mt-0.5 leading-snug">${c.apexTrait.description}</p>
+              <p class="text-amber-100/85 text-[11px] mt-0.5 leading-snug">${c.apexTrait.description}</p>
             </div>
           ` : ''}
           <div class="sanctuary-skill-card is-basic rounded-xl p-2.5">
             <div class="font-extrabold text-amber-100 inline-flex items-center gap-1.5">${renderUiIcon('swords', 'rq-icon-xs rq-icon-brass')} Basic • ${c.basicAttack.name}</div>
-            <p class="text-slate-300 text-[11px] mt-0.5 leading-snug">${c.basicAttack.description}</p>
+            <p class="text-amber-100/75 text-[11px] mt-0.5 leading-snug">${c.basicAttack.description}</p>
           </div>
           <div class="sanctuary-skill-card is-ultimate rounded-xl p-2.5">
             <div class="font-extrabold text-amber-300 inline-flex items-center gap-1.5">${renderUiIcon('star', 'rq-icon-xs text-amber-300')} Ultimate • ${owned.stars >= 5 && CREATURE_AWAKENINGS?.[id]?.awakened5?.name ? CREATURE_AWAKENINGS[id].awakened5.name : c.ultimate.name} (${c.ultimate.energyCost ?? RAGE_CONFIG.MAX} Rage)</div>
-            <p class="text-slate-300 text-[11px] mt-0.5 leading-snug">${c.ultimate.description}</p>
+            <p class="text-amber-100/75 text-[11px] mt-0.5 leading-snug">${c.ultimate.description}</p>
           </div>
           ${(CREATURE_AWAKENINGS?.[id]?.passive3 || CREATURE_AWAKENINGS?.[id]?.awakened5 || (DUO_PACTS || []).some((p) => p.members.includes(id))) ? `
-            <button type="button" class="sanctuary-more-toggle w-full px-2.5 py-1.5 rounded-lg bg-slate-900/85 border border-amber-400/30 text-[10.5px] font-extrabold text-amber-200 flex items-center justify-between gap-2" aria-expanded="${AppState.sanctuaryMoreExpanded ? 'true' : 'false'}">
+            <button type="button" class="sanctuary-more-toggle rq-btn-bronze w-full px-2.5 py-1.5 rounded-lg text-[10.5px] font-extrabold text-amber-200 flex items-center justify-between gap-2" aria-expanded="${AppState.sanctuaryMoreExpanded ? 'true' : 'false'}">
               <span>Passives, Awakening &amp; Aether Pact</span>
               <span class="sanctuary-more-caret">${AppState.sanctuaryMoreExpanded ? 'Hide ▴' : 'Details ▾'}</span>
             </button>
@@ -6114,19 +6096,19 @@
           ${CREATURE_AWAKENINGS?.[id]?.passive3 ? `
             <div class="sanctuary-skill-card is-passive rounded-xl p-2.5 ${owned.stars >= 3 ? 'is-unlocked' : 'is-locked opacity-75'}">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-extrabold inline-flex items-center gap-1.5 ${owned.stars >= 3 ? 'text-emerald-300' : 'text-slate-400'}">${renderUiIcon('autobest', 'rq-icon-xs')} 3★ Passive • ${CREATURE_AWAKENINGS[id].passive3.name}</span>
-                <span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold inline-flex items-center gap-0.5 ${owned.stars >= 3 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-slate-800 text-slate-400'}">${owned.stars >= 3 ? 'ACTIVE' : `${renderUiIcon('lock', 'rq-icon-xs')} 3★`}</span>
+                <span class="font-extrabold inline-flex items-center gap-1.5 ${owned.stars >= 3 ? 'text-emerald-300' : 'text-amber-100/60'}">${renderUiIcon('autobest', 'rq-icon-xs')} 3★ Passive • ${CREATURE_AWAKENINGS[id].passive3.name}</span>
+                <span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold inline-flex items-center gap-0.5 ${owned.stars >= 3 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'rq-well-pill text-amber-100/60'}">${owned.stars >= 3 ? 'ACTIVE' : `${renderUiIcon('lock', 'rq-icon-xs')} 3★`}</span>
               </div>
-              <p class="text-slate-300 text-[11px] mt-0.5 leading-snug">${CREATURE_AWAKENINGS[id].passive3.description}</p>
+              <p class="text-amber-100/75 text-[11px] mt-0.5 leading-snug">${CREATURE_AWAKENINGS[id].passive3.description}</p>
             </div>
           ` : ''}
           ${CREATURE_AWAKENINGS?.[id]?.awakened5 ? `
             <div class="sanctuary-skill-card is-awakened rounded-xl p-2.5 ${owned.stars >= 5 ? 'is-unlocked awakened-5star-aura' : 'is-locked opacity-75'}">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-extrabold inline-flex items-center gap-1.5 ${owned.stars >= 5 ? 'text-amber-200' : 'text-slate-400'}">${renderUiIcon('crown', 'rq-icon-xs')} 5★ Awakened • ${CREATURE_AWAKENINGS[id].awakened5.name}</span>
-                <span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold inline-flex items-center gap-0.5 ${owned.stars >= 5 ? 'bg-amber-400/25 text-amber-200 border border-amber-300/50' : 'bg-slate-800 text-slate-400'}">${owned.stars >= 5 ? 'AWAKENED' : `${renderUiIcon('lock', 'rq-icon-xs')} 5★`}</span>
+                <span class="font-extrabold inline-flex items-center gap-1.5 ${owned.stars >= 5 ? 'text-amber-200' : 'text-amber-100/60'}">${renderUiIcon('crown', 'rq-icon-xs')} 5★ Awakened • ${CREATURE_AWAKENINGS[id].awakened5.name}</span>
+                <span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold inline-flex items-center gap-0.5 ${owned.stars >= 5 ? 'bg-amber-400/25 text-amber-200 border border-amber-300/50' : 'rq-well-pill text-amber-100/60'}">${owned.stars >= 5 ? 'AWAKENED' : `${renderUiIcon('lock', 'rq-icon-xs')} 5★`}</span>
               </div>
-              <p class="text-slate-300 text-[11px] mt-0.5 leading-snug">${CREATURE_AWAKENINGS[id].awakened5.description}</p>
+              <p class="text-amber-100/75 text-[11px] mt-0.5 leading-snug">${CREATURE_AWAKENINGS[id].awakened5.description}</p>
             </div>
           ` : ''}
           ${(() => {
@@ -6141,9 +6123,9 @@
             return `
               <div class="pact-inspector-card rounded-xl p-2.5 border ${isActive ? 'is-active' : ''}">
                 <div class="flex items-start gap-2.5">
-                  <div class="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 border ${partnerOwned ? 'border-amber-400/60' : 'border-slate-700/80 grayscale opacity-70'} bg-slate-950">
-                    ${partner ? renderCreatureSVG(partnerId, partnerOwned?.stars || (partner.isApex ? 5 : 1)) : ''}
-                    ${partnerDeployed ? '<span class="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-emerald-400 ring-1 ring-slate-950" title="Deployed in Squad"></span>' : ''}
+                  <div class="sanctuary-pact-portrait rq-portrait-stage relative w-11 h-11 rounded-lg overflow-hidden shrink-0 border ${partnerOwned ? 'border-amber-400/60' : 'border-stone-700/80 grayscale opacity-70'}" data-element="${partner?.element || 'light'}">
+                    ${partner ? renderCreatureSVG(partnerId, partnerOwned?.stars || (partner.isApex ? 5 : 1), { bare: true }) : ''}
+                    ${partnerDeployed ? '<span class="absolute top-0.5 right-0.5 z-10 w-2 h-2 rounded-full bg-emerald-400 ring-1 ring-[#0d0c0b]" title="Deployed in Squad"></span>' : ''}
                   </div>
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center justify-between gap-1.5 flex-wrap">
@@ -6157,19 +6139,19 @@
                           ? 'bg-amber-400/25 text-amber-100 border border-amber-300/60'
                           : partnerOwned
                             ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/35'
-                            : 'bg-slate-800 text-slate-400'
+                            : 'rq-well-pill text-amber-100/60'
                       }">${isActive ? '✦ ACTIVE' : partnerOwned ? `Pair w/ ${partner?.name || 'Partner'}` : `Needs ${partner?.name || 'Partner'}`}</span>
                     </div>
-                    <p class="text-slate-300 text-[10.5px] mt-0.5 leading-snug">${pact.description}</p>
+                    <p class="text-amber-100/75 text-[10.5px] mt-0.5 leading-snug">${pact.description}</p>
                     <div class="flex items-center justify-between gap-2 mt-1.5">
                       ${partnerOwned ? `
-                        <button type="button" data-pact-jump="${partnerId}" class="btn-pact-jump-partner px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/45 text-[9.5px] font-extrabold text-amber-200 hover:bg-amber-500/25 transition">
+                        <button type="button" data-pact-jump="${partnerId}" class="btn-pact-jump-partner rq-btn-bronze px-2 py-0.5 rounded-md text-[9.5px] font-extrabold text-amber-200">
                           Inspect ${partner?.name || 'Partner'} →
                         </button>
                       ` : `
-                        <span class="text-[9.5px] font-bold text-slate-400 inline-flex items-center gap-1">${partner?.isApex ? `${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} Featured on Apex Banner` : `${renderUiIcon('xp', 'rq-icon-xs text-amber-300')} Obtain via Summon`}</span>
+                        <span class="text-[9.5px] font-bold text-amber-100/60 inline-flex items-center gap-1">${partner?.isApex ? `${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} Featured on Apex Banner` : `${renderUiIcon('xp', 'rq-icon-xs text-amber-300')} Obtain via Summon`}</span>
                       `}
-                      <button type="button" class="btn-open-codex-pacts px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-700/90 text-[9px] font-bold text-slate-300 hover:text-amber-200 hover:border-amber-400/45 transition inline-flex items-center gap-1">
+                      <button type="button" class="btn-open-codex-pacts rq-btn-bronze px-2 py-0.5 rounded-md text-[9px] font-bold text-amber-100/85 inline-flex items-center gap-1">
                         ${renderUiIcon('codex', 'rq-icon-xs text-amber-300')} All ${(DUO_PACTS || []).length} Pacts
                       </button>
                     </div>

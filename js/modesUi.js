@@ -2456,7 +2456,7 @@
           ${s.isMechanical ? '<span class="forge-set-tag">PROC</span>' : ''}
           ${renderRelicSetEmblemHTML(s.id, 'relic-emblem-md')}
           <div class="text-[10.5px] font-extrabold text-amber-100 leading-tight">${s.name}</div>
-          <div class="text-[8.5px] text-slate-400 leading-tight line-clamp-2">${s.bonusLabel}</div>
+          <div class="text-[8.5px] text-amber-100/60 leading-tight line-clamp-2">${s.bonusLabel}</div>
         </button>
       `;
     }).join('');
@@ -2476,7 +2476,7 @@
 
     const lastForgedHTML = _relicForgeState.lastForged && typeof renderRelicLootCardHTML === 'function'
       ? `
-        <div class="forge-result-pop rounded-xl bg-amber-500/10 border border-amber-300/60 p-2.5 space-y-1.5">
+        <div class="forge-result-pop rq-well-recessed rounded-xl border border-amber-300/65 p-2.5 space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200 inline-flex items-center gap-1">${renderUiIcon('xp', 'rq-icon-xs')} Freshly Forged Relic</span>
             <span class="text-[9.5px] font-bold text-emerald-300">Added to Relic Vault</span>
@@ -2488,30 +2488,30 @@
 
     body.innerHTML = `
       <!-- Resource Strip + Quick Salvage -->
-      <div class="flex items-center justify-between gap-2 flex-wrap rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2">
+      <div class="rq-well-recessed flex items-center justify-between gap-2 flex-wrap rounded-xl px-3 py-2">
         <div class="flex items-center gap-3 flex-wrap">
           <div class="flex items-center gap-1.5">
             <span class="text-amber-300">${renderUiIcon('dust', 'rq-icon-md')}</span>
             <div>
-              <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400 leading-none">Relic Dust</div>
+              <div class="text-[9px] font-bold uppercase tracking-wider text-amber-100/60 leading-none">Relic Dust</div>
               <div id="forge-dust-balance" class="text-xs font-extrabold text-amber-200 tabular-nums">${fmtNum(dust)}</div>
             </div>
           </div>
-          <span class="h-5 w-px bg-slate-800"></span>
+          <span class="h-5 w-px bg-amber-500/25"></span>
           <div class="flex items-center gap-1.5">
             <span class="text-amber-300">${renderUiIcon('gold', 'rq-icon-md')}</span>
             <div>
-              <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400 leading-none">Gold</div>
+              <div class="text-[9px] font-bold uppercase tracking-wider text-amber-100/60 leading-none">Gold</div>
               <div id="forge-gold-balance" class="text-xs font-extrabold text-amber-300 tabular-nums">${fmtNum(gold)}</div>
             </div>
           </div>
         </div>
         ${unusedRares.count > 0 ? `
-          <button id="btn-forge-salvage-rares" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/45 text-amber-200 hover:bg-amber-500/25 text-[10px] font-extrabold transition inline-flex items-center gap-1">
-            ${renderUiIcon('salvage', 'rq-icon-xs')} Salvage ${unusedRares.count} Rare +0 (+${renderUiIcon('dust', 'rq-icon-xs')}${fmtNum(unusedRares.totalDust)} • +${renderUiIcon('gold', 'rq-icon-xs')}${fmtNum(unusedRares.totalGold)})
+          <button id="btn-forge-salvage-rares" type="button" class="rq-btn-bronze px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold inline-flex items-center gap-1">
+            ${renderUiIcon('salvage', 'rq-icon-xs text-amber-300')} Salvage ${unusedRares.count} Rare +0 (+${renderUiIcon('dust', 'rq-icon-xs text-amber-300')}${fmtNum(unusedRares.totalDust)} • +${renderUiIcon('gold', 'rq-icon-xs text-amber-300')}${fmtNum(unusedRares.totalGold)})
           </button>
         ` : `
-          <span class="text-[10px] text-slate-400">Salvage unused Relics in Squad for Dust</span>
+          <span class="text-[10px] text-amber-100/60">Salvage unused Relics in Squad for Dust</span>
         `}
       </div>
 
@@ -2521,7 +2521,7 @@
       <div class="space-y-1.5">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Mechanical 2-Piece Sets (Tactical Procs)</span>
-          <span class="text-[9.5px] text-slate-400">Mix any two 2pc sets across 4 slots</span>
+          <span class="text-[9.5px] text-amber-100/60">Mix any two 2pc sets across 4 slots</span>
         </div>
         <div class="forge-set-grid">
           ${renderSetCards(mechSets)}
@@ -2530,45 +2530,45 @@
 
       <!-- 4 Classic Stat Sets -->
       <div class="space-y-1.5">
-        <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Classic 2-Piece Stat Sets</div>
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200/75">Classic 2-Piece Stat Sets</div>
         <div class="forge-set-grid">
           ${renderSetCards(classicSets)}
         </div>
       </div>
 
       <!-- Selected Recipe & Forge Controls -->
-      <div class="rounded-xl bg-slate-950/85 border border-amber-400/35 p-3 space-y-2.5">
+      <div class="rq-well-recessed rounded-xl p-3 space-y-2.5">
         <div class="flex items-center gap-3">
           ${renderRelicSetEmblemHTML(selectedSet.id, 'relic-emblem-lg')}
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-xs font-extrabold text-white">${selectedSet.name} Set</span>
+              <span class="text-xs font-extrabold text-amber-50">${selectedSet.name} Set</span>
               <span class="px-1.5 py-0.5 rounded border text-[8.5px] font-extrabold ${selectedSet.badgeClass}">
                 ${selectedSet.isMechanical ? '2pc Mechanical Proc' : '2pc Stat Bonus'}
               </span>
             </div>
             <div class="text-[11px] font-bold text-amber-200 mt-0.5">${selectedSet.bonusLabel}</div>
-            ${selectedSet.mechanicalLabel ? `<div class="text-[10px] text-slate-300">${selectedSet.mechanicalLabel}</div>` : ''}
+            ${selectedSet.mechanicalLabel ? `<div class="text-[10px] text-amber-100/75">${selectedSet.mechanicalLabel}</div>` : ''}
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
-          <button type="button" data-forge-rarity="${RARITY.EPIC}" class="forge-option-btn ${_relicForgeState.rarity === RARITY.EPIC ? 'is-active' : ''}">
-            <div class="inline-flex items-center justify-center gap-1 text-purple-200">${renderUiIcon('gem', 'rq-icon-xs text-purple-300')} EPIC Relic (2 Substats)</div>
-            <div class="text-[9px] opacity-80 mt-0.5 inline-flex items-center justify-center gap-1">${renderUiIcon('dust', 'rq-icon-xs text-amber-300')} ${fmtNum(epicRecipe.dust)} Dust • ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')} ${fmtNum(epicRecipe.gold)}</div>
+          <button type="button" data-forge-rarity="${RARITY.EPIC}" class="forge-option-btn rq-tab-forged ${_relicForgeState.rarity === RARITY.EPIC ? 'is-active' : ''}">
+            <div class="inline-flex items-center justify-center gap-1 text-amber-100">${renderUiIcon('gem', 'rq-icon-xs text-purple-300')} EPIC Relic (2 Substats)</div>
+            <div class="text-[9px] opacity-85 mt-0.5 inline-flex items-center justify-center gap-1">${renderUiIcon('dust', 'rq-icon-xs text-amber-300')} ${fmtNum(epicRecipe.dust)} Dust • ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')} ${fmtNum(epicRecipe.gold)}</div>
           </button>
-          <button type="button" data-forge-rarity="${RARITY.MYTHIC}" class="forge-option-btn ${_relicForgeState.rarity === RARITY.MYTHIC ? 'is-active' : ''}">
-            <div class="inline-flex items-center justify-center gap-1 text-amber-200">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} MYTHIC Relic (3 Substats)</div>
-            <div class="text-[9px] opacity-80 mt-0.5 inline-flex items-center justify-center gap-1">${renderUiIcon('dust', 'rq-icon-xs text-amber-300')} ${fmtNum(mythicRecipe.dust)} Dust • ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')} ${fmtNum(mythicRecipe.gold)}</div>
+          <button type="button" data-forge-rarity="${RARITY.MYTHIC}" class="forge-option-btn rq-tab-forged ${_relicForgeState.rarity === RARITY.MYTHIC ? 'is-active' : ''}">
+            <div class="inline-flex items-center justify-center gap-1 text-amber-100">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} MYTHIC Relic (3 Substats)</div>
+            <div class="text-[9px] opacity-85 mt-0.5 inline-flex items-center justify-center gap-1">${renderUiIcon('dust', 'rq-icon-xs text-amber-300')} ${fmtNum(mythicRecipe.dust)} Dust • ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')} ${fmtNum(mythicRecipe.gold)}</div>
           </button>
         </div>
 
         <div class="space-y-1">
-          <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400">Target Slot</div>
+          <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-amber-200/75">Target Slot</div>
           <div class="forge-slot-grid">
             ${slotOptions.map((opt) => `
-              <button type="button" data-forge-slot="${opt.id}" class="forge-option-btn ${_relicForgeState.slot === opt.id ? 'is-active' : ''}">
-                <div class="truncate">${opt.label}</div>
+              <button type="button" data-forge-slot="${opt.id}" class="forge-option-btn rq-tab-forged ${_relicForgeState.slot === opt.id ? 'is-active' : ''}">
+                <div class="truncate inline-flex items-center justify-center gap-0.5">${opt.label}</div>
                 <div class="text-[8px] opacity-75">${opt.sub}</div>
               </button>
             `).join('')}
@@ -2579,7 +2579,7 @@
 
     const forgeBtnHTML = `
       <button id="btn-execute-relic-forge" type="button" class="w-full py-2.5 rounded-xl text-xs font-extrabold transition inline-flex items-center justify-center gap-1.5 ${
-        canForge ? 'btn-gold' : 'bg-slate-800 border border-slate-700 text-slate-400 cursor-not-allowed'
+        canForge ? 'rq-btn-forged-gold btn-cta-sheen' : 'rq-btn-disabled'
       }" ${canForge ? '' : 'disabled'}>
         ${canForge
           ? `${renderUiIcon('relic', 'rq-icon-sm')} Forge ${_relicForgeState.rarity} ${selectedSet.name}${targetedSlot ? ` ${RELIC_SLOTS[_relicForgeState.slot].name}` : ''} (${renderUiIcon('dust', 'rq-icon-xs')} ${fmtNum(recipe.dust)} Dust • ${renderUiIcon('gold', 'rq-icon-xs')} ${fmtNum(recipe.gold)})`
@@ -2623,7 +2623,7 @@
       const sRes = economy.salvageUnusedRares();
       if (sRes.ok) {
         SoundFX.levelUp();
-        showToast(`Salvaged ${sRes.count} Rare +0 for +⚗️ ${fmtNum(sRes.dustEarned)} Dust & +🪙 ${fmtNum(sRes.goldEarned)} Gold!`, 'success');
+        showToast(`Salvaged ${sRes.count} Rare +0 for +${fmtNum(sRes.dustEarned)} Dust & +${fmtNum(sRes.goldEarned)} Gold!`, 'success');
         if (_relicForgeState.onForged) _relicForgeState.onForged();
         renderRelicForgeModal(ctx);
       }
@@ -2639,7 +2639,7 @@
       if (res.ok && res.relic) {
         SoundFX.victory();
         _relicForgeState.lastForged = res.relic;
-        showToast(`⚒️ Forged ${res.relic.rarity} ${getRelicName(res.relic.setId, res.relic.slot)}!`, 'success');
+        showToast(`Forged ${res.relic.rarity} ${getRelicName(res.relic.setId, res.relic.slot)}!`, 'success');
         if (_relicForgeState.onForged) _relicForgeState.onForged();
         renderRelicForgeModal(ctx);
       } else {

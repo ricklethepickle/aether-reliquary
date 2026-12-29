@@ -10901,6 +10901,290 @@ html, body {
   }
 }
 
+/* ============================================================================
+   UI REDESIGN PASS 4 (v1.8.3): SQUAD FORMATION, GUARDIAN SANCTUARY & RELIC FORGE
+   Includes v52 live-test fixes (De-Blue Level Up +1, bare Pact portrait, remove ┌/┐)
+   ============================================================================ */
+
+/* 1. Unmistakable Molten-Gold Active Preset Pills (Squad, Story, World Boss & Arena) */
+.preset-pill-wrap.is-preset-inactive {
+  background: linear-gradient(180deg, #211c17 0%, #12100d 100%);
+  border-color: rgba(168, 126, 53, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.08), 0 1px 0 var(--ink-outline);
+}
+
+.preset-pill-wrap.is-preset-inactive:hover {
+  border-color: rgba(218, 172, 92, 0.56);
+}
+
+.preset-pill-wrap.is-preset-active,
+#squad-presets-host .preset-pill-wrap.is-preset-active,
+.camp-inspector-footer .preset-pill-wrap.is-preset-active,
+.wb-inspector-footer .preset-pill-wrap.is-preset-active,
+.arena-presets-well .preset-pill-wrap.is-preset-active {
+  background:
+    linear-gradient(180deg, rgba(255, 248, 224, 0.24) 0%, transparent 46%),
+    var(--surf-forged-active);
+  border-color: rgba(246, 216, 139, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.46),
+    inset 0 -1px 0 rgba(52, 28, 6, 0.82),
+    0 1px 0 var(--ink-outline),
+    0 0 12px rgba(245, 158, 11, 0.36);
+}
+
+.preset-pill-wrap.is-preset-active .btn-preset-apply {
+  color: #fff7d6;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+}
+
+/* 2. Squad Formation Pane, Recessed Filter Trough & Beveled Roster Cards */
+.squad-formation-header {
+  background:
+    linear-gradient(180deg, rgba(36, 29, 22, 0.88) 0%, rgba(16, 14, 12, 0.94) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.12);
+}
+
+.squad-filter-trough {
+  background: var(--surf-well);
+  border-bottom: 1px solid rgba(182, 128, 54, 0.32);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.82);
+}
+
+#squad-roster-grid .roster-card {
+  background:
+    linear-gradient(180deg, rgba(34, 28, 22, 0.94) 0%, rgba(16, 14, 12, 0.98) 100%);
+  border: 1px solid rgba(168, 126, 53, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.1),
+    0 2px 0 var(--ink-outline),
+    0 4px 10px rgba(0, 0, 0, 0.48);
+}
+
+#squad-roster-grid .roster-card:hover {
+  border-color: rgba(242, 207, 126, 0.62);
+}
+
+/* 3. Guardian Sanctuary — Bronze Bevel Portrait (Preserves 2.5D Shrine Arch Pop-Out) & Clean Skill Wells */
+.sanctuary-portrait-box {
+  border-color: rgba(218, 172, 92, 0.62);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 244, 214, 0.2),
+    inset 0 0 16px rgba(0, 0, 0, 0.84),
+    0 2px 0 var(--ink-outline),
+    0 6px 16px rgba(0, 0, 0, 0.78);
+}
+
+#btn-go-battle-from-squad {
+  padding-left: 24px;
+  padding-right: 24px;
+  background-position: left 6px center, right 6px center, center, center;
+  background-size: 11px 70%, 11px 70%, 100% 100%, 100% 100%;
+}
+
+.sanctuary-pact-portrait.rq-portrait-stage {
+  padding: 2px;
+}
+
+.sanctuary-ascension-track {
+  background: #0a0908;
+  border: 1px solid rgba(168, 126, 53, 0.36);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.92);
+}
+
+.sanctuary-ascension-fill {
+  background: linear-gradient(90deg, #b87320 0%, #f6d88b 100%);
+  box-shadow: 0 0 8px rgba(246, 216, 139, 0.44);
+}
+
+/* Remove leftover ┌ / ┐ corner tick gradients from ALL Sanctuary skill cards (including 5★ Awakened) */
+.sanctuary-skill-card,
+.sanctuary-skill-card.is-basic {
+  background: var(--surf-well);
+  border: 1px solid rgba(168, 126, 53, 0.34);
+  box-shadow:
+    inset 0 2px 9px rgba(0, 0, 0, 0.84),
+    0 1px 0 rgba(242, 207, 126, 0.14);
+}
+
+.sanctuary-skill-card.is-ultimate {
+  background:
+    radial-gradient(ellipse 72% 45% at 0% 0%, rgba(242, 207, 126, 0.13) 0%, transparent 72%),
+    var(--surf-well);
+  border: 1px solid rgba(218, 172, 92, 0.54);
+  box-shadow:
+    inset 0 2px 9px rgba(0, 0, 0, 0.84),
+    0 1px 0 rgba(242, 207, 126, 0.18);
+}
+
+.sanctuary-skill-card.is-apex {
+  background:
+    radial-gradient(ellipse 78% 55% at 8% 0%, rgba(245, 165, 42, 0.2) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(46, 33, 18, 0.95) 0%, rgba(16, 13, 11, 0.98) 100%);
+  border: 1px solid rgba(246, 216, 139, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.24),
+    0 2px 0 var(--ink-outline),
+    0 0 12px rgba(245, 158, 11, 0.18);
+}
+
+.sanctuary-skill-card.is-passive.is-locked,
+.sanctuary-skill-card.is-awakened.is-locked {
+  background: var(--surf-well);
+  border: 1px solid rgba(134, 116, 88, 0.28);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.86);
+}
+
+/* 4. Per-Guardian Relic Sockets, Inline Picker & Relic Forge Modal */
+.relic-slot-btn.is-empty {
+  border: 1px dashed rgba(168, 126, 53, 0.36);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(207, 161, 82, 0.06) 0%, rgba(11, 10, 9, 0.95) 78%);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.88);
+}
+
+.relic-slot-btn.is-empty:hover {
+  border-color: rgba(242, 207, 126, 0.62);
+}
+
+.relic-slot-btn.is-equipped {
+  border: 1.5px solid rgba(196, 146, 68, 0.56);
+  background:
+    radial-gradient(circle at 50% 44%, rgba(207, 161, 82, 0.16) 0%, rgba(16, 14, 12, 0.96) 76%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.18),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.84),
+    0 2px 0 var(--ink-outline);
+}
+
+.relic-slot-btn.is-equipped[data-rarity="rare"] {
+  border-color: rgba(56, 189, 248, 0.54);
+  background:
+    radial-gradient(circle at 50% 44%, rgba(56, 189, 248, 0.16) 0%, rgba(16, 14, 12, 0.96) 76%);
+}
+
+.relic-slot-btn.is-equipped[data-rarity="epic"] {
+  border-color: rgba(192, 132, 252, 0.62);
+  background:
+    radial-gradient(circle at 50% 44%, rgba(168, 85, 247, 0.18) 0%, rgba(18, 14, 16, 0.96) 76%);
+}
+
+.relic-slot-btn.is-equipped[data-rarity="mythic"] {
+  border-color: rgba(246, 216, 139, 0.86);
+  background:
+    radial-gradient(circle at 50% 44%, rgba(245, 165, 42, 0.24) 0%, rgba(22, 16, 11, 0.97) 76%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.34),
+    0 0 12px rgba(245, 158, 11, 0.24),
+    0 2px 0 var(--ink-outline);
+}
+
+.relic-slot-btn.is-selected {
+  border-style: solid;
+  border-color: #fde68a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.4),
+    0 0 0 2px rgba(246, 216, 139, 0.48),
+    0 0 14px rgba(245, 158, 11, 0.3);
+}
+
+.relic-inv-row {
+  background:
+    linear-gradient(180deg, rgba(30, 25, 20, 0.92) 0%, rgba(15, 13, 11, 0.96) 100%);
+  border: 1px solid rgba(168, 126, 53, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.08), 0 1px 0 var(--ink-outline);
+}
+
+.relic-inv-row:hover {
+  border-color: rgba(242, 207, 126, 0.62);
+}
+
+.relic-loadout-pill {
+  background: linear-gradient(180deg, #241e18 0%, #14110e 100%);
+  border: 1px solid rgba(168, 126, 53, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.1), 0 1px 0 var(--ink-outline);
+}
+
+.relic-substat-chip {
+  background: rgba(14, 12, 10, 0.92);
+  border: 1px solid rgba(207, 161, 82, 0.34);
+  color: #f3e2bc;
+}
+
+.btn-relic-lock.is-relic-locked {
+  border-color: rgba(246, 216, 139, 0.8);
+  background:
+    linear-gradient(180deg, rgba(207, 161, 82, 0.28) 0%, rgba(92, 60, 22, 0.34) 100%);
+}
+
+/* Relic Forge Jewel-Socket Set Cards & Pinned Basalt Footer */
+.forge-set-card {
+  background:
+    linear-gradient(180deg, rgba(33, 27, 21, 0.94) 0%, rgba(16, 14, 12, 0.98) 100%);
+  border: 1px solid rgba(168, 126, 53, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.12),
+    0 2px 0 var(--ink-outline);
+}
+
+.forge-set-card.is-selected {
+  border-color: rgba(246, 216, 139, 0.92);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 25%, rgba(245, 165, 42, 0.22) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(58, 42, 22, 0.96) 0%, rgba(22, 18, 13, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.34),
+    0 0 0 1px rgba(246, 216, 139, 0.42),
+    0 0 16px rgba(245, 158, 11, 0.28);
+}
+
+.forge-modal-footer {
+  background:
+    linear-gradient(180deg, rgba(24, 19, 15, 0.96) 0%, rgba(12, 10, 9, 0.99) 100%);
+  border-top: 1px solid rgba(207, 161, 82, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.1);
+}
+
+/* 5. Mobile-Landscape (852x393) Pass 4 Compactness & Zero-Clipping Guards */
+@media (max-height: 500px) {
+  /* Keep Fight -> button sleek so long guardian names/epithets never squeeze or clip */
+  #btn-go-battle-from-squad {
+    min-height: 30px;
+    padding: 4px 19px;
+    font-size: 11px;
+    background-position: left 5px center, right 5px center, center, center;
+    background-size: 9px 68%, 9px 68%, 100% 100%, 100% 100%;
+  }
+
+  /* Relic Forge modal scrolls cleanly above pinned footer at 393px height */
+  #relic-forge-modal,
+  #creature-modal {
+    padding: 8px;
+  }
+
+  #relic-forge-modal .rq-modal-shell {
+    max-height: 94%;
+  }
+
+  #relic-forge-modal .rq-modal-shell > div:first-child {
+    padding: 7px 12px;
+  }
+
+  #relic-forge-modal-body {
+    padding: 8px 10px;
+  }
+
+  #relic-forge-modal-footer {
+    padding: 7px 10px;
+  }
+
+  #btn-execute-relic-forge {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+}
+
+
 
 
 

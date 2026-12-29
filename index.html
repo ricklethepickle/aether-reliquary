@@ -279,8 +279,8 @@
         <section id="view-squad" class="hidden h-full p-3 hub-sanctum-bg overflow-hidden">
           <div class="split-pane">
             <!-- Left Pane: Compact Icon-Only Formation Strip + Element Filters + Owned Roster -->
-            <div id="squad-left-pane" class="split-col rpg-panel rounded-2xl">
-              <div class="squad-formation-header shrink-0 px-3 py-2 border-b border-amber-400/20 bg-gradient-to-r from-[#1c1a15]/75 via-[#141210]/85 to-[#221b12]/70 space-y-1.5">
+            <div id="squad-left-pane" class="split-col rpg-panel rq-panel-basalt rounded-2xl">
+              <div class="squad-formation-header shrink-0 px-3 py-2 border-b border-amber-400/25 space-y-1.5">
                 <div class="squad-header-top">
                   <div class="squad-header-left flex items-center gap-1.5 min-w-0">
                     <h2 class="squad-title-heading font-display text-xs font-bold text-amber-200 tracking-wide shrink-0">SQUAD FORMATION</h2>
@@ -307,7 +307,7 @@
               </div>
 
               <!-- Roster Element Filter Pills -->
-              <div class="squad-filter-bar shrink-0 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-slate-800/70 bg-slate-950/45" id="roster-element-filters">
+              <div class="squad-filter-bar squad-filter-trough shrink-0 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="roster-element-filters">
                 <!-- Element filter chips -->
               </div>
 
@@ -320,8 +320,8 @@
             </div>
 
             <!-- Right Pane: Inline Guardian Inspector & Progressive-Disclosure Upgrades + Primary CTA -->
-            <div id="squad-inspector-pane" class="split-col rpg-panel rpg-panel-gold rounded-2xl">
-              <div id="squad-inspector-header" class="banner-hero shrink-0 px-4 py-3 border-b border-amber-400/25 flex items-center justify-between gap-2">
+            <div id="squad-inspector-pane" class="split-col rpg-panel rpg-panel-gold rq-panel-basalt rounded-2xl">
+              <div id="squad-inspector-header" class="banner-hero shrink-0 px-4 py-3 border-b border-amber-400/30 flex items-center justify-between gap-2">
                 <div class="banner-art-layer" style="background-image: url('assets/ui/banner_sanctuary.webp');"></div>
                 <div class="banner-scrim-layer"></div>
                 <div id="squad-inspector-fx" class="banner-fx-layer banner-fx-brass"></div>
@@ -329,7 +329,7 @@
                   <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300/90 drop-shadow">Guardian Sanctuary</div>
                   <div id="squad-inspector-title" class="font-display text-sm font-extrabold text-white drop-shadow truncate">Select a Guardian</div>
                 </div>
-                <button id="btn-go-battle-from-squad" type="button" class="banner-content btn-cta-sheen shrink-0 px-4 py-1.5 rounded-xl text-xs font-extrabold btn-gold inline-flex items-center gap-1.5">
+                <button id="btn-go-battle-from-squad" type="button" class="banner-content rq-btn-forged-gold btn-cta-sheen shrink-0 py-1.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
                   <svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4.5 4.5 15.5 15.5M19.5 4.5 8.5 15.5M13.5 17.5 17.5 13.5M6.5 13.5 10.5 17.5M16.2 16.2 19.5 19.5M7.8 16.2 4.5 19.5M4.5 4.5l3.8.6M19.5 4.5l-3.8.6"/></svg>
                   <span>Fight →</span>
                 </button>
@@ -594,14 +594,14 @@
     </div>
 
     <!-- ==================== MODAL: CREATURE INSPECT & UPGRADE (FALLBACK) ==================== -->
-    <div id="creature-modal" class="hidden absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="creature-modal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="rq-modal-shell w-full max-w-[540px] max-h-[90%] rounded-2xl flex flex-col overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+        <div class="px-4 py-3 border-b border-amber-500/25 flex items-center justify-between">
           <div class="flex items-center gap-2 min-w-0">
             <span id="modal-el-badge" class="px-2 py-0.5 rounded-md text-xs font-extrabold uppercase"></span>
-            <h3 id="modal-creature-name" class="font-display text-base font-bold text-white truncate"></h3>
+            <h3 id="modal-creature-name" class="font-display text-base font-bold text-amber-100 truncate"></h3>
           </div>
-          <button id="btn-close-creature-modal" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold">✕</button>
+          <button id="btn-close-creature-modal" class="rq-modal-close rq-btn-bronze w-8 h-8 rounded-lg text-amber-200 hover:text-white flex items-center justify-center font-bold">✕</button>
         </div>
 
         <div id="creature-modal-body" class="p-4 scroll-area space-y-3.5">
@@ -753,19 +753,19 @@
     </div>
 
     <!-- ==================== MODAL: RELIC FORGE ==================== -->
-    <div id="relic-forge-modal" class="hidden absolute inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="relic-forge-modal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="rq-modal-shell w-full max-w-[660px] max-h-[92%] rounded-2xl flex flex-col overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <div class="px-4 py-3 border-b border-amber-500/25 flex items-center justify-between gap-2 shrink-0">
           <div class="min-w-0">
             <h3 class="font-display text-sm font-bold text-amber-200 tracking-wide inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 9h16l-2.4 4.5H6.4L4 9Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 13.5 7 19.5h10l-1.5-6M9 5.5h6M12 5.5V9"/></svg>AETHER RELIC FORGE</h3>
-            <p class="text-xs text-slate-400">Transmute Salvage Dust into targeted Mechanical &amp; Classic Relic Sets</p>
+            <p class="text-xs text-amber-100/65">Transmute Salvage Dust into targeted Mechanical &amp; Classic Relic Sets</p>
           </div>
-          <button id="btn-close-relic-forge-modal" type="button" class="rq-modal-close w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
+          <button id="btn-close-relic-forge-modal" type="button" class="rq-modal-close rq-btn-bronze w-8 h-8 rounded-lg text-amber-200 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
         </div>
         <div id="relic-forge-modal-body" class="flex-1 min-h-0 p-3.5 scroll-area space-y-2.5">
           <!-- Populated dynamically by ModesUI.openRelicForgeModal -->
         </div>
-        <div id="relic-forge-modal-footer" class="shrink-0 px-3.5 py-2.5 border-t border-slate-800 bg-slate-950/90">
+        <div id="relic-forge-modal-footer" class="forge-modal-footer shrink-0 px-3.5 py-2.5">
           <!-- Pinned Forge CTA injected dynamically -->
         </div>
       </div>
@@ -921,7 +921,7 @@
               Close
             </button>
             <div id="settings-build-stamp" class="pt-1 text-center text-[10px] font-mono tracking-wide text-slate-500">
-              Aether Reliquary v1.8.2 • Cache v54
+              Aether Reliquary v1.8.3 • Cache v55
             </div>
           </div>
         </div>
