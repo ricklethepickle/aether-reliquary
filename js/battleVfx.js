@@ -137,10 +137,20 @@
   const _rings = Array.from({ length: RING_POOL_SIZE }, () => ({
     active: false,
     x: 0, y: 0, startR: 10, endR: 80,
+    scaleY: 1,
     width: 4, life: 0, maxLife: 0.32,
     color: '#fbbf24', core: '#ffffff', dashed: false,
   }));
   let _rCursor = 0;
+
+  const SCORCH_POOL_SIZE = 18;
+  const _scorches = Array.from({ length: SCORCH_POOL_SIZE }, () => ({
+    active: false,
+    x: 0, y: 0, radius: 52, scaleY: 0.34,
+    life: 0, maxLife: 1.0,
+    darkAlpha: 0.54, tintColor: '', tintAlpha: 0,
+  }));
+  let _scCursor = 0;
 
   const _ribbons = Array.from({ length: RIBBON_POOL_SIZE }, () => ({
     active: false,
@@ -355,6 +365,19 @@
     return r;
   }
 
+  function allocScorch() {
+    for (let i = 0; i < SCORCH_POOL_SIZE; i++) {
+      const idx = (_scCursor + i) % SCORCH_POOL_SIZE;
+      if (!_scorches[idx].active) {
+        _scCursor = (idx + 1) % SCORCH_POOL_SIZE;
+        return _scorches[idx];
+      }
+    }
+    const sc = _scorches[_scCursor];
+    _scCursor = (_scCursor + 1) % SCORCH_POOL_SIZE;
+    return sc;
+  }
+
   function allocRibbon() {
     for (let i = 0; i < RIBBON_POOL_SIZE; i++) {
       const idx = (_rbCursor + i) % RIBBON_POOL_SIZE;
@@ -422,18 +445,6 @@
     });
   }
 
-  function clearGroundCraters() {
-    const arena = $('battle-arena');
-    if (!arena) return;
-    arena.querySelectorAll('.vfx-ground-crater').forEach((node) => {
-      if (node._removeTimer) {
-        clearTimeout(node._removeTimer);
-        node._removeTimer = 0;
-      }
-      node.remove();
-    });
-  }
-
   const _activeDashResets = new Set();
 
   function resetActiveDashes() {
@@ -447,10 +458,10 @@
   function clearCanvas() {
     clearHitStop();
     resetActiveDashes();
-    clearGroundCraters();
     for (let i = 0; i < PARTICLE_POOL_SIZE; i++) _particles[i].active = false;
     for (let i = 0; i < SLASH_POOL_SIZE; i++) _slashes[i].active = false;
     for (let i = 0; i < RING_POOL_SIZE; i++) _rings[i].active = false;
+    for (let i = 0; i < SCORCH_POOL_SIZE; i++) _scorches[i].active = false;
     for (let i = 0; i < RIBBON_POOL_SIZE; i++) {
       const rb = _ribbons[i];
       rb.active = false;
@@ -525,10 +536,100 @@
     const ctx = _ctx;
 
     ctx.clearRect(0, 0, _canvasW, _canvasH);
+    let alive = 0;
+
+    // Pass 0 (source-over): Soft radial floor scorch smudges + dark flying stone debris chips
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < SCORCH_POOL_SIZE; i++) {
+      const sc = _scorches[i];
+      if (!sc.active) continue;
+      sc.life += dt;
+      if (sc.life >= sc.maxLife) {
+        sc.active = false;
+        continue;
+      }
+      alive++;
+      const t = sc.life / sc.maxLife;
+      const env = t < 0.08
+        ? (t / 0.08)
+        : t < 0.42
+          ? 1
+          : Math.max(0, 1 - Math.pow((t - 0.42) / 0.58, 1.35));
+
+      ctx.save();
+      ctx.translate(sc.x, sc.y);
+      ctx.scale(1, sc.scaleY);
+
+      const darkGrad = ctx.createRadialGradient(0, 0, sc.radius * 0.06, 0, 0, sc.radius);
+      darkGrad.addColorStop(0, `rgba(8, 7, 6, ${(sc.darkAlpha * env).toFixed(3)})`);
+      darkGrad.addColorStop(0.45, `rgba(14, 12, 10, ${(sc.darkAlpha * 0.58 * env).toFixed(3)})`);
+      darkGrad.addColorStop(0.78, `rgba(18, 15, 12, ${(sc.darkAlpha * 0.18 * env).toFixed(3)})`);
+      darkGrad.addColorStop(1, 'rgba(18, 15, 12, 0)');
+      ctx.fillStyle = darkGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, sc.radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (sc.tintColor && sc.tintAlpha > 0) {
+        const tintEnv = env * Math.max(0, 1 - t * 1.15);
+        if (tintEnv > 0.01) {
+          ctx.globalAlpha = sc.tintAlpha * tintEnv;
+          const tintGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, sc.radius * 0.62);
+          tintGrad.addColorStop(0, sc.tintColor);
+          tintGrad.addColorStop(0.55, sc.tintColor);
+          tintGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = tintGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, sc.radius * 0.62, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    for (let i = 0; i < PARTICLE_POOL_SIZE; i++) {
+      const p = _particles[i];
+      if (!p.active || p.shape !== 3) continue;
+      p.life += dt;
+      if (p.life >= p.maxLife) {
+        p.active = false;
+        continue;
+      }
+      alive++;
+      const t = p.life / p.maxLife;
+      const dragPow = Math.pow(p.drag, dt * 60);
+      p.vx = (p.vx + p.ax * dt) * dragPow;
+      p.vy = (p.vy + p.ay * dt) * dragPow;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      const size = Math.max(1.1, p.size + (p.endSize - p.size) * t);
+      const alpha = t < 0.12 ? (t / 0.12) : Math.max(0, 1 - (t - 0.12) / 0.88);
+      const rot = (p.vx * 0.018 + p.life * 7.5);
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha * 0.92;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.moveTo(-size, -size * 0.65);
+      ctx.lineTo(size * 0.85, -size * 0.45);
+      ctx.lineTo(size * 0.65, size * 0.8);
+      ctx.lineTo(-size * 0.75, size * 0.6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = alpha * 0.55;
+      ctx.strokeStyle = p.core;
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-
-    let alive = 0;
 
     // 1. Sweeping / Piercing Elemental Beams
     for (let i = 0; i < BEAM_POOL_SIZE; i++) {
@@ -586,19 +687,23 @@
       const alpha = Math.max(0, 1 - t * t);
 
       ctx.save();
+      ctx.translate(r.x, r.y);
+      if (r.scaleY && r.scaleY !== 1) {
+        ctx.scale(1, r.scaleY);
+      }
       if (r.dashed) ctx.setLineDash([7, 5]);
       ctx.globalAlpha = alpha * 0.42;
       ctx.strokeStyle = r.color;
       ctx.lineWidth = Math.max(1.5, r.width * (1.8 - t));
       ctx.beginPath();
-      ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.globalAlpha = alpha * 0.92;
       ctx.strokeStyle = r.core;
       ctx.lineWidth = Math.max(1, r.width * 0.45 * (1 - t * 0.6));
       ctx.beginPath();
-      ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
@@ -747,7 +852,7 @@
     // 5. Pooled Particles (Sparks, Velocity Streaks, Rising Motes, Stars)
     for (let i = 0; i < PARTICLE_POOL_SIZE; i++) {
       const p = _particles[i];
-      if (!p.active) continue;
+      if (!p.active || p.shape === 3) continue;
       p.life += dt;
       if (p.life >= p.maxLife) {
         p.active = false;
@@ -838,6 +943,7 @@
     r.y = y;
     r.startR = opts.startR ?? 8;
     r.endR = opts.endR ?? (opts.isHeavy ? 64 : 44);
+    r.scaleY = typeof opts.scaleY === 'number' ? opts.scaleY : 1;
     r.width = opts.width ?? (opts.isHeavy ? 5.5 : 3.5);
     r.life = 0;
     r.maxLife = Math.max(0.14, (opts.durationMs || 280) / (1000 * Math.min(2, speed)));
@@ -1535,72 +1641,140 @@
     triggerUnitAnimation(unitId, 'anim-lunge-left');
   }
 
+  function getUnitFeetPos(unitId) {
+    if (!unitId) return null;
+    const arena = $('battle-arena');
+    const tile = $(`unit-tile-${unitId}`);
+    if (arena && tile) {
+      const shadow = tile.querySelector(':scope > .unit-ground-shadow');
+      const shadowRect = shadow ? shadow.getBoundingClientRect() : null;
+      if (shadowRect && shadowRect.width > 0 && shadowRect.height > 0) {
+        const arenaRect = arena.getBoundingClientRect();
+        return {
+          x: shadowRect.left + shadowRect.width / 2 - arenaRect.left,
+          y: shadowRect.top + shadowRect.height / 2 - arenaRect.top,
+          shadowWidth: shadowRect.width,
+        };
+      }
+    }
+    const center = getUnitArenaCenter(unitId);
+    if (!center) return null;
+    const box = getUnitBoxSize(unitId);
+    return {
+      x: center.x,
+      y: center.y + Math.round((box.height || 96) * 0.36),
+      shadowWidth: Math.round((box.width || 96) * 0.85),
+    };
+  }
+
+  // v1.9.2: Blended Canvas Ground Impact VFX (Soft Radial Scorch + Perspective Shockwave Ring + Debris/Embers)
   function spawnGroundCrater(targetId, element = 'fire', opts = {}) {
     if (!targetId || prefersReducedMotion()) return;
-    const tile = $(`unit-tile-${targetId}`);
-    if (!tile) return;
+    if (!ensureBattleVfxCanvas()) return;
 
-    // Cap 1 active crater decal per unit tile so multi-hit AoEs never stack DOM bloat
-    tile.querySelectorAll(':scope > .vfx-ground-crater').forEach((old) => {
-      if (old._removeTimer) {
-        clearTimeout(old._removeTimer);
-        old._removeTimer = 0;
-      }
-      old.remove();
-    });
+    const tile = $(`unit-tile-${targetId}`);
+    const feet = getUnitFeetPos(targetId);
+    if (!feet) return;
 
     const pal = getVfxPalette(element);
-    const isColossal = Boolean(opts.colossal || tile.classList.contains('is-colossal-boss'));
-    const isHeavy = Boolean(opts.heavy || isColossal);
-    const crater = document.createElement('div');
-    crater.className = `vfx-ground-crater${isColossal ? ' is-colossal' : ''}${isHeavy ? ' is-heavy' : ''}`;
-    crater.setAttribute('aria-hidden', 'true');
-    crater.style.setProperty('--crater-glow', opts.glowColor || pal.primary || '#fbbf24');
-    crater.style.setProperty('--crater-core', opts.coreColor || pal.core || '#fef3c7');
-    crater.innerHTML = `
-      <svg viewBox="0 0 120 44" class="vfx-crater-svg" focusable="false">
-        <ellipse cx="60" cy="24" rx="44" ry="13" fill="rgba(8, 7, 6, 0.72)" />
-        <ellipse cx="60" cy="24" rx="28" ry="8" fill="var(--crater-glow)" fill-opacity="0.22" />
-        <g fill="none" stroke="#080706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M60 24 L36 16 L18 19" />
-          <path d="M60 24 L32 28 L12 31" />
-          <path d="M60 24 L47 34 L38 40" />
-          <path d="M60 24 L76 34 L88 39" />
-          <path d="M60 24 L90 27 L108 30" />
-          <path d="M60 24 L84 15 L103 17" />
-          <path d="M60 24 L56 12 L48 7" />
-          <path d="M60 24 L69 12 L77 8" />
-        </g>
-        <g fill="none" stroke="var(--crater-glow)" stroke-opacity="0.82" stroke-width="1.2" stroke-linecap="round">
-          <path d="M60 24 L36 16 L24 18" />
-          <path d="M60 24 L32 28 L20 30" />
-          <path d="M60 24 L88 27 L101 29" />
-          <path d="M60 24 L84 15 L96 16" />
-          <path d="M60 24 L56 13" />
-          <path d="M60 24 L74 33" />
-        </g>
-      </svg>
-      <span class="vfx-crater-fleck vfx-crater-fleck-1"></span>
-      <span class="vfx-crater-fleck vfx-crater-fleck-2"></span>
-      <span class="vfx-crater-fleck vfx-crater-fleck-3"></span>
-      <span class="vfx-crater-fleck vfx-crater-fleck-4"></span>
-    `;
+    const isColossal = Boolean(opts.colossal || tile?.classList.contains('is-colossal-boss'));
+    const isHeavy = Boolean(opts.heavy || opts.isUltimate || isColossal);
+    const speed = getSpeedMult();
+    const speedDiv = Math.min(1.65, speed);
+    const glowColor = opts.glowColor || pal.primary || '#fbbf24';
+    const coreColor = opts.coreColor || pal.core || '#fef3c7';
+    const baseScale = Math.max(0.72, Math.min(1.45, (feet.shadowWidth || 88) / 88));
 
-    // Insert directly after .unit-ground-ring / .unit-ground-shadow (z-index: 1) so crater sits
-    // visibly above arena floor & dark ground shadow while strictly behind .unit-sprite-stage (z-index: 2)
-    const ring = tile.querySelector(':scope > .unit-ground-ring');
-    const shadow = tile.querySelector(':scope > .unit-ground-shadow');
-    const anchor = ring || shadow;
-    if (anchor && anchor.nextSibling) {
-      tile.insertBefore(crater, anchor.nextSibling);
-    } else {
-      tile.appendChild(crater);
+    // 1. Soft Radial Scorch Smudge (perspective-flattened, soft feathered edges, zero hard strokes)
+    const sc = allocScorch();
+    sc.active = true;
+    sc.x = feet.x;
+    sc.y = feet.y;
+    sc.radius = Math.round((isColossal ? 106 : isHeavy ? 62 : 48) * (isColossal ? 1 : baseScale));
+    sc.scaleY = 0.34;
+    sc.life = 0;
+    sc.maxLife = (isColossal ? 1.15 : isHeavy ? 1.05 : 0.92) / Math.min(1.35, speed);
+    sc.darkAlpha = isColossal ? 0.6 : isHeavy ? 0.52 : 0.44;
+    sc.tintColor = (isColossal || isHeavy || opts.isUltimate) ? glowColor : '';
+    sc.tintAlpha = isColossal ? 0.28 : (isHeavy || opts.isUltimate) ? 0.2 : 0;
+
+    // 2. Perspective-Flattened Elliptical Shockwave Ring(s) radiating from target feet
+    const ringEndR = Math.round((isColossal ? 128 : isHeavy ? 72 : 54) * (isColossal ? 1 : baseScale));
+    emitShockwaveRing(feet.x, feet.y, element, {
+      startR: isColossal ? 18 : 10,
+      endR: ringEndR,
+      scaleY: 0.34,
+      width: isColossal ? 6.5 : isHeavy ? 4.5 : 3.4,
+      durationMs: isColossal ? 340 : isHeavy ? 300 : 265,
+      color: glowColor,
+      core: coreColor,
+    });
+
+    if (isColossal) {
+      // Heavier secondary pulse ring for Colossal World Boss slams & Stagger Break
+      emitShockwaveRing(feet.x, feet.y, element, {
+        startR: 10,
+        endR: Math.round(ringEndR * 0.72),
+        scaleY: 0.35,
+        width: 4.5,
+        durationMs: 250,
+        color: pal.secondary || glowColor,
+        core: coreColor,
+        dashed: false,
+      });
     }
 
-    crater._removeTimer = setTimeout(() => {
-      crater._removeTimer = 0;
-      crater.remove();
-    }, 1450);
+    // 3. Flying Debris (dark stone chips) & Element-Tinted Ember Flecks (8–14 total, light gravity falloff)
+    const totalCount = isColossal ? 14 : isHeavy ? 11 : 8;
+    const chipCount = Math.ceil(totalCount * 0.5);
+    const emberCount = totalCount - chipCount;
+    const spreadX = isColossal ? 34 : 18;
+
+    for (let i = 0; i < chipCount; i++) {
+      const p = allocParticle();
+      const dir = (i % 2 === 0 ? 1 : -1) * (0.35 + Math.random() * 0.85);
+      const vx = dir * (isColossal ? 145 : 95) + (Math.random() - 0.5) * 32;
+      const vy = -(isColossal ? 175 : 130) - Math.random() * (isColossal ? 95 : 70);
+      p.active = true;
+      p.x = feet.x + (Math.random() - 0.5) * spreadX * 2;
+      p.y = feet.y + (Math.random() - 0.5) * 6;
+      p.vx = vx;
+      p.vy = vy;
+      p.ax = 0;
+      p.ay = isColossal ? 520 : 470;
+      p.drag = 0.96;
+      p.size = (isColossal ? 3.4 : 2.5) + Math.random() * 1.6;
+      p.endSize = 1.2;
+      p.life = 0;
+      p.maxLife = (0.36 + Math.random() * 0.12) / speedDiv;
+      p.color = i % 2 === 0 ? '#1b1815' : '#2c2621';
+      p.core = '#6f6152';
+      p.shape = 3;
+    }
+
+    for (let i = 0; i < emberCount; i++) {
+      const p = allocParticle();
+      const dir = (i % 2 === 0 ? -1 : 1) * (0.3 + Math.random() * 0.9);
+      const vx = dir * (isColossal ? 165 : 108) + (Math.random() - 0.5) * 36;
+      const vy = -(isColossal ? 195 : 140) - Math.random() * (isColossal ? 105 : 75);
+      p.active = true;
+      p.x = feet.x + (Math.random() - 0.5) * spreadX * 1.8;
+      p.y = feet.y + (Math.random() - 0.5) * 6;
+      p.vx = vx;
+      p.vy = vy;
+      p.ax = 0;
+      p.ay = isColossal ? 390 : 340;
+      p.drag = 0.94;
+      p.size = (isColossal ? 3.1 : 2.2) + Math.random() * 1.4;
+      p.endSize = 0.4;
+      p.life = 0;
+      p.maxLife = (0.35 + Math.random() * 0.13) / speedDiv;
+      p.color = i % 2 === 0 ? glowColor : (pal.secondary || glowColor);
+      p.core = coreColor;
+      p.shape = i % 2 === 0 ? 1 : 0;
+    }
+
+    wakeCanvasLoop();
   }
 
   async function startBlinkStrike(actor, targetId, element) {
@@ -2610,18 +2784,12 @@
             isHeavy: Boolean(actionIsUltimate || isHeavySlamHit),
             dirX: fromLeft ? 1 : -1,
           });
-          if (isHeavySlamHit) {
-            emitShockwaveRing(hitCenter.x, hitCenter.y + 18, ELEMENTS[attackerElement]?.color || '#fbbf24', {
-              startR: 10,
-              endR: attacker?.isColossalBoss ? 78 : 54,
-              width: attacker?.isColossalBoss ? 5 : 3.5,
-              durationMs: 280,
-            });
-          } else if (
-            actionArchetype === 'dash_slash' ||
-            isBlinkHit ||
-            attacker?.role === 'Striker' ||
-            attacker?.role === 'Tank'
+          if (
+            !isHeavySlamHit &&
+            (actionArchetype === 'dash_slash' ||
+              isBlinkHit ||
+              attacker?.role === 'Striker' ||
+              attacker?.role === 'Tank')
           ) {
             emitSlashArc(hitCenter.x, hitCenter.y, attackerElement, {
               isCrit: Boolean(ev.isCrit),
@@ -2634,6 +2802,7 @@
         if (isHeavySlamHit || actionIsUltimate || ev.isCrit) {
           spawnGroundCrater(ev.targetId, attackerElement, {
             heavy: Boolean(isHeavySlamHit || actionIsUltimate),
+            isUltimate: Boolean(actionIsUltimate),
             colossal: Boolean(attacker?.isColossalBoss),
           });
         }
