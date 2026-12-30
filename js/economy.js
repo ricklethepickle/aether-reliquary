@@ -4066,31 +4066,31 @@
 
     validateSaveCode(rawInput) {
       if (typeof rawInput !== 'string') {
-        return { ok: false, error: 'EMPTY_INPUT', message: 'Please paste a save code or select a .json save file.' };
+        return { ok: false, error: 'EMPTY_INPUT', message: 'Paste a backup code or choose a saved file first.' };
       }
       const trimmed = rawInput.trim();
       if (!trimmed) {
-        return { ok: false, error: 'EMPTY_INPUT', message: 'Save code is empty.' };
+        return { ok: false, error: 'EMPTY_INPUT', message: 'Backup code is empty.' };
       }
 
       let jsonText = trimmed;
       if (trimmed.startsWith('AR2:')) {
         const parts = trimmed.split(':');
         if (parts.length !== 3 || !parts[1] || !parts[2]) {
-          return { ok: false, error: 'MALFORMED_CODE', message: 'Malformed AR2 save code format.' };
+          return { ok: false, error: 'MALFORMED_CODE', message: 'Unrecognized AR2 backup code format.' };
         }
         const expectedChecksum = parts[1].toLowerCase();
         try {
           jsonText = base64ToUtf8(parts[2].replace(/\s+/g, ''));
         } catch {
-          return { ok: false, error: 'DECODE_FAILED', message: 'Could not decode base64 save code.' };
+          return { ok: false, error: 'DECODE_FAILED', message: 'Could not read that backup code.' };
         }
         const actualChecksum = computeSaveChecksum(jsonText);
         if (actualChecksum !== expectedChecksum) {
           return {
             ok: false,
             error: 'CHECKSUM_MISMATCH',
-            message: 'Save code checksum mismatch (code may be truncated or modified).',
+            message: 'Backup code looks incomplete or altered — please copy the full code.',
           };
         }
       } else if (!trimmed.startsWith('{')) {
@@ -4101,7 +4101,7 @@
             jsonText = decoded.trim();
           }
         } catch {
-          return { ok: false, error: 'DECODE_FAILED', message: 'Invalid Base64 or JSON save code.' };
+          return { ok: false, error: 'DECODE_FAILED', message: 'Unrecognized backup code or save file.' };
         }
       }
 
@@ -4109,7 +4109,7 @@
       try {
         parsed = JSON.parse(jsonText);
       } catch {
-        return { ok: false, error: 'INVALID_JSON', message: 'Save payload is not valid JSON.' };
+        return { ok: false, error: 'INVALID_JSON', message: 'Save file appears damaged or unreadable.' };
       }
 
       if (
@@ -4118,14 +4118,14 @@
         Array.isArray(parsed) ||
         (!parsed.currencies && !parsed.roster && parsed.version !== 2)
       ) {
-        return { ok: false, error: 'INVALID_SAVE_SHAPE', message: 'Unrecognized Aether Reliquary save structure.' };
+        return { ok: false, error: 'INVALID_SAVE_SHAPE', message: 'Unrecognized Aether Reliquary save file.' };
       }
 
       let hydrated;
       try {
         hydrated = this._hydrateState(parsed);
       } catch {
-        return { ok: false, error: 'HYDRATION_FAILED', message: 'Save data failed validation.' };
+        return { ok: false, error: 'HYDRATION_FAILED', message: 'Save data could not be verified.' };
       }
 
       return {
@@ -4396,16 +4396,16 @@
       try {
         jsonText = base64ToUtf8(parts[2].replace(/\s+/g, ''));
       } catch {
-        return { ok: false, error: 'DECODE_FAILED', message: 'Could not decode base64 squad code.' };
+        return { ok: false, error: 'DECODE_FAILED', message: 'Could not read that squad code.' };
       }
       if (computeSaveChecksum(jsonText) !== parts[1].toLowerCase()) {
-        return { ok: false, error: 'CHECKSUM_MISMATCH', message: 'Squad code checksum mismatch (code truncated or altered).' };
+        return { ok: false, error: 'CHECKSUM_MISMATCH', message: 'Squad code looks incomplete or altered — please copy the full code.' };
       }
       let parsed;
       try {
         parsed = JSON.parse(jsonText);
       } catch {
-        return { ok: false, error: 'INVALID_JSON', message: 'Invalid JSON inside squad code.' };
+        return { ok: false, error: 'INVALID_JSON', message: 'Squad code appears damaged or incomplete.' };
       }
       if (!parsed || !Array.isArray(parsed.u) || parsed.u.length === 0) {
         return { ok: false, error: 'NO_UNITS', message: 'Squad code contains no valid guardians.' };

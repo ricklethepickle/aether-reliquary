@@ -265,7 +265,7 @@
                 </button>
               </div>
               <div class="text-[9px] text-amber-100/65 border-t border-amber-500/20 pt-1.5 inline-flex items-center gap-1">
-                ${renderUiIcon('infinity', 'rq-icon-xs text-amber-300')} Dynamically scaled to your Top-6 Power (${fmtNum(status.top6Power)}) • Every 5th floor drops an Epic/Mythic Relic!
+                ${renderUiIcon('infinity', 'rq-icon-xs text-amber-300')} Scales to your Top-6 Squad Power (${fmtNum(status.top6Power)}) • Every 5th floor drops an Epic/Mythic Relic!
               </div>
             </div>
           `;
@@ -323,7 +323,7 @@
               <div class="banner-fx-layer banner-fx-brass"></div>
               <div class="banner-content min-w-0">
                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 drop-shadow truncate inline-flex items-center gap-1">
-                  ${status.isEndlessActive ? `${renderUiIcon('infinity', 'rq-icon-xs')} Endless Mirror Spire` : `${renderUiIcon('spire', 'rq-icon-xs')} Roguelike Tower • HP & Rage Carry`}
+                  ${status.isEndlessActive ? `${renderUiIcon('infinity', 'rq-icon-xs')} Endless Mirror Spire` : `${renderUiIcon('spire', 'rq-icon-xs')} Trial Tower • HP & Rage Persist`}
                 </div>
                 <div class="font-display text-base font-extrabold text-amber-100 flex items-center gap-2 flex-wrap drop-shadow">
                   <span>${status.isEndlessActive ? `Endless Floor ${status.currentFloor}` : `Floor ${status.currentFloor} / ${status.totalFloors}`}</span>
@@ -605,7 +605,7 @@
         <div class="split-col gap-2">
           <div class="shrink-0 flex items-center justify-between gap-2 px-1 min-w-0">
             <div class="min-w-0 flex items-center gap-2 flex-wrap">
-              <span class="font-display text-xs font-extrabold text-amber-300 tracking-wider uppercase whitespace-nowrap">Seeded Challengers</span>
+              <span class="font-display text-xs font-extrabold text-amber-300 tracking-wider uppercase whitespace-nowrap">Arena Challengers</span>
               <span class="rq-well-pill px-2 py-0.5 rounded-full text-[10.5px] font-bold text-amber-200 whitespace-nowrap tabular-nums">Your PWR ${fmtNum(squadPower)}</span>
             </div>
             <button id="btn-arena-refresh" class="rq-btn-bronze px-2.5 py-1.5 rounded-lg text-xs font-extrabold shrink-0 whitespace-nowrap">
@@ -650,7 +650,7 @@
             <div class="inspector-body p-3.5 space-y-2.5">
               ${status.rating < 1200 ? `
                 <div class="arena-elo-shield rq-well-recessed inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-amber-200 text-[11px] font-extrabold">
-                  ${renderUiIcon('shield', 'rq-icon-xs text-sky-300')} Bronze Elo Shield: 0 Loss • +1.25× Win Climb
+                  ${renderUiIcon('shield', 'rq-icon-xs text-sky-300')} Bronze Rank Shield: 0 Rating Lost • +1.25× Win Climb
                 </div>
               ` : ''}
 
@@ -998,8 +998,8 @@
             <div class="flex items-center gap-2 min-w-0">
               <img src="assets/ui/crest_aether_pact.webp" alt="" draggable="false" class="codex-pact-header-crest" onerror="this.style.display='none'" />
               <div class="min-w-0">
-                <div class="text-xs font-extrabold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} Wave 3 Apex Mentor Pacts (6)</div>
-                <div class="text-[9.5px] text-amber-100/70">Deploy any Apex Mythic alongside its iconic classic partner to unlock signature combat synergy</div>
+                <div class="text-xs font-extrabold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} Apex Duo Pacts (6)</div>
+                <div class="text-[9.5px] text-amber-100/70">Deploy an Apex Mythic alongside its bonded partner to unlock signature synergy</div>
               </div>
             </div>
             <span class="rq-well-pill px-2 py-0.5 rounded-full text-amber-200 text-[9px] font-extrabold shrink-0">${apexPacts.filter((p) => p.members.every((m) => Boolean(roster[m]))).length}/${apexPacts.length}</span>
@@ -1013,7 +1013,7 @@
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-xs font-extrabold text-amber-100 inline-flex items-center gap-1">${renderUiIcon('swords', 'rq-icon-xs text-amber-300')} Classic Element Duo Pacts (6)</div>
-              <div class="text-[9.5px] text-amber-100/65">Pair Wave 1 &amp; Wave 2 specialists to empower Burn, Shield, Thorns, Tempo, Heal &amp; Debuff comps</div>
+              <div class="text-[9.5px] text-amber-100/65">Pair elemental allies to empower Burn, Shield, Thorns, Tempo, Healing &amp; Debuff squads</div>
             </div>
             <span class="rq-well-pill px-2 py-0.5 rounded-full text-amber-200 text-[9px] font-extrabold shrink-0">${classicPacts.filter((p) => p.members.every((m) => Boolean(roster[m]))).length}/${classicPacts.length}</span>
           </div>
@@ -1116,7 +1116,7 @@
           <div class="codex-section-panel is-apex rq-well-recessed rounded-2xl p-3 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <div class="text-xs font-extrabold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} Wave 3 Apex Mythics (Interrupt Queue)</div>
+                <div class="text-xs font-extrabold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} Apex Mythics (Signature Interrupts)</div>
                 <div class="text-[9.5px] text-amber-100/70">Featured on Apex Rate-Up Banner — Extra Turn, Ultimate Assist &amp; Auto-Revive</div>
               </div>
               <span class="rq-well-pill px-2 py-0.5 rounded-full text-amber-200 text-[9px] font-extrabold shrink-0">${wave3.filter((c) => economy.state.roster[c.id]).length}/${wave3.length}</span>
@@ -1154,8 +1154,8 @@
         <div class="codex-section-panel rq-well-recessed rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="text-xs font-extrabold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('spark', 'rq-icon-xs text-amber-300')} Wave 2 Specialist Guardians</div>
-              <div class="text-[9.5px] text-amber-100/65">6 Tactical Controllers — DoT Detonator, Stripper, Counter, Shield Breaker, Tempo &amp; Heal Blocker</div>
+              <div class="text-xs font-extrabold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('spark', 'rq-icon-xs text-amber-300')} Specialist Controllers</div>
+              <div class="text-[9.5px] text-amber-100/65">6 Tactical Controllers — Affliction Detonator, Buff Strip, Counter, Shield Breaker, Tempo &amp; Heal Block</div>
             </div>
             <span class="rq-well-pill px-2 py-0.5 rounded-full text-amber-200 text-[9px] font-extrabold shrink-0">${wave2.filter((c) => economy.state.roster[c.id]).length}/6</span>
           </div>
@@ -2013,7 +2013,7 @@
   }
 
   const _friendDuelState = {
-    commanderName: 'Aether Commander',
+    commanderName: 'Reliquary Challenger',
     selectedWeatherId: 'clear',
     decodedChallenge: null,
     lastCodeInput: '',
@@ -2129,7 +2129,7 @@
           <span class="text-[9.5px] font-bold text-amber-300 tabular-nums">PWR ${fmtNum(economy.getSquadPower())}</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <input id="input-duel-commander" type="text" maxlength="24" value="${escapeDuelHtml(_friendDuelState.commanderName)}" placeholder="Your Commander Name" class="rq-input-obsidian flex-1 min-w-0 rounded-lg px-2.5 py-1.5 text-[11px]" />
+          <input id="input-duel-commander" type="text" maxlength="24" value="${escapeDuelHtml(_friendDuelState.commanderName)}" placeholder="Your Challenger Name" class="rq-input-obsidian flex-1 min-w-0 rounded-lg px-2.5 py-1.5 text-[11px]" />
           <button id="btn-duel-copy-code" class="rq-btn-bronze shrink-0 px-3 py-1.5 rounded-lg text-[10px] font-extrabold inline-flex items-center gap-1">
             ${renderUiIcon('export', 'rq-icon-xs text-amber-300')} Copy Code
           </button>
@@ -2235,7 +2235,7 @@
       } else {
         _friendDuelState.decodedChallenge = res.challenge;
         _friendDuelState.statusTone = 'ok';
-        _friendDuelState.statusMessage = `✓ Decoded ${res.challenge.commander} (${res.challenge.units.length} units, PWR ${fmtNum(res.challenge.power)})!`;
+        _friendDuelState.statusMessage = `✓ Loaded ${res.challenge.commander} (${res.challenge.units.length} units, PWR ${fmtNum(res.challenge.power)})!`;
         showToast(`Loaded ${res.challenge.commander}!`, 'success');
       }
       renderFriendDuelModal(ctx);
@@ -2527,7 +2527,7 @@
                 ${renderUiIcon('salvage', 'rq-icon-xs text-amber-300')} Salvage ${unusedRares.count} (+${fmtNum(unusedRares.totalDust)})
               </button>
             ` : `
-              <span class="text-[9.5px] text-amber-100/55 truncate">4×2 Relic Sets</span>
+              <span class="text-[9.5px] text-amber-100/55 truncate">8 Relic Sets</span>
             `}
           </div>
 
@@ -2555,11 +2555,11 @@
 
             <div class="forge-rarity-grid">
               <button type="button" data-forge-rarity="${RARITY.EPIC}" class="forge-option-btn rq-tab-forged ${_relicForgeState.rarity === RARITY.EPIC ? 'is-active' : ''}">
-                <div class="inline-flex items-center justify-center gap-1 text-amber-100">${renderUiIcon('gem', 'rq-icon-xs text-purple-300')} EPIC <span class="opacity-70 font-bold">(2 Sub)</span></div>
+                <div class="inline-flex items-center justify-center gap-1 text-amber-100">${renderUiIcon('gem', 'rq-icon-xs text-purple-300')} EPIC <span class="opacity-70 font-bold">(2 Bonus)</span></div>
                 <div class="text-[9px] opacity-85 mt-0.5 inline-flex items-center justify-center gap-1">${renderUiIcon('dust', 'rq-icon-xs text-amber-300')}${fmtNum(epicRecipe.dust)} • ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')}${fmtNum(epicRecipe.gold)}</div>
               </button>
               <button type="button" data-forge-rarity="${RARITY.MYTHIC}" class="forge-option-btn rq-tab-forged ${_relicForgeState.rarity === RARITY.MYTHIC ? 'is-active' : ''}">
-                <div class="inline-flex items-center justify-center gap-1 text-amber-100">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} MYTHIC <span class="opacity-70 font-bold">(3 Sub)</span></div>
+                <div class="inline-flex items-center justify-center gap-1 text-amber-100">${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} MYTHIC <span class="opacity-70 font-bold">(3 Bonus)</span></div>
                 <div class="text-[9px] opacity-85 mt-0.5 inline-flex items-center justify-center gap-1">${renderUiIcon('dust', 'rq-icon-xs text-amber-300')}${fmtNum(mythicRecipe.dust)} • ${renderUiIcon('gold', 'rq-icon-xs text-amber-300')}${fmtNum(mythicRecipe.gold)}</div>
               </button>
             </div>

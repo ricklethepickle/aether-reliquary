@@ -902,7 +902,7 @@
               <span class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-300 inline-flex items-center gap-1">${renderUiIcon('guide', 'rq-icon-xs')} Starter Guide (4/4 Done)</span>
               <div class="flex items-center gap-1">${dotsHTML}</div>
             </div>
-            <div class="text-[10.5px] font-bold text-amber-100/80 truncate">All 4 tutorial milestones mastered — ready for Spire, Boss &amp; Arena!</div>
+            <div class="text-[10.5px] font-bold text-amber-100/80 truncate">All 4 Starter Guide milestones complete — ready for Spire, Boss &amp; Arena!</div>
           </div>
           <button id="btn-ftue-skip" class="rq-btn-bronze shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-extrabold">Dismiss</button>
         </div>
@@ -1196,7 +1196,7 @@
     panel.innerHTML = `
       <div class="rq-modal-shell w-full max-w-[360px] rounded-2xl p-4 shadow-2xl space-y-3 text-center">
         <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-[10px] font-extrabold uppercase tracking-widest text-amber-200">
-          ${renderUiIcon('map', 'rq-icon-xs')} Realms Staging Hub
+          ${renderUiIcon('map', 'rq-icon-xs')} Battle Preparation
         </div>
         <div class="space-y-1">
           <h3 class="font-display text-base font-extrabold text-white tracking-wide">Stage ${stage.id}: ${stage.name}</h3>
@@ -1327,10 +1327,10 @@
     if (tabName === 'campaign') renderActiveRealmsView();
     if (tabName === 'battle') {
       updateBattleLiveChrome();
-      if (AppState.battleStatus !== 'ENDED') {
-        BgmPlayer.play('battle', { fadeSec: 0.85 });
+      if (!options.skipBgm && AppState.battleStatus !== 'ENDED') {
+        BgmPlayer.play(resolveBattleBgmTrack(), { fadeSec: 0.85 });
       }
-    } else {
+    } else if (!options.skipBgm) {
       BgmPlayer.play('menu', { fadeSec: 0.85 });
     }
   }
@@ -1404,15 +1404,15 @@
       campaign: [
         AppState.campaignDifficulty === 'nightmare' ? '🔥 NIGHTMARE REALMS' : 'CAMPAIGN REALMS',
         AppState.campaignDifficulty === 'nightmare'
-          ? 'Lv. 28–45 Remix • Dual Boss Passives & Guaranteed Epic/Mythic Relics'
+          ? 'Lv. 28–50 Nightmare • Dual Boss Passives & Guaranteed Epic/Mythic Relics'
           : 'Clear stages to earn Gold, XP & Aether Gems',
       ],
-      spire: ['AETHER SPIRE', '15-floor roguelike climb • HP, Rage & Blessings carry over'],
+      spire: ['AETHER SPIRE', '15-floor gauntlet • HP, Rage & Blessings carry across floors'],
       worldboss: [
         'WORLD BOSS TRIAL',
         `10-round Damage Trial vs ${economy.getActiveWorldBossConfig?.()?.name || 'World Boss'} • Stagger Break & Weekly Chests`,
       ],
-      arena: ['AETHER ARENA', 'Challenge AI squads or share offline ARDUEL Friend Codes'],
+      arena: ['AETHER ARENA', 'Challenge rival squads or share offline ARDUEL Friend Codes'],
     };
     const [title, subtitle] = titleMap[sub];
     if ($('realms-header-title')) $('realms-header-title').textContent = title;
@@ -1787,6 +1787,7 @@
         modeKicker: `${renderUiIcon('dragon', 'rq-icon-xs')} ${wbStatus.isPracticeOverride ? 'WORLD BOSS PRACTICE TRIAL' : 'WORLD BOSS DAMAGE TRIAL'}`,
         stageLabel: `${cfg.name} (10 Rounds)`,
         bossLabel: `${renderUiIcon('crown', 'rq-icon-xs')} ${cfg.title} • ${cfg.mechanicName || '3-Phase Escalation'}`,
+        isBossEncounter: true,
         preloadSprites,
         useResolveBuff: false,
       };
@@ -1829,6 +1830,7 @@
           : floorDef.archetypeTag
             ? `${renderUiIcon('infinity', 'rq-icon-xs')} Mirror Archetype: ${floorDef.archetypeTag}`
             : null,
+        isBossEncounter: Boolean(floorDef.isBoss),
         useResolveBuff: false,
       };
     }
@@ -1856,6 +1858,7 @@
         modeKicker: `${renderUiIcon('swords', 'rq-icon-xs')} AETHER ARENA • ${renderUiIcon('trophy', 'rq-icon-xs')} ${opp.rating}`,
         stageLabel: `${opp.commander}'s ${opp.name}`,
         bossLabel: opp.tag ? `Challenger Style: ${opp.tag}` : null,
+        isBossEncounter: false,
         useResolveBuff: false,
       };
     }
@@ -1878,6 +1881,7 @@
         modeKicker: `${renderUiIcon('duel', 'rq-icon-xs')} OFFLINE FRIEND DUEL`,
         stageLabel: `vs ${challenge.commander}`,
         bossLabel: `Opponent PWR ${fmtNum(challenge.power)} • 0 Tickets`,
+        isBossEncounter: false,
         useResolveBuff: false,
       };
     }
@@ -1909,6 +1913,7 @@
         modeKicker: `${renderUiIcon('flame', 'rq-icon-xs text-rose-300')} NIGHTMARE ${stage.id} • CHAPTER ${stage.chapter}`,
         stageLabel: stage.name,
         bossLabel: stage.isBoss && stage.boss ? `${renderUiIcon('crown', 'rq-icon-xs')} ${stage.boss.title} • ${stage.boss.passiveName}` : null,
+        isBossEncounter: Boolean(stage.isBoss),
         useResolveBuff: useResolve,
       };
     }
@@ -1936,6 +1941,7 @@
       modeKicker: `${renderUiIcon('map', 'rq-icon-xs')} STAGE ${stage.id} • CHAPTER ${stage.chapter}`,
       stageLabel: stage.name,
       bossLabel: stage.isBoss && stage.boss ? `${renderUiIcon('crown', 'rq-icon-xs')} ${stage.boss.title} • ${stage.boss.passiveName}` : null,
+      isBossEncounter: Boolean(stage.isBoss),
       useResolveBuff: useResolve,
     };
   }
@@ -2063,10 +2069,10 @@
     $('battle-result-overlay')?.classList.add('hidden');
     $('battle-staging-panel')?.classList.add('hidden');
 
-    switchTab('battle', { silent: true });
+    switchTab('battle', { silent: true, skipBgm: true });
     resetViewportScroll();
     BgmPlayer.play(
-      meta.mode === 'worldboss' || Boolean(meta.bossLabel) ? 'boss' : 'battle',
+      meta.isBossEncounter ? 'boss' : 'battle',
       { fadeSec: 0.85 }
     );
 
@@ -4358,7 +4364,7 @@
     const actor = session.currentActor;
 
     AppState.battleStatus = 'RUNNING';
-    BgmPlayer.play('battle', { fadeSec: 0.75 });
+    BgmPlayer.play(resolveBattleBgmTrack(), { fadeSec: 0.75 });
     updateBattleLiveChrome();
     updateElementAdvantageIndicators();
     renderBattleActionDock();
@@ -4550,10 +4556,21 @@
 
     const isVictory = winner === 'A';
     const overlay = $('battle-result-overlay');
-    overlay.classList.remove('hidden');
-    renderBattleResultStats(session);
-
     const mode = AppState.battleContext?.mode || 'campaign';
+    const willPlayPostVictoryFinale = Boolean(
+      isVictory &&
+      mode === 'campaign' &&
+      stage &&
+      stage.id === '5-3' &&
+      !economy.hasSeenStoryBeat('5-3-finale') &&
+      CampaignMap?.getStoryBeatForStage?.('5-3-finale')
+    );
+    if (willPlayPostVictoryFinale) {
+      overlay.classList.add('hidden');
+    } else {
+      overlay.classList.remove('hidden');
+    }
+    renderBattleResultStats(session);
 
     // Update custom Victory / Defeat crest & themed result frame
     const crestWrap = $('result-crest-wrap');
@@ -4966,7 +4983,7 @@
         </div>
         ${res.eloShieldProtected ? `
           <div class="col-span-3 text-[10px] font-extrabold text-sky-200 bg-sky-500/15 border border-sky-400/45 rounded-lg py-1 px-2">
-            ${renderUiIcon('shield', 'rq-icon-xs text-sky-300')} Bronze Elo Shield Active: 0 Rating Lost below 1,200!
+            ${renderUiIcon('shield', 'rq-icon-xs text-sky-300')} Bronze Rank Shield Active: 0 Rating Lost below 1,200!
           </div>
         ` : res.newbieBoostApplied ? `
           <div class="col-span-3 text-[10px] font-extrabold text-emerald-200 bg-emerald-500/15 border border-emerald-400/45 rounded-lg py-1 px-2">
@@ -5117,8 +5134,25 @@
       });
       if (hasNext) {
         $('btn-res-next').addEventListener('click', () => {
-          SoundFX.playUiFight();
-          enterRealmBattle({ mode: 'campaign', stageIndex: AppState.selectedStageIndex + 1, returnSubTab: 'campaign' });
+          const nextIdx = AppState.selectedStageIndex + 1;
+          const nextStage = CAMPAIGN_STAGES[nextIdx];
+          const launchNext = () => enterRealmBattle({ mode: 'campaign', stageIndex: nextIdx, returnSubTab: 'campaign' });
+          if (nextStage && CampaignMap?.getStoryBeatForStage?.(nextStage.id) && !economy.hasSeenStoryBeat(nextStage.id)) {
+            SoundFX.playUiTab();
+            CampaignMap.openStoryDialogue(nextStage.id, { SoundFX, economy, onComplete: launchNext });
+          } else {
+            SoundFX.playUiFight();
+            launchNext();
+          }
+        });
+      }
+      if (willPlayPostVictoryFinale) {
+        CampaignMap.openStoryDialogue('5-3-finale', {
+          SoundFX,
+          economy,
+          onComplete: () => {
+            overlay.classList.remove('hidden');
+          },
         });
       }
     } else {
@@ -5820,7 +5854,7 @@
             <span class="rq-well-pill px-1.5 py-0.5 rounded text-[9px] font-extrabold text-amber-200 tabular-nums inline-flex items-center gap-1" title="Relic Dust earned from salvaging unused Relics — spend in the Relic Forge">${renderUiIcon('dust', 'rq-icon-xs text-amber-300')} ${fmtNum(relicDustVal)}</span>
           </div>
           <div class="flex items-center gap-1 flex-wrap">
-            <button id="btn-relic-forge-open" class="px-2 py-1 rounded-lg btn-gold text-[9.5px] font-extrabold transition inline-flex items-center gap-1" title="Forge targeted Mechanical &amp; Classic Relics with Dust">
+            <button id="btn-relic-forge-open" class="px-2 py-1 rounded-lg btn-gold text-[9.5px] font-extrabold transition inline-flex items-center gap-1" title="Forge targeted Trait &amp; Classic Relics with Dust">
               ${renderUiIcon('relic', 'rq-icon-xs')} Forge
             </button>
             <button id="btn-relic-auto-equip" class="rq-btn-bronze px-2 py-1 rounded-lg text-[9.5px] font-extrabold inline-flex items-center gap-1" title="Equip strongest unequipped relics for this creature's role">
@@ -6713,7 +6747,7 @@
     if (hintEl) {
       hintEl.innerHTML = !firstTenPullDone && totalPulls === 0
         ? `<b class="text-amber-300">★ First 10× Guarantee:</b> At least 1 Mythic + 2 Epics (respects Wishlist)!`
-        : `Summon ${standardPoolCount} Standard &amp; Wave 2 guardians • <b class="text-amber-300">Every 10× Pull guarantees an Epic+!</b>`;
+        : `Summon ${standardPoolCount} Reliquary guardians • <b class="text-amber-300">Every 10× Pull guarantees an Epic+!</b>`;
     }
 
     // Render Featured Standard Mythic Preview (exclude Wave 3 Apex so banner stays distinct)
@@ -7048,7 +7082,7 @@
       }
       if ($('realms-header-subtitle')) {
         $('realms-header-subtitle').textContent = isNightmare
-          ? 'Lv. 28–50 Remix • Dual Boss Passives & Guaranteed Epic/Mythic Relics'
+          ? 'Lv. 28–50 Nightmare • Dual Boss Passives & Guaranteed Epic/Mythic Relics'
           : 'Explore chapters, claim Star Chests & forge your squad';
       }
     }
@@ -7084,6 +7118,7 @@
     const stWeather = st ? (isNightmare ? getNightmareWeatherByChapter(st.chapter) : getFieldWeatherByChapter(st.chapter)) : null;
     const stPowerRatio = st && squadPower >= st.recPower ? 'text-emerald-300' : 'text-amber-300';
     const stHasStory = Boolean(stUnlocked && !isNightmare && st && CampaignMap?.getStoryBeatForStage?.(st.id));
+    const stHasFinale = Boolean(stUnlocked && !isNightmare && st && st.id === '5-3' && stStars > 0 && CampaignMap?.getStoryBeatForStage?.('5-3-finale'));
     const stEnemyPreviews = st ? st.enemies.slice(0, 6).map((e) => {
       const tpl = CREATURE_MAP[e.templateId];
       const enemyStars = e.stars || 3;
@@ -7134,6 +7169,11 @@
                 ${stHasStory ? `
                   <button type="button" id="btn-replay-stage-story" data-story-stage="${st.id}" class="btn-steel px-2 py-0.5 rounded-lg text-[10px] font-extrabold text-amber-200 inline-flex items-center gap-1" title="View Stage Story Scene">
                     ${renderUiIcon('codex', 'rq-icon-xs text-amber-300')} Story
+                  </button>
+                ` : ''}
+                ${stHasFinale ? `
+                  <button type="button" id="btn-replay-stage-finale" class="btn-steel px-2 py-0.5 rounded-lg text-[10px] font-extrabold text-amber-200 inline-flex items-center gap-1" title="Replay Stage 5-3 Finale Scene">
+                    ${renderUiIcon('spark', 'rq-icon-xs text-amber-300')} Finale
                   </button>
                 ` : ''}
                 <div class="camp-inspector-stars text-base tracking-widest drop-shadow">
@@ -7257,6 +7297,12 @@
         const storyStageId = ev.currentTarget.dataset.storyStage;
         SoundFX.click();
         CampaignMap?.openStoryDialogue?.(storyStageId, { SoundFX, economy });
+      });
+
+      inspEl.querySelector('#btn-replay-stage-finale')?.addEventListener('click', () => {
+        if (!stUnlocked || stStars <= 0) return;
+        SoundFX.click();
+        CampaignMap?.openStoryDialogue?.('5-3-finale', { SoundFX, economy });
       });
 
       const elemTipBtn = inspEl.querySelector('#btn-camp-elem-tip');
@@ -7600,7 +7646,7 @@
     const status = economy.getDailyTasksStatus();
     const subtitle = $('dailies-subtitle');
     if (subtitle) {
-      subtitle.textContent = `${status.livenessPoints}/${status.livenessGoal} Liveness pts (${status.completedBaseCount}/${status.totalTasksCount} tasks) • Resets daily`;
+      subtitle.textContent = `${status.livenessPoints}/${status.livenessGoal} Activity pts (${status.completedBaseCount}/${status.totalTasksCount} tasks) • Resets daily`;
     }
 
     const claimAllBtn = $('btn-claim-all-dailies');
@@ -7612,7 +7658,7 @@
     const bonusBannerHTML = AppState.lastDailyBonusRelic
       ? `
         <div class="rounded-xl bg-amber-500/10 border border-amber-400/45 p-2.5 space-y-1.5">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs')} Grand Liveness Relic Earned!</div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 inline-flex items-center gap-1">${renderUiIcon('crown', 'rq-icon-xs')} Grand Activity Relic Earned!</div>
           ${renderRelicLootCardHTML(AppState.lastDailyBonusRelic)}
         </div>
       `
@@ -7627,7 +7673,7 @@
       <div class="liveness-card rq-well-recessed rounded-2xl p-3 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-amber-300 inline-flex items-center gap-1">${renderUiIcon('flame', 'rq-icon-xs')} Daily Liveness Chests</div>
+            <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-amber-300 inline-flex items-center gap-1">${renderUiIcon('flame', 'rq-icon-xs')} Daily Activity Chests</div>
             <div class="text-[10px] text-amber-100/70">Finish any 4 of ${status.totalTasksCount} tasks (100/${status.maxLivenessPoints} pts) — skip Summon anytime!</div>
           </div>
           <span class="rq-well-pill px-2 py-0.5 rounded-full text-amber-200 text-[11px] font-extrabold shrink-0 tabular-nums">
@@ -8255,12 +8301,8 @@
     $('btn-go-battle-from-squad').addEventListener('click', () => {
       SoundFX.playUiFight();
       if (AppState.battleSession && (AppState.battleStatus === 'RUNNING' || AppState.battleStatus === 'WAITING_INPUT')) {
-        switchTab('battle', { silent: true });
-        const bCtx = AppState.battleContext || {};
-        BgmPlayer.play(
-          bCtx.mode === 'worldboss' || Boolean(bCtx.bossLabel) ? 'boss' : 'battle',
-          { fadeSec: 0.85 }
-        );
+        switchTab('battle', { silent: true, skipBgm: true });
+        BgmPlayer.play(resolveBattleBgmTrack(), { fadeSec: 0.85 });
       } else {
         const safeStageIdx = getSafeCampaignStageIndex(AppState.selectedStageIndex, false);
         AppState.selectedStageIndex = safeStageIdx;
@@ -8542,7 +8584,7 @@
       if (exportOut) exportOut.value = '';
       const statusEl = $('save-transfer-status');
       if (statusEl) {
-        statusEl.textContent = 'Validated before overwriting local save.';
+        statusEl.textContent = 'Verified before replacing your current progress.';
         statusEl.className = 'text-[11px] text-slate-400 truncate';
       }
     };
@@ -8653,7 +8695,7 @@
         clearPendingImportConfirm();
         const statusEl = $('save-transfer-status');
         if (statusEl) {
-          statusEl.textContent = 'Validated before overwriting local save.';
+          statusEl.textContent = 'Verified before replacing your current progress.';
           statusEl.className = 'text-[11px] text-slate-400 truncate';
         }
       }

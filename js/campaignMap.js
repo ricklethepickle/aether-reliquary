@@ -589,7 +589,7 @@
     return CAMPAIGN_STORY_BEATS?.[String(stageId)] || null;
   }
 
-  function openStoryDialogue(stageId, { SoundFX, economy, onComplete } = {}) {
+  function openStoryDialogue(stageId, { SoundFX, economy, onComplete, completeLabel } = {}) {
     const story = getStoryBeatForStage(stageId);
     if (!story || !Array.isArray(story.beats) || story.beats.length === 0) {
       if (typeof onComplete === 'function') onComplete();
@@ -609,6 +609,9 @@
 
     let beatIndex = 0;
     const mapMeta = CAMPAIGN_MAP_CHAPTERS?.[story.chapter];
+    const isPostVictory = Boolean(story.postVictory);
+    const badgeLabel = story.badgeLabel || `Stage ${stageId}`;
+    const resolvedCompleteLabel = completeLabel || story.completeLabel || (typeof onComplete === 'function' ? `${renderUiIcon('swords', 'rq-icon-xs')} Enter Battle` : '✓ Close');
 
     const finish = () => {
       if (economy && typeof economy.markStoryBeatSeen === 'function') {
@@ -627,9 +630,10 @@
       }
       const isLast = beatIndex >= story.beats.length - 1;
       const tpl = CREATURE_MAP[beat.speakerId];
-      const el = ELEMENTS[tpl?.element || 'light'];
       const isBoss = beat.mood === 'boss';
       const isRight = beat.side === 'right';
+      const cueElement = beat.cueElement || tpl?.element || 'light';
+      SoundFX?.playDialogueCue?.(cueElement);
 
       overlay.classList.remove('hidden');
       overlay.innerHTML = `
@@ -638,7 +642,7 @@
         <div class="story-stage">
           <div class="story-top-bar rq-panel-basalt">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="rq-well-pill px-2 py-0.5 rounded-md text-amber-200 text-[11px] font-extrabold shrink-0">Stage ${stageId}</span>
+              <span class="rq-well-pill px-2 py-0.5 rounded-md text-amber-200 text-[11px] font-extrabold shrink-0">${badgeLabel}</span>
               <span class="font-display text-xs font-extrabold tracking-wider text-amber-100 uppercase truncate">${story.title}</span>
             </div>
             <button type="button" id="btn-story-skip" class="rq-btn-bronze px-3 py-1 rounded-lg text-xs font-extrabold shrink-0 inline-flex items-center gap-1">
@@ -668,7 +672,7 @@
             <div class="flex items-center justify-between mt-3 pt-2 border-t border-amber-500/20">
               <span class="text-[10px] font-bold text-amber-100/55">Tap to continue</span>
               <button type="button" id="btn-story-next" class="${isLast && typeof onComplete === 'function' ? 'rq-btn-forged-gold btn-cta-sheen' : isLast ? 'btn-gold' : 'rq-btn-bronze'} py-1.5 px-4 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
-                ${isLast ? (typeof onComplete === 'function' ? `${renderUiIcon('swords', 'rq-icon-xs')} Enter Battle` : '✓ Close') : 'Next →'}
+                ${isLast ? resolvedCompleteLabel : 'Next →'}
               </button>
             </div>
           </div>
@@ -677,7 +681,7 @@
 
       overlay.querySelector('#btn-story-skip')?.addEventListener('click', (ev) => {
         ev.stopPropagation();
-        if (typeof onComplete === 'function') SoundFX?.playUiFight?.();
+        if (typeof onComplete === 'function' && !isPostVictory) SoundFX?.playUiFight?.();
         else SoundFX?.playUiClose?.();
         finish();
       });
@@ -685,11 +689,10 @@
       const advance = () => {
         beatIndex += 1;
         if (beatIndex >= story.beats.length) {
-          if (typeof onComplete === 'function') SoundFX?.playUiFight?.();
+          if (typeof onComplete === 'function' && !isPostVictory) SoundFX?.playUiFight?.();
           else SoundFX?.playUiClose?.();
           finish();
         } else {
-          SoundFX?.playUiLatch?.();
           renderBeat();
         }
       };

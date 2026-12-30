@@ -424,7 +424,7 @@
         vfxArchetype: 'projectile_volley',
         multiplier: 0.95,
         target: 'single_enemy',
-        description: 'Zaps a foe for 95% ATK damage with 35% chance to inflict Shock (DoT & -5 Rage/turn).',
+        description: 'Zaps a foe for 95% ATK damage with 35% chance to inflict Shock (damage over time & -5 Rage/turn).',
         effect: { type: 'shock', chance: 0.35, duration: 2, value: 0.07 },
       },
       ultimate: {
@@ -516,7 +516,7 @@
         vfxArchetype: 'support_aura',
         multiplier: 0,
         target: 'lowest_ally',
-        description: 'Channels starlight to heal the lowest-HP ally and leave a gentle HoT.',
+        description: 'Channels starlight to heal the lowest-HP ally and leave gentle Regeneration.',
         effect: { type: 'lowest_ally_heal', value: 0.09 },
       },
       ultimate: {
@@ -608,7 +608,7 @@
         vfxArchetype: 'projectile_volley',
         multiplier: 1.0,
         target: 'single_enemy',
-        description: 'Fires a cursed orb for 100% ATK damage with a 60% Curse DoT chance.',
+        description: 'Fires a cursed orb for 100% ATK damage with a 60% Curse Burn chance.',
         effect: { type: 'burn', chance: 0.6, duration: 2, value: 0.09 },
       },
       ultimate: {
@@ -1043,7 +1043,7 @@
         energyCost: 95,
         multiplier: 2.45,
         target: 'single_enemy',
-        description: 'Executes a foe for 245% ATK (+20% DMG per debuff, max +60%), inflicts Heal Block (2t), and detonates all active DoTs!',
+        description: 'Executes a foe for 245% ATK (+20% DMG per debuff, max +60%), inflicts Heal Block (2t), and detonates all active Burn, Poison & Shock effects!',
         effect: { type: 'single_detonate_heal_block', perDebuffPct: 0.2, maxBonusPct: 0.6, detonateMult: 1.15, healBlockChance: 0.9, duration: 2 },
       },
       visual: {
@@ -2339,7 +2339,7 @@
     Object.freeze({
       id: 'summon',
       title: 'Summon 1×',
-      description: 'Perform at least 1 Conjuration summon (optional for 100 pts)',
+      description: 'Perform 1 Conjuration summon (optional for the grand daily chest)',
       icon: '✨',
       target: 1,
       points: 25,

@@ -14,6 +14,64 @@
   const MAX_ACTIVE_SFX_VOICES = 4;
   const SFX_EVICT_FADE_SEC = 0.02;
 
+  function _needsResume(ctx) {
+    return Boolean(ctx && (ctx.state === 'suspended' || ctx.state === 'interrupted'));
+  }
+
+  function _holdAudioParam(param, now, fallback = 0.0001) {
+    if (!param) return fallback;
+    try {
+      if (typeof param.cancelAndHoldAtTime === 'function') {
+        param.cancelAndHoldAtTime(now);
+        const cur = Number.isFinite(param.value) ? param.value : fallback;
+        return Math.max(0.0001, cur);
+      }
+      param.cancelScheduledValues(now);
+      const cur = Number.isFinite(param.value) ? param.value : fallback;
+      const safe = Math.max(0.0001, cur);
+      param.setValueAtTime(safe, now);
+      return safe;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function _buildEqualPowerCurve(fromVal, toVal, steps = 32) {
+    const len = Math.max(4, steps);
+    const curve = new Float32Array(len);
+    const start = Math.max(0.0001, fromVal);
+    const end = Math.max(0.0001, toVal);
+    const fadingIn = end >= start;
+    for (let i = 0; i < len; i++) {
+      const t = i / (len - 1);
+      const shape = fadingIn
+        ? Math.sin(t * Math.PI * 0.5)
+        : 1 - Math.cos(t * Math.PI * 0.5);
+      curve[i] = Math.max(0.0001, start + (end - start) * shape);
+    }
+    return curve;
+  }
+
+  function _rampGainSmooth(param, fromVal, toVal, now, durationSec) {
+    if (!param) return;
+    const dur = Math.max(0.015, Number(durationSec) || 0.05);
+    const start = Math.max(0.0001, fromVal);
+    const end = Math.max(0.0001, toVal);
+    try {
+      if (typeof param.setValueCurveAtTime === 'function' && dur >= 0.04) {
+        param.setValueCurveAtTime(_buildEqualPowerCurve(start, end, 32), now, dur);
+        param.setValueAtTime(end, now + dur + 0.002);
+        return;
+      }
+    } catch {
+      // Fallback to linear ramp if browser rejects curve scheduling
+    }
+    try {
+      param.setValueAtTime(start, now);
+      param.linearRampToValueAtTime(end, now + dur);
+    } catch {}
+  }
+
   const SFX_SAMPLE_PATHS = Object.freeze({
     click: 'assets/sfx/click.mp3',
     whoosh: 'assets/sfx/whoosh.mp3',
@@ -126,14 +184,26 @@
         return false;
       }
     },
+    _bindContextLifecycle(ctx) {
+      if (!ctx || ctx._arLifecycleBound) return;
+      ctx._arLifecycleBound = true;
+      try {
+        ctx.onstatechange = () => {
+          BgmPlayer._onContextStateChange(ctx.state);
+        };
+      } catch {}
+    },
     _ensureCtx(forceCreate = false) {
       if (!forceCreate && (!this.enabled || this.volume <= 0)) return null;
       try {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) this.ctx = new AudioCtx();
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+            this._bindContextLifecycle(this.ctx);
+          }
         }
-        if (this.ctx && this.ctx.state === 'suspended') {
+        if (_needsResume(this.ctx)) {
           this.ctx.resume().catch(() => {});
         }
         return this.ctx;
@@ -142,11 +212,10 @@
       }
     },
     unlock() {
-      if (this._unlocked && this.ctx && this.ctx.state === 'running') return;
       const ctx = this._ensureCtx(true);
       if (!ctx) return;
       this._unlocked = true;
-      if (ctx.state === 'suspended') {
+      if (_needsResume(ctx)) {
         ctx.resume().catch(() => {});
       }
       if (!this._preloaded && this._canFetchSamples()) {
@@ -362,6 +431,33 @@
           setTimeout(() => this.tone(440, 0.16, 'triangle', 0.065, 587, { priority: true, tier: 'ui', key: 'ui_fight_engage' }), 55);
         },
       });
+    },
+    playDialogueCue(element = 'light') {
+      if (!this.enabled || this.volume <= 0) return;
+      if (!this._canPlay('dialogue_cue', 70)) return;
+      const el = String(element || 'light').toLowerCase();
+      if (el === 'fire') {
+        this.tone(132, 0.12, 'triangle', 0.044, 96, { jitter: 0.03, tier: 'ui', key: 'dlg_fire' });
+        setTimeout(() => this.tone(198, 0.08, 'sine', 0.024, 156, { jitter: 0.03, tier: 'ui', key: 'dlg_fire_h' }), 24);
+      } else if (el === 'nature') {
+        this.tone(116, 0.13, 'triangle', 0.045, 102, { jitter: 0.025, tier: 'ui', key: 'dlg_nature' });
+        setTimeout(() => this.tone(174, 0.09, 'sine', 0.026, 162, { jitter: 0.025, tier: 'ui', key: 'dlg_nature_h' }), 28);
+      } else if (el === 'water') {
+        this.tone(392, 0.11, 'sine', 0.036, 494, { jitter: 0.02, tier: 'ui', key: 'dlg_water' });
+        setTimeout(() => this.tone(587, 0.11, 'sine', 0.024, 659, { jitter: 0.02, tier: 'ui', key: 'dlg_water_h' }), 34);
+      } else if (el === 'electric') {
+        this.tone(620, 0.065, 'triangle', 0.034, 880, { jitter: 0.035, tier: 'ui', key: 'dlg_elec' });
+        setTimeout(() => this.tone(1175, 0.055, 'sine', 0.024, 988, { jitter: 0.03, tier: 'ui', key: 'dlg_elec_h' }), 30);
+      } else if (el === 'shadow') {
+        this.tone(255, 0.095, 'triangle', 0.036, 162, { jitter: 0.03, tier: 'ui', key: 'dlg_shadow' });
+        setTimeout(() => this.tone(466, 0.055, 'sine', 0.022, 311, { jitter: 0.03, tier: 'ui', key: 'dlg_shadow_h' }), 24);
+      } else if (el === 'void') {
+        this.tone(86, 0.28, 'sine', 0.048, 62, { jitter: 0.01, tier: 'ui', key: 'dlg_void' });
+        setTimeout(() => this.tone(932, 0.18, 'sine', 0.026, 880, { jitter: 0.01, tier: 'ui', key: 'dlg_void_h' }), 65);
+      } else {
+        this.tone(587, 0.11, 'sine', 0.036, null, { jitter: 0.015, tier: 'ui', key: 'dlg_light' });
+        setTimeout(() => this.tone(880, 0.14, 'triangle', 0.025, null, { jitter: 0.015, tier: 'ui', key: 'dlg_light_h' }), 36);
+      }
     },
     whoosh() {
       this._playSample('whoosh', {
@@ -592,18 +688,106 @@
     _activeTrack: null,
     _activeSource: null,
     _activeTrackGain: null,
+    _fadingOutVoices: [],
     _masterGain: null,
     _duckGain: null,
     _duckTimer: 0,
     _duckFactor: 1,
     _buffers: Object.create(null),
+    _loopBounds: Object.create(null),
     _loading: Object.create(null),
     _transitionToken: 0,
+    _gestureRecoveryArmed: false,
     // HTMLAudio fallback state (file:// protocol only)
     _htmlTracks: Object.create(null),
     _htmlFadeRaf: null,
     _useWebAudio() {
       return SoundFX._canFetchSamples() && Boolean(window.AudioContext || window.webkitAudioContext);
+    },
+    _computeBgmLoopBounds(buf) {
+      if (!buf || !buf.length || !buf.sampleRate || !buf.numberOfChannels) return null;
+      const duration = buf.duration || buf.length / buf.sampleRate;
+      if (duration < 4.0) return null;
+
+      // Very conservative threshold (~0.003) so quiet intros/outros (e.g. menu.mp3) are never clipped;
+      // only trims true MP3 encoder silence/padding at the file edges.
+      const threshold = 0.003;
+      const maxLeadFrames = Math.min(buf.length - 1, Math.floor(0.25 * buf.sampleRate));
+      const maxTrailFrames = Math.min(buf.length - 1, Math.floor(0.35 * buf.sampleRate));
+      const cushionFrames = Math.floor(0.006 * buf.sampleRate);
+
+      const channels = [];
+      for (let ch = 0; ch < buf.numberOfChannels; ch++) {
+        try {
+          channels.push(buf.getChannelData(ch));
+        } catch {}
+      }
+      if (!channels.length) return null;
+
+      let firstActive = 0;
+      for (let i = 0; i < maxLeadFrames; i++) {
+        let hit = false;
+        for (let c = 0; c < channels.length; c++) {
+          if (Math.abs(channels[c][i]) >= threshold) {
+            hit = true;
+            break;
+          }
+        }
+        if (hit) {
+          firstActive = i;
+          break;
+        }
+      }
+
+      let lastActive = buf.length - 1;
+      const trailFloor = Math.max(firstActive + 1, buf.length - 1 - maxTrailFrames);
+      for (let i = buf.length - 1; i >= trailFloor; i--) {
+        let hit = false;
+        for (let c = 0; c < channels.length; c++) {
+          if (Math.abs(channels[c][i]) >= threshold) {
+            hit = true;
+            break;
+          }
+        }
+        if (hit) {
+          lastActive = i;
+          break;
+        }
+      }
+
+      const snapZeroCrossing = (targetIdx, searchDir) => {
+        const ch0 = channels[0];
+        const maxSearch = Math.min(256, Math.floor(0.006 * buf.sampleRate));
+        let best = Math.max(0, Math.min(buf.length - 1, targetIdx));
+        let minAbs = Math.abs(ch0[best]);
+        for (let step = 1; step <= maxSearch; step++) {
+          const idx = best + searchDir * step;
+          if (idx <= 0 || idx >= buf.length - 1) break;
+          const prev = ch0[idx - 1];
+          const cur = ch0[idx];
+          if ((prev <= 0 && cur >= 0) || (prev >= 0 && cur <= 0)) {
+            return idx;
+          }
+          const abs = Math.abs(cur);
+          if (abs < minAbs) {
+            minAbs = abs;
+            best = idx;
+          }
+        }
+        return best;
+      };
+
+      const startFrame = firstActive > cushionFrames
+        ? snapZeroCrossing(firstActive - cushionFrames, -1)
+        : 0;
+      const endFrame = lastActive < buf.length - 1 - cushionFrames
+        ? snapZeroCrossing(lastActive + cushionFrames, 1)
+        : buf.length - 1;
+
+      const startSec = startFrame / buf.sampleRate;
+      const endSec = endFrame / buf.sampleRate;
+      if (endSec - startSec < 4.0) return null;
+      return { start: startSec, end: endSec };
     },
     _ensureMasterGain() {
       const ctx = SoundFX._ensureCtx(true);
@@ -620,6 +804,39 @@
         this._masterGain.connect(this._duckGain);
       }
       return this._masterGain;
+    },
+    _fadeOutVoice(source, gainNode, fadeSec, ctx) {
+      if (!source || !gainNode || !ctx) return;
+      const dur = Math.max(0.05, Number(fadeSec) || 0.25);
+      const voice = { source, gainNode };
+      this._fadingOutVoices.push(voice);
+      try {
+        const now = ctx.currentTime;
+        const startVal = _holdAudioParam(gainNode.gain, now, 0.5);
+        _rampGainSmooth(gainNode.gain, startVal, 0.0001, now, dur);
+        source.onended = () => {
+          const idx = this._fadingOutVoices.indexOf(voice);
+          if (idx !== -1) this._fadingOutVoices.splice(idx, 1);
+          try { source.disconnect(); } catch {}
+          try { gainNode.disconnect(); } catch {}
+        };
+        source.stop(now + dur + 0.05);
+      } catch {
+        const idx = this._fadingOutVoices.indexOf(voice);
+        if (idx !== -1) this._fadingOutVoices.splice(idx, 1);
+      }
+    },
+    _hastenFadingVoices(maxFadeSec, ctx) {
+      if (!ctx || !this._fadingOutVoices.length) return;
+      const dur = Math.max(0.04, Number(maxFadeSec) || 0.14);
+      const now = ctx.currentTime;
+      for (const v of this._fadingOutVoices.slice()) {
+        try {
+          const startVal = _holdAudioParam(v.gainNode.gain, now, 0.05);
+          _rampGainSmooth(v.gainNode.gain, startVal, 0.0001, now, dur);
+          v.source.stop(now + dur + 0.04);
+        } catch {}
+      }
     },
     duck(factor = 0.45, holdMs = 550, releaseMs = 420) {
       if (!this._unlocked || !this.enabled || this.volume <= 0) return;
@@ -681,6 +898,9 @@
         .then((arr) => (arr ? ctx.decodeAudioData(arr.slice(0)) : null))
         .then((buf) => {
           this._buffers[trackKey] = buf || null;
+          if (buf) {
+            this._loopBounds[trackKey] = this._computeBgmLoopBounds(buf);
+          }
           delete this._loading[trackKey];
           return this._buffers[trackKey];
         })
@@ -766,14 +986,11 @@
         this._activeSource = null;
         this._activeTrackGain = null;
         this._activeTrack = null;
-        if (oldSource && oldGain && ctx) {
-          try {
-            const now = ctx.currentTime;
-            oldGain.gain.cancelScheduledValues(now);
-            oldGain.gain.setValueAtTime(Math.max(0.0001, oldGain.gain.value), now);
-            oldGain.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
-            oldSource.stop(now + fadeSec + 0.05);
-          } catch {}
+        if (ctx) {
+          this._hastenFadingVoices(Math.min(0.14, fadeSec), ctx);
+          if (oldSource && oldGain) {
+            this._fadeOutVoice(oldSource, oldGain, fadeSec, ctx);
+          }
         }
       } else {
         if (this._htmlFadeRaf) {
@@ -817,29 +1034,48 @@
           if (!ctx || !master) return;
 
           const now = ctx.currentTime;
+          const dur = Math.max(0.08, Number(fadeSec) || 0.85);
           master.gain.setTargetAtTime(this.volume * BGM_MAX_GAIN, now, 0.03);
 
           const oldSource = this._activeSource;
           const oldGain = this._activeTrackGain;
+          this._hastenFadingVoices(Math.min(0.22, dur * 0.45), ctx);
 
           try {
             const nextSource = ctx.createBufferSource();
             const nextGain = ctx.createGain();
             nextSource.buffer = buf;
             nextSource.loop = true;
+
+            const bounds = this._loopBounds[trackKey];
+            if (bounds && bounds.end > bounds.start + 1) {
+              nextSource.loopStart = bounds.start;
+              nextSource.loopEnd = bounds.end;
+            }
+
             nextGain.gain.setValueAtTime(0.0001, now);
-            nextGain.gain.linearRampToValueAtTime(1.0, now + fadeSec);
+            _rampGainSmooth(nextGain.gain, 0.0001, 1.0, now, dur);
             nextSource.connect(nextGain);
             nextGain.connect(master);
-            nextSource.start(now);
+
+            nextSource.onended = () => {
+              if (this._activeSource === nextSource) {
+                this._activeSource = null;
+                this._activeTrackGain = null;
+                this._activeTrack = null;
+              }
+              try { nextSource.disconnect(); } catch {}
+              try { nextGain.disconnect(); } catch {}
+            };
+
+            if (bounds && bounds.end > bounds.start + 1) {
+              nextSource.start(now, bounds.start);
+            } else {
+              nextSource.start(now);
+            }
 
             if (oldSource && oldGain) {
-              try {
-                oldGain.gain.cancelScheduledValues(now);
-                oldGain.gain.setValueAtTime(Math.max(0.0001, oldGain.gain.value), now);
-                oldGain.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
-                oldSource.stop(now + fadeSec + 0.06);
-              } catch {}
+              this._fadeOutVoice(oldSource, oldGain, dur, ctx);
             }
 
             this._activeTrack = trackKey;
@@ -881,9 +1117,11 @@
       const step = (now) => {
         const t = Math.min(1, (now - startTime) / durationMs);
         const liveTarget = this.enabled ? Math.max(0, Math.min(1, this.volume * BGM_MAX_GAIN)) : 0;
-        nextEl.volume = liveTarget * t;
+        const fadeIn = Math.sin(t * Math.PI * 0.5);
+        const fadeOut = Math.cos(t * Math.PI * 0.5);
+        nextEl.volume = liveTarget * fadeIn;
         if (prevEl) {
-          prevEl.volume = Math.max(0, prevStartVol * (1 - t));
+          prevEl.volume = Math.max(0, prevStartVol * fadeOut);
         }
         if (t < 1) {
           this._htmlFadeRaf = requestAnimationFrame(step);
@@ -900,21 +1138,114 @@
       };
       this._htmlFadeRaf = requestAnimationFrame(step);
     },
+    _ensurePlayingIfNeeded(fadeSec = 0.35) {
+      if (!this._unlocked || !this.enabled || this.volume <= 0 || !this.desiredTrack) return;
+      if (document.hidden) return;
+      if (this._useWebAudio()) {
+        if (!this._activeSource || this._activeTrack !== this.desiredTrack) {
+          this.play(this.desiredTrack, { fadeSec });
+        } else {
+          const master = this._ensureMasterGain();
+          const ctx = SoundFX.ctx;
+          if (master && ctx) {
+            const now = ctx.currentTime;
+            _holdAudioParam(master.gain, now, 0.0001);
+            master.gain.setTargetAtTime(this.volume * BGM_MAX_GAIN, now, 0.06);
+          }
+        }
+      } else {
+        const activeEl = this._activeTrack ? this._htmlTracks[this._activeTrack] : null;
+        if (!activeEl || activeEl.paused || this._activeTrack !== this.desiredTrack) {
+          this.play(this.desiredTrack, { fadeSec });
+        }
+      }
+    },
+    _armGestureRecovery() {
+      if (this._gestureRecoveryArmed || typeof window === 'undefined') return;
+      this._gestureRecoveryArmed = true;
+      const onGesture = () => {
+        this._gestureRecoveryArmed = false;
+        window.removeEventListener('pointerdown', onGesture, true);
+        window.removeEventListener('touchstart', onGesture, true);
+        window.removeEventListener('touchend', onGesture, true);
+        window.removeEventListener('keydown', onGesture, true);
+        this.recoverAudio({ fromGesture: true });
+      };
+      window.addEventListener('pointerdown', onGesture, true);
+      window.addEventListener('touchstart', onGesture, true);
+      window.addEventListener('touchend', onGesture, true);
+      window.addEventListener('keydown', onGesture, true);
+    },
+    _onContextStateChange(state) {
+      if (!this._unlocked) return;
+      if (state === 'interrupted' || state === 'suspended') {
+        if (!document.hidden) {
+          this._armGestureRecovery();
+        }
+      } else if (state === 'running' && !document.hidden) {
+        this._ensurePlayingIfNeeded(0.35);
+      }
+    },
+    recoverAudio({ fromGesture = false } = {}) {
+      if (!this._unlocked || document.hidden) return;
+      if (this._useWebAudio()) {
+        const ctx = SoundFX.ctx || SoundFX._ensureCtx(true);
+        if (!ctx) return;
+        if (_needsResume(ctx)) {
+          const p = ctx.resume();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (ctx.state === 'running') {
+                this._ensurePlayingIfNeeded(0.35);
+              } else if (!fromGesture) {
+                this._armGestureRecovery();
+              }
+            }).catch(() => {
+              if (!fromGesture) this._armGestureRecovery();
+            });
+          } else if (!fromGesture) {
+            this._armGestureRecovery();
+          }
+        } else if (ctx.state === 'running') {
+          this._ensurePlayingIfNeeded(0.35);
+        }
+      } else if (this.enabled && this.volume > 0) {
+        const activeEl = this._activeTrack ? this._htmlTracks[this._activeTrack] : null;
+        if (activeEl && activeEl.paused) {
+          const p = activeEl.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              if (!fromGesture) this._armGestureRecovery();
+            });
+          }
+        } else if (!activeEl && this.desiredTrack) {
+          this.play(this.desiredTrack, { fadeSec: 0.35 });
+        }
+      }
+    },
     handleVisibilityChange() {
       if (!this._unlocked) return;
       if (document.hidden) {
         if (this._useWebAudio() && SoundFX.ctx && SoundFX.ctx.state === 'running') {
-          SoundFX.ctx.suspend().catch(() => {});
+          const ctx = SoundFX.ctx;
+          const master = this._masterGain;
+          if (master) {
+            try {
+              const now = ctx.currentTime;
+              const cur = _holdAudioParam(master.gain, now, this.volume * BGM_MAX_GAIN);
+              master.gain.linearRampToValueAtTime(0.0001, now + 0.05);
+            } catch {}
+          }
+          setTimeout(() => {
+            if (document.hidden && SoundFX.ctx && SoundFX.ctx.state === 'running') {
+              SoundFX.ctx.suspend().catch(() => {});
+            }
+          }, 60);
         } else if (this._activeTrack && this._htmlTracks[this._activeTrack]) {
           try { this._htmlTracks[this._activeTrack].pause(); } catch {}
         }
       } else {
-        if (this._useWebAudio() && SoundFX.ctx && SoundFX.ctx.state === 'suspended') {
-          SoundFX.ctx.resume().catch(() => {});
-        } else if (this.enabled && this.volume > 0 && this._activeTrack && this._htmlTracks[this._activeTrack]) {
-          const p = this._htmlTracks[this._activeTrack].play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
-        }
+        this.recoverAudio({ fromGesture: false });
       }
     },
   };
@@ -932,6 +1263,8 @@
     window.addEventListener('touchstart', _unlockOnce, true);
     window.addEventListener('keydown', _unlockOnce, true);
     document.addEventListener('visibilitychange', () => BgmPlayer.handleVisibilityChange());
+    window.addEventListener('pageshow', () => BgmPlayer.recoverAudio({ fromGesture: false }));
+    window.addEventListener('focus', () => BgmPlayer.recoverAudio({ fromGesture: false }));
   }
 
   NS.SoundFX = SoundFX;
