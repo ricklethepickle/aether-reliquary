@@ -1,22 +1,26 @@
 :root {
-  /* Obsidian & Antique Brass Reliquary Palette */
-  --bg-void: #090807;
-  --bg-obsidian: #11100f;
-  --bg-surface: #181614;
-  --bg-panel: #181614;
-  --bg-card: #201d1a;
-  --bg-well: #0d0c0b;
-  --ink-outline: #080706;
-  --brass-bright: #f2cf7e;
-  --brass: #cfa152;
-  --brass-dim: #7d5f2d;
-  --brass-hairline: rgba(207, 161, 82, 0.34);
-  --brass-hairline-strong: rgba(242, 207, 126, 0.62);
-  --bevel-top: rgba(255, 241, 208, 0.10);
-  --bevel-bottom: rgba(0, 0, 0, 0.72);
-  --vignette-edge: rgba(5, 4, 3, 0.78);
-  --gold: #f2cf7e;
-  --gold-dim: #a87e35;
+  /* Ultra-Dark Warm Obsidian ("Black Velvet") & Luminous Gold Palette (v1.9.3 • v63) */
+  --bg-void: #070708;
+  --bg-obsidian: #0c0b0a;
+  --bg-surface: #121110;
+  --bg-panel: #121110;
+  --bg-card: #191716;
+  --bg-well: #090808;
+  --ink-outline: #050505;
+  --border-slate: rgba(218, 206, 188, 0.12);
+  --border-slate-strong: rgba(232, 214, 182, 0.24);
+  --gold-rim: #e6be63;
+  --gold-champagne: #faebc2;
+  --brass-bright: #f6dc97;
+  --brass: #e6be63;
+  --brass-dim: #96661d;
+  --brass-hairline: rgba(218, 206, 188, 0.14);
+  --brass-hairline-strong: rgba(230, 190, 99, 0.62);
+  --bevel-top: rgba(255, 244, 222, 0.10);
+  --bevel-bottom: rgba(0, 0, 0, 0.80);
+  --vignette-edge: rgba(5, 5, 6, 0.82);
+  --gold: #f6dc97;
+  --gold-dim: #c99235;
   /* Cool blue reserved strictly for Water element tags, Shield bars & active focus/selection */
   --focus-aether: #38bdf8;
   --aether: #38bdf8;
@@ -30,20 +34,28 @@
   --wb-hud-w: clamp(276px, 46cqw, 470px);
   --safe-l: 0px;
   --safe-r: 0px;
-  /* Forged Obsidian & Antique Bronze Material System (v1.8.0+) */
+  /* Black Velvet Obsidian & Luminous Gold Material System */
   --frame-border-w: 4px;
-  --bronze-bright: #f6d88b;
-  --bronze-mid: #b68036;
-  --bronze-deep: #6b4519;
-  --bronze-dark: #3a240c;
+  --bronze-bright: #f6dc97;
+  --bronze-mid: #e6be63;
+  --bronze-deep: #96661d;
+  --bronze-dark: #4b3310;
   --surf-shell:
-    radial-gradient(ellipse 88% 72% at 50% 18%, rgba(44, 34, 24, 0.32) 0%, transparent 66%),
-    linear-gradient(180deg, #13110f 0%, #0d0b0a 60%, #090807 100%);
+    linear-gradient(180deg, #11100e 0%, #0b0a09 58%, #070708 100%);
   --surf-panel:
-    linear-gradient(180deg, rgba(22, 18, 15, 0.86) 0%, rgba(12, 10, 9, 0.94) 100%),
-    url('../assets/ui/tex_volcanic_basalt.webp') center / 256px 256px repeat;
-  --surf-well: linear-gradient(180deg, #0b0908 0%, #14110f 100%);
-  --surf-forged-active: linear-gradient(180deg, #c8872b 0%, #8f5718 54%, #5c330d 100%);
+    linear-gradient(180deg, rgba(19, 18, 16, 0.88) 0%, rgba(11, 10, 10, 0.94) 100%);
+  --surf-panel-solid:
+    linear-gradient(180deg, rgba(19, 18, 16, 0.96) 0%, rgba(11, 10, 10, 0.98) 100%);
+  --surf-tile:
+    linear-gradient(180deg, #191716 0%, #121110 100%);
+  --surf-well: linear-gradient(180deg, #090808 0%, #0d0c0b 100%);
+  /* Tier 2: Smoked Obsidian Glass for Active Tabs & Secondary Selectors */
+  --surf-obsidian-glass-active:
+    linear-gradient(180deg, rgba(246, 220, 151, 0.16) 0%, rgba(28, 25, 22, 0.92) 38%, rgba(14, 13, 12, 0.96) 100%);
+  --surf-forged-active: var(--surf-obsidian-glass-active);
+  /* Tier 1: Luminous Forged Gold strictly for Primary Action CTAs */
+  --surf-gold-cta:
+    linear-gradient(180deg, #f6dc97 0%, #e8be63 22%, #c99235 64%, #96661d 100%);
 }
 
 button,
@@ -75,8 +87,8 @@ html, body {
   width: 100%;
   height: 100%;
   background-color: var(--bg-void);
-  background: radial-gradient(circle at 50% 18%, #211c17 0%, #0d0b0a 62%, #050404 100%);
-  color: #f3efe6;
+  background: radial-gradient(circle at 50% 18%, #141210 0%, #0a0909 60%, #060607 100%);
+  color: #f5f3ee;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   overflow: hidden;
   display: flex;
@@ -1233,16 +1245,9 @@ html, body {
 
 /* Neutral Reliquary Sanctum Backdrop for Squad / Summon / Campaign Realms Hub */
 .hub-sanctum-bg {
-  background-color: var(--bg-obsidian);
-  background-image:
-    radial-gradient(ellipse 88% 85% at 50% 50%, rgba(12, 11, 10, 0.56) 0%, rgba(8, 7, 6, 0.88) 100%),
-    url('../assets/backdrops/hub_reliquary_sanctum.webp'),
-    radial-gradient(ellipse 46% 65% at 6% 45%, rgba(207, 161, 82, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 46% 65% at 94% 45%, rgba(207, 161, 82, 0.14) 0%, transparent 70%),
-    linear-gradient(180deg, #161412 0%, #100e0c 55%, #0a0908 100%);
-  background-size: 100% 100%, cover, 100% 100%, 100% 100%, 100% 100%;
-  background-position: center center;
-  background-repeat: no-repeat;
+  position: relative;
+  z-index: 1;
+  background: transparent;
 }
 
 /* 2.5D Unboxed 6v6 Landscape Battle Arena Tiles (Left 2x3 Player vs Right 2x3 Enemy) */
@@ -3630,55 +3635,55 @@ html, body {
   border-top: 1px solid var(--brass-hairline);
 }
 
-/* Scoped Obsidian Remapping for Tailwind Cool-Slate Surfaces (preserves alpha & beats CDN utility specificity) */
-#app-shell .bg-slate-950 { background-color: #0b0a09; }
-#app-shell .bg-slate-950\/95 { background-color: rgba(11, 10, 9, 0.95); }
-#app-shell .bg-slate-950\/92 { background-color: rgba(11, 10, 9, 0.92); }
-#app-shell .bg-slate-950\/90 { background-color: rgba(11, 10, 9, 0.90); }
-#app-shell .bg-slate-950\/85 { background-color: rgba(11, 10, 9, 0.85); }
-#app-shell .bg-slate-950\/80 { background-color: rgba(13, 12, 11, 0.82); }
-#app-shell .bg-slate-950\/75 { background-color: rgba(13, 12, 11, 0.78); }
-#app-shell .bg-slate-950\/72 { background-color: rgba(13, 12, 11, 0.76); }
-#app-shell .bg-slate-950\/70 { background-color: rgba(13, 12, 11, 0.72); }
-#app-shell .bg-slate-950\/65 { background-color: rgba(13, 12, 11, 0.68); }
-#app-shell .bg-slate-950\/60 { background-color: rgba(13, 12, 11, 0.64); }
-#app-shell .bg-slate-950\/50 { background-color: rgba(13, 12, 11, 0.54); }
-#app-shell .bg-slate-950\/45 { background-color: rgba(13, 12, 11, 0.48); }
+/* Ultra-Dark Warm Obsidian ("Black Velvet") Remapping for Tailwind Slate Utilities */
+#app-shell .bg-slate-950 { background-color: #090808; }
+#app-shell .bg-slate-950\/95 { background-color: rgba(9, 8, 8, 0.95); }
+#app-shell .bg-slate-950\/92 { background-color: rgba(9, 8, 8, 0.92); }
+#app-shell .bg-slate-950\/90 { background-color: rgba(9, 8, 8, 0.90); }
+#app-shell .bg-slate-950\/85 { background-color: rgba(9, 8, 8, 0.85); }
+#app-shell .bg-slate-950\/80 { background-color: rgba(11, 10, 10, 0.82); }
+#app-shell .bg-slate-950\/75 { background-color: rgba(11, 10, 10, 0.78); }
+#app-shell .bg-slate-950\/72 { background-color: rgba(11, 10, 10, 0.75); }
+#app-shell .bg-slate-950\/70 { background-color: rgba(11, 10, 10, 0.72); }
+#app-shell .bg-slate-950\/65 { background-color: rgba(11, 10, 10, 0.68); }
+#app-shell .bg-slate-950\/60 { background-color: rgba(11, 10, 10, 0.64); }
+#app-shell .bg-slate-950\/50 { background-color: rgba(11, 10, 10, 0.54); }
+#app-shell .bg-slate-950\/45 { background-color: rgba(11, 10, 10, 0.48); }
 
-#app-shell .bg-slate-900 { background-color: #171513; }
-#app-shell .bg-slate-900\/95 { background-color: rgba(23, 21, 19, 0.95); }
-#app-shell .bg-slate-900\/90 { background-color: rgba(23, 21, 19, 0.90); }
-#app-shell .bg-slate-900\/85 { background-color: rgba(23, 21, 19, 0.86); }
-#app-shell .bg-slate-900\/80 { background-color: rgba(24, 21, 19, 0.82); }
-#app-shell .bg-slate-900\/75 { background-color: rgba(24, 21, 19, 0.78); }
-#app-shell .bg-slate-900\/70 { background-color: rgba(24, 21, 19, 0.74); }
-#app-shell .bg-slate-900\/65 { background-color: rgba(24, 21, 19, 0.68); }
-#app-shell .bg-slate-900\/60 { background-color: rgba(24, 21, 19, 0.64); }
-#app-shell .bg-slate-900\/55 { background-color: rgba(24, 21, 19, 0.58); }
-#app-shell .bg-slate-900\/50 { background-color: rgba(24, 21, 19, 0.52); }
+#app-shell .bg-slate-900 { background-color: #121110; }
+#app-shell .bg-slate-900\/95 { background-color: rgba(18, 17, 16, 0.95); }
+#app-shell .bg-slate-900\/90 { background-color: rgba(18, 17, 16, 0.90); }
+#app-shell .bg-slate-900\/85 { background-color: rgba(19, 18, 16, 0.88); }
+#app-shell .bg-slate-900\/80 { background-color: rgba(19, 18, 16, 0.82); }
+#app-shell .bg-slate-900\/75 { background-color: rgba(19, 18, 16, 0.78); }
+#app-shell .bg-slate-900\/70 { background-color: rgba(19, 18, 16, 0.74); }
+#app-shell .bg-slate-900\/65 { background-color: rgba(19, 18, 16, 0.68); }
+#app-shell .bg-slate-900\/60 { background-color: rgba(19, 18, 16, 0.64); }
+#app-shell .bg-slate-900\/55 { background-color: rgba(19, 18, 16, 0.58); }
+#app-shell .bg-slate-900\/50 { background-color: rgba(19, 18, 16, 0.52); }
 
-#app-shell .bg-slate-800 { background-color: #25211d; }
-#app-shell .bg-slate-800\/90 { background-color: rgba(37, 33, 29, 0.92); }
-#app-shell .bg-slate-800\/80 { background-color: rgba(37, 33, 29, 0.82); }
-#app-shell .bg-slate-800\/70 { background-color: rgba(37, 33, 29, 0.72); }
+#app-shell .bg-slate-800 { background-color: #191716; }
+#app-shell .bg-slate-800\/90 { background-color: rgba(25, 23, 22, 0.92); }
+#app-shell .bg-slate-800\/80 { background-color: rgba(25, 23, 22, 0.82); }
+#app-shell .bg-slate-800\/70 { background-color: rgba(25, 23, 22, 0.72); }
 
-#app-shell .border-slate-800 { border-color: rgba(145, 118, 72, 0.24); }
-#app-shell .border-slate-800\/90 { border-color: rgba(145, 118, 72, 0.24); }
-#app-shell .border-slate-800\/80 { border-color: rgba(145, 118, 72, 0.22); }
-#app-shell .border-slate-800\/70 { border-color: rgba(145, 118, 72, 0.2); }
-#app-shell .border-slate-700 { border-color: rgba(176, 143, 86, 0.34); }
-#app-shell .border-slate-700\/90 { border-color: rgba(176, 143, 86, 0.32); }
-#app-shell .border-slate-700\/80 { border-color: rgba(176, 143, 86, 0.3); }
-#app-shell .hover\:border-slate-600:hover { border-color: rgba(207, 161, 82, 0.52); }
+#app-shell .border-slate-800 { border-color: rgba(218, 206, 188, 0.11); }
+#app-shell .border-slate-800\/90 { border-color: rgba(218, 206, 188, 0.12); }
+#app-shell .border-slate-800\/80 { border-color: rgba(218, 206, 188, 0.11); }
+#app-shell .border-slate-800\/70 { border-color: rgba(218, 206, 188, 0.10); }
+#app-shell .border-slate-700 { border-color: rgba(218, 206, 188, 0.16); }
+#app-shell .border-slate-700\/90 { border-color: rgba(218, 206, 188, 0.15); }
+#app-shell .border-slate-700\/80 { border-color: rgba(218, 206, 188, 0.14); }
+#app-shell .hover\:border-slate-600:hover { border-color: rgba(232, 214, 182, 0.34); }
 
-/* Neutralize cool slate text tones subtly into warm parchment-stone neutrals */
-#app-shell .text-slate-400 { color: #a89f91; }
-#app-shell .text-slate-300 { color: #d6cfc2; }
-#app-shell .text-slate-200 { color: #ece5d8; }
-#app-shell .text-slate-100 { color: #f7f3eb; }
-#app-shell .text-slate-500 { color: #7c7468; }
+/* High-contrast ivory-platinum text scale over Black Velvet obsidian */
+#app-shell .text-slate-400 { color: #827c72; }
+#app-shell .text-slate-300 { color: #ada79c; }
+#app-shell .text-slate-200 { color: #dcd8cf; }
+#app-shell .text-slate-100 { color: #f5f3ee; }
+#app-shell .text-slate-500 { color: #5d5850; }
 #app-shell .ring-\[\#0b1022\],
-#app-shell .ring-\[\#0b1021\] { --tw-ring-color: #11100f; }
+#app-shell .ring-\[\#0b1021\] { --tw-ring-color: #0c0b0a; }
 
 /* ========================================================================
    ALIVE UI: ILLUSTRATED ANIMATED BANNERS, SHEEN SWEEPS & AMBIENT MOTION
@@ -3821,6 +3826,10 @@ html, body {
 /* Refined Pulsing Glow on Unclaimed Notification Dots & Ready Milestone Chests */
 .notif-dot-alive {
   box-shadow: 0 0 8px rgba(244, 63, 94, 0.85);
+}
+
+.notif-dot-alive:not(.absolute) {
+  position: relative;
 }
 
 .notif-dot-alive::after {
@@ -7463,13 +7472,15 @@ html, body {
 
 /* 1. Summon Monolith Altar Backdrop (WebP -> JPG via BACKDROP_MANIFEST + Procedural CSS Fallback) */
 .summon-altar-bg {
+  position: relative;
+  z-index: 2;
   background-color: var(--bg-obsidian);
   background-image:
-    radial-gradient(ellipse 86% 84% at 50% 48%, rgba(12, 10, 10, 0.36) 0%, rgba(7, 6, 6, 0.80) 100%),
+    radial-gradient(ellipse 86% 84% at 50% 48%, rgba(10, 9, 9, 0.42) 0%, rgba(7, 6, 7, 0.86) 100%),
     var(--summon-altar-bg, url('../assets/backdrops/summon_monolith_altar.webp')),
-    radial-gradient(ellipse 42% 62% at 8% 42%, rgba(207, 161, 82, 0.16) 0%, transparent 68%),
-    radial-gradient(ellipse 42% 62% at 92% 42%, rgba(168, 85, 247, 0.14) 0%, transparent 68%),
-    linear-gradient(180deg, #181415 0%, #100e0d 55%, #090807 100%);
+    radial-gradient(ellipse 42% 62% at 8% 42%, rgba(230, 190, 99, 0.14) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 62% at 92% 42%, rgba(142, 84, 232, 0.14) 0%, transparent 68%),
+    linear-gradient(180deg, #131110 0%, #0c0b0a 55%, #070708 100%);
   background-size: 100% 100%, cover, 100% 100%, 100% 100%, 100% 100%;
   background-position: center center;
   background-repeat: no-repeat;
@@ -7524,11 +7535,88 @@ html, body {
   opacity: 0.62;
 }
 
-/* 3. GPU-Composited Pure-CSS Drifting Golden-Ember Atmosphere (12 Motes, Zero Battle Arena Cost) */
+/* 3. Living Aether Atmosphere: Chapter Ambient Radial Glow + Faint Drifting Dust Motes (Behind Hub Panels) */
+#main-content {
+  isolation: isolate;
+  --chapter-glow-a: rgba(217, 78, 40, 0.22);
+  --chapter-glow-b: rgba(214, 132, 46, 0.13);
+  --aether-mote-core: #fff3d6;
+  --aether-mote-mid: rgba(242, 166, 98, 0.68);
+  --aether-mote-alt: rgba(232, 198, 128, 0.62);
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse 88% 85% at 50% 50%, rgba(10, 9, 9, 0.62) 0%, rgba(7, 7, 8, 0.90) 100%),
+    url('../assets/backdrops/hub_reliquary_sanctum.webp'),
+    linear-gradient(180deg, #121110 0%, #0c0b0a 58%, #070708 100%);
+  background-size: 100% 100%, cover, 100% 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+#main-content[data-chapter="1"] {
+  --chapter-glow-a: rgba(217, 78, 40, 0.22);
+  --chapter-glow-b: rgba(214, 132, 46, 0.13);
+  --aether-mote-core: #ffefd2;
+  --aether-mote-mid: rgba(240, 152, 86, 0.68);
+  --aether-mote-alt: rgba(236, 194, 114, 0.60);
+}
+
+#main-content[data-chapter="2"] {
+  --chapter-glow-a: rgba(20, 156, 188, 0.22);
+  --chapter-glow-b: rgba(46, 102, 206, 0.14);
+  --aether-mote-core: #e0fbff;
+  --aether-mote-mid: rgba(96, 206, 232, 0.68);
+  --aether-mote-alt: rgba(124, 168, 246, 0.60);
+}
+
+#main-content[data-chapter="3"] {
+  --chapter-glow-a: rgba(24, 162, 120, 0.21);
+  --chapter-glow-b: rgba(38, 178, 198, 0.13);
+  --aether-mote-core: #dffef4;
+  --aether-mote-mid: rgba(92, 222, 180, 0.66);
+  --aether-mote-alt: rgba(108, 212, 226, 0.60);
+}
+
+#main-content[data-chapter="4"] {
+  --chapter-glow-a: rgba(146, 84, 232, 0.23);
+  --chapter-glow-b: rgba(92, 68, 190, 0.14);
+  --aether-mote-core: #f3e8ff;
+  --aether-mote-mid: rgba(188, 140, 248, 0.68);
+  --aether-mote-alt: rgba(148, 134, 242, 0.60);
+}
+
+#main-content[data-chapter="5"] {
+  --chapter-glow-a: rgba(108, 136, 228, 0.22);
+  --chapter-glow-b: rgba(236, 204, 130, 0.14);
+  --aether-mote-core: #f6f2ff;
+  --aether-mote-mid: rgba(176, 194, 248, 0.66);
+  --aether-mote-alt: rgba(246, 220, 151, 0.64);
+}
+
+#main-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 58% at 24% 26%, var(--chapter-glow-a) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 56% at 82% 76%, var(--chapter-glow-b) 0%, transparent 72%);
+  transition: opacity 0.35s ease;
+}
+
+#app-shell.is-battle-fullscreen #main-content::before {
+  display: none;
+}
+
+#view-battle {
+  z-index: 2;
+}
+
 .hub-ember-layer {
   position: absolute;
   inset: 0;
-  z-index: 12;
+  z-index: 0;
   pointer-events: none;
   overflow: hidden;
   contain: strict;
@@ -7541,14 +7629,14 @@ html, body {
   width: var(--esize, 2.5px);
   height: var(--esize, 2.5px);
   border-radius: 999px;
-  background: radial-gradient(circle, #fef3c7 0%, #f2cf7e 52%, rgba(249, 115, 22, 0) 100%);
+  background: radial-gradient(circle, var(--aether-mote-core) 0%, var(--aether-mote-mid) 54%, transparent 100%);
   opacity: 0;
   will-change: transform, opacity;
-  animation: rqEmberRise var(--ed, 13s) linear var(--edelay, 0s) infinite;
+  animation: rqEmberRise calc(var(--ed, 13s) * 1.45) linear var(--edelay, 0s) infinite;
 }
 
 .rq-ember-mote:nth-child(3n) {
-  background: radial-gradient(circle, #fde68a 0%, #fb923c 55%, rgba(234, 88, 12, 0) 100%);
+  background: radial-gradient(circle, var(--aether-mote-core) 0%, var(--aether-mote-alt) 56%, transparent 100%);
 }
 
 @keyframes rqEmberRise {
@@ -7556,15 +7644,15 @@ html, body {
     opacity: 0;
     transform: translate3d(0, 0, 0) scale(0.75);
   }
-  14% {
-    opacity: 0.56;
+  16% {
+    opacity: 0.34;
   }
   58% {
-    opacity: 0.42;
+    opacity: 0.24;
     transform: translate3d(var(--edrift, 12px), -54cqh, 0) scale(1);
   }
   88% {
-    opacity: 0.18;
+    opacity: 0.11;
   }
   100% {
     opacity: 0;
@@ -7572,7 +7660,7 @@ html, body {
   }
 }
 
-/* Automatically hide & pause embers during full-screen combat or reduced motion */
+/* Automatically hide & pause motes during full-screen combat or reduced motion */
 #app-shell.is-battle-fullscreen #hub-ember-layer,
 #app-shell.is-battle-fullscreen .rq-ember-mote {
   display: none;
@@ -9337,17 +9425,17 @@ html, body {
   background:
     url('../assets/ui/btn_gold_wings.svg') left 8px center / 13px 74% no-repeat,
     url('../assets/ui/btn_gold_wings.svg') right 8px center / 13px 74% no-repeat,
-    linear-gradient(180deg, rgba(255, 250, 228, 0.36) 0%, rgba(255, 236, 179, 0.08) 44%, transparent 46%) no-repeat,
-    linear-gradient(180deg, #e7b554 0%, #c18026 54%, #874e12 100%) no-repeat;
-  border: 1px solid rgba(255, 238, 184, 0.88);
-  color: #1c1104;
-  text-shadow: 0 1px 0 rgba(255, 244, 206, 0.45);
+    linear-gradient(180deg, rgba(255, 252, 232, 0.36) 0%, rgba(255, 240, 188, 0.08) 40%, transparent 44%) no-repeat,
+    var(--surf-gold-cta) no-repeat;
+  border: 1px solid #f6dc97;
+  color: #120e07;
+  text-shadow: 0 1px 0 rgba(255, 248, 220, 0.48);
   box-shadow:
-    inset 0 0 0 2px rgba(98, 54, 12, 0.42),
-    inset 0 1px 0 rgba(255, 251, 232, 0.68),
-    inset 0 -2px 0 rgba(88, 46, 8, 0.78),
+    inset 0 1px 0 rgba(255, 250, 224, 0.88),
+    inset 0 -1px 0 rgba(112, 72, 16, 0.65),
     0 2px 0 var(--ink-outline),
-    0 6px 16px rgba(180, 108, 22, 0.38);
+    0 0 14px rgba(232, 190, 99, 0.24),
+    0 5px 16px rgba(0, 0, 0, 0.55);
   padding-left: 28px;
   padding-right: 28px;
   transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
@@ -9355,20 +9443,19 @@ html, body {
 
 .btn-gold.rq-btn-forged-gold:hover:not(:disabled),
 .rq-btn-forged-gold:hover:not(:disabled) {
-  filter: brightness(1.08);
+  filter: brightness(1.07);
   box-shadow:
-    inset 0 0 0 2px rgba(120, 68, 14, 0.48),
-    inset 0 1px 0 rgba(255, 251, 232, 0.78),
-    inset 0 -2px 0 rgba(88, 46, 8, 0.78),
+    inset 0 1px 0 rgba(255, 252, 232, 0.92),
+    inset 0 -1px 0 rgba(112, 72, 16, 0.65),
     0 2px 0 var(--ink-outline),
-    0 0 18px rgba(245, 176, 56, 0.48);
+    0 0 20px rgba(246, 220, 151, 0.46);
 }
 
 .btn-gold.rq-btn-forged-gold:active:not(:disabled),
 .rq-btn-forged-gold:active:not(:disabled) {
   transform: translateY(1px);
   box-shadow:
-    inset 0 2px 6px rgba(72, 36, 4, 0.65),
+    inset 0 2px 6px rgba(96, 62, 12, 0.58),
     0 1px 0 var(--ink-outline);
 }
 
@@ -9426,31 +9513,32 @@ html, body {
 
 .btn-gold {
   background:
-    linear-gradient(180deg, rgba(255, 250, 228, 0.34) 0%, rgba(255, 236, 179, 0.08) 44%, transparent 46%),
-    linear-gradient(180deg, #e8b85a 0%, #c48429 54%, #895013 100%);
-  border: 1px solid rgba(255, 238, 184, 0.84);
-  color: #1c1104;
-  text-shadow: 0 1px 0 rgba(255, 244, 206, 0.42);
+    linear-gradient(180deg, rgba(255, 252, 232, 0.34) 0%, rgba(255, 240, 188, 0.08) 40%, transparent 44%),
+    var(--surf-gold-cta);
+  border: 1px solid #f6dc97;
+  color: #120e07;
+  text-shadow: 0 1px 0 rgba(255, 248, 220, 0.46);
   box-shadow:
-    inset 0 1px 0 rgba(255, 251, 232, 0.62),
-    inset 0 -2px 0 rgba(88, 46, 8, 0.74),
+    inset 0 1px 0 rgba(255, 250, 224, 0.88),
+    inset 0 -1px 0 rgba(112, 72, 16, 0.62),
     0 2px 0 var(--ink-outline),
-    0 5px 14px rgba(180, 108, 22, 0.34);
+    0 0 14px rgba(232, 190, 99, 0.24),
+    0 4px 14px rgba(0, 0, 0, 0.5);
 }
 
 .btn-gold:hover:not(:disabled) {
-  filter: brightness(1.08);
+  filter: brightness(1.07);
   box-shadow:
-    inset 0 1px 0 rgba(255, 251, 232, 0.75),
-    inset 0 -2px 0 rgba(88, 46, 8, 0.74),
+    inset 0 1px 0 rgba(255, 252, 232, 0.92),
+    inset 0 -1px 0 rgba(112, 72, 16, 0.62),
     0 2px 0 var(--ink-outline),
-    0 0 16px rgba(245, 176, 56, 0.44);
+    0 0 18px rgba(246, 220, 151, 0.44);
 }
 
 .btn-gold:active:not(:disabled) {
   transform: translateY(1px);
   box-shadow:
-    inset 0 2px 6px rgba(72, 36, 4, 0.65),
+    inset 0 2px 6px rgba(96, 62, 12, 0.56),
     0 1px 0 var(--ink-outline);
 }
 
@@ -13238,6 +13326,977 @@ html, body {
     padding-top: 6px;
     padding-bottom: 6px;
     font-size: 11px;
+  }
+}
+
+/* ============================================================================
+   v1.9.3 (CACHE v63): BLACK VELVET ULTRA-DARK WARM OBSIDIAN, 2-TIER GOLD
+   HIERARCHY, FEATHERED PORTRAIT SPOTLIGHTS & FULL-SYSTEM HARMONIZATION
+   Preserves matte-black mobile safe-area letterboxing & Relic Forge 0px lock.
+   ============================================================================ */
+
+/* 1. Black Velvet Obsidian Shell, Frames, Panels & Recessed Wells */
+.rq-frame-bronze {
+  border-color: var(--border-slate-strong);
+  box-shadow:
+    inset 0 0 0 var(--frame-border-w) rgba(14, 13, 12, 0.9),
+    inset 0 0 0 calc(var(--frame-border-w) + 1px) rgba(218, 206, 188, 0.10),
+    inset 0 1px 0 var(--bevel-top),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.88),
+    0 2px 0 var(--ink-outline),
+    0 14px 32px rgba(0, 0, 0, 0.76);
+}
+
+.rq-panel-basalt,
+.rpg-panel,
+.rpg-panel-aether {
+  background: var(--surf-panel);
+  border-color: var(--border-slate);
+  box-shadow:
+    inset 0 1px 0 var(--bevel-top),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.78),
+    0 2px 0 var(--ink-outline),
+    0 14px 30px rgba(0, 0, 0, 0.72);
+}
+
+.rq-modal-shell {
+  background: var(--surf-panel-solid);
+  border: 1px solid var(--border-slate-strong);
+  box-shadow:
+    inset 0 0 0 calc(var(--frame-border-w) - 1px) rgba(14, 13, 12, 0.86),
+    inset 0 1px 0 rgba(255, 244, 222, 0.12),
+    inset 0 -2px 10px rgba(0, 0, 0, 0.86),
+    0 3px 0 var(--ink-outline),
+    0 22px 48px rgba(0, 0, 0, 0.88);
+}
+
+.rq-well-recessed,
+.rq-realms-switcher,
+.rq-well-pill,
+.checkin-card.rq-well-recessed,
+.codex-section-panel.rq-well-recessed,
+.weekly-anomaly-detail.rq-well-recessed {
+  background: var(--surf-well);
+  border-color: rgba(218, 206, 188, 0.11);
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.88),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 1px 0 rgba(255, 244, 222, 0.05);
+}
+
+.codex-section-panel.is-unlocked,
+.codex-section-panel.is-apex {
+  border-color: rgba(230, 190, 99, 0.42);
+}
+
+.rq-bar-obsidian {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 222, 0.05) 0%, transparent 44%, rgba(0, 0, 0, 0.48) 100%),
+    linear-gradient(90deg, rgba(18, 17, 16, 0.92) 0%, rgba(12, 11, 10, 0.95) 50%, rgba(18, 17, 16, 0.92) 100%);
+  border-bottom: 1px solid var(--border-slate);
+  box-shadow:
+    inset 0 1px 0 var(--bevel-top),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.8),
+    0 4px 16px rgba(0, 0, 0, 0.56);
+}
+
+.rpg-top-header {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 222, 0.06) 0%, transparent 42%, rgba(0, 0, 0, 0.5) 100%),
+    linear-gradient(90deg, #0f0e0d 0%, #141312 50%, #0f0e0d 100%);
+  border-bottom: 1px solid var(--border-slate-strong);
+  box-shadow:
+    inset 0 1px 0 var(--bevel-top),
+    inset 0 -1px 0 rgba(230, 190, 99, 0.14),
+    0 6px 24px rgba(0, 0, 0, 0.78);
+}
+
+#nav-rail {
+  background:
+    linear-gradient(180deg, rgba(230, 190, 99, 0.05) 0%, transparent 18%, transparent 84%, rgba(218, 206, 188, 0.03) 100%),
+    linear-gradient(90deg, #0a0909 0%, #121110 54%, #0e0d0c 88%, #0a0909 100%);
+  border-right: 1px solid var(--border-slate-strong);
+  box-shadow:
+    inset -1px 0 0 rgba(255, 244, 222, 0.06),
+    inset 1px 0 0 rgba(0, 0, 0, 0.8),
+    8px 0 28px rgba(0, 0, 0, 0.8);
+}
+
+@media (pointer: coarse), (max-height: 560px), (max-width: 1024px) {
+  #nav-rail {
+    border-left-color: rgba(218, 206, 188, 0.12);
+    border-right-color: var(--border-slate-strong);
+  }
+}
+
+.nav-brand-crest {
+  background: radial-gradient(circle at 50% 42%, rgba(230, 190, 99, 0.16) 0%, rgba(11, 10, 10, 0.94) 74%);
+  border-color: rgba(230, 190, 99, 0.42);
+}
+
+.nav-brand-crest-fallback {
+  background: #121110;
+}
+
+.rq-power-plaque {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 222, 0.07) 0%, transparent 45%),
+    var(--surf-tile);
+  border-color: rgba(230, 190, 99, 0.46);
+  color: var(--gold-champagne);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 222, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.84),
+    0 1px 0 var(--ink-outline);
+}
+
+.rpg-currency-socket {
+  background: linear-gradient(180deg, #080707 0%, #11100f 100%);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.94),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 244, 222, 0.06);
+}
+
+#hub-next-goal-bar {
+  background:
+    linear-gradient(90deg, rgba(24, 22, 20, 0.88) 0%, rgba(14, 13, 12, 0.92) 52%, rgba(22, 20, 19, 0.88) 100%);
+  border-bottom: 1px solid var(--border-slate);
+  box-shadow:
+    inset 0 1px 0 var(--bevel-top),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.84),
+    0 4px 12px rgba(0, 0, 0, 0.52);
+}
+
+.hub-goal-kicker {
+  background: linear-gradient(180deg, rgba(28, 25, 22, 0.92) 0%, rgba(15, 14, 13, 0.96) 100%);
+  border-color: rgba(230, 190, 99, 0.54);
+  color: var(--gold-champagne);
+}
+
+.hub-goal-dismiss {
+  background: var(--surf-tile);
+  border-color: var(--border-slate);
+  color: #ada79c;
+}
+
+.hub-goal-dismiss:hover {
+  border-color: rgba(230, 190, 99, 0.62);
+  color: var(--gold-champagne);
+}
+
+/* 2. Polished Obsidian Secondary Buttons, Inputs, Inactive Tabs & Uniform Element Pills */
+.rq-btn-bronze,
+.btn-steel {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 222, 0.08) 0%, transparent 48%),
+    var(--surf-tile);
+  border: 1px solid var(--border-slate-strong);
+  color: #dcd8cf;
+  box-shadow:
+    inset 0 1px 0 var(--bevel-top),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.84),
+    0 2px 0 var(--ink-outline),
+    0 4px 10px rgba(0, 0, 0, 0.48);
+}
+
+.rq-btn-bronze:hover:not(:disabled),
+.btn-steel:hover:not(:disabled) {
+  border-color: rgba(230, 190, 99, 0.66);
+  color: var(--gold-champagne);
+  background:
+    linear-gradient(180deg, rgba(246, 220, 151, 0.09) 0%, transparent 48%),
+    linear-gradient(180deg, #23201e 0%, #161413 100%);
+}
+
+.rq-btn-disabled {
+  background: linear-gradient(180deg, #141312 0%, #0e0d0c 100%);
+  border-color: rgba(218, 206, 188, 0.10);
+  color: rgba(173, 167, 156, 0.46);
+}
+
+.rq-input-obsidian {
+  background: var(--surf-well);
+  border-color: var(--border-slate-strong);
+  color: #f5f3ee;
+}
+
+.rq-input-obsidian::placeholder {
+  color: rgba(130, 124, 114, 0.68);
+}
+
+.rq-input-obsidian:focus {
+  border-color: var(--gold-rim);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(230, 190, 99, 0.36);
+}
+
+#nav-rail .nav-btn {
+  border: 1px solid rgba(218, 206, 188, 0.12);
+  background:
+    linear-gradient(168deg, rgba(255, 244, 222, 0.06) 0%, transparent 46%),
+    var(--surf-tile);
+  color: #9e988d;
+  box-shadow:
+    inset 0 1px 0 var(--bevel-top),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.84),
+    0 2px 0 var(--ink-outline),
+    0 4px 10px rgba(0, 0, 0, 0.54);
+}
+
+#nav-rail .nav-btn:hover:not(.is-active-tab) {
+  border-color: rgba(230, 190, 99, 0.48);
+  color: #f5f3ee;
+  background:
+    linear-gradient(168deg, rgba(246, 220, 151, 0.09) 0%, transparent 48%),
+    linear-gradient(180deg, #23201e 0%, #161413 100%);
+}
+
+.rq-tab-forged {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 222, 0.06) 0%, transparent 46%),
+    var(--surf-tile);
+  border: 1px solid rgba(218, 206, 188, 0.12);
+  color: #ada79c;
+  box-shadow:
+    inset 0 1px 0 var(--bevel-top),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.74),
+    0 1px 0 var(--ink-outline);
+}
+
+.rq-tab-forged:hover:not(.is-active):not(:disabled) {
+  border-color: rgba(230, 190, 99, 0.48);
+  color: #f5f3ee;
+  background:
+    linear-gradient(180deg, rgba(246, 220, 151, 0.08) 0%, transparent 48%),
+    linear-gradient(180deg, #23201e 0%, #161413 100%);
+}
+
+#realms-top-bar .realms-sub-btn.rq-tab-forged {
+  border-color: rgba(218, 206, 188, 0.11);
+}
+
+.preset-pill-wrap.is-preset-inactive,
+.camp-inspector-footer .preset-pill-wrap,
+.wb-inspector-footer .preset-pill-wrap,
+.arena-presets-well .preset-pill-wrap {
+  background: var(--surf-tile);
+  border-color: rgba(218, 206, 188, 0.14);
+  box-shadow: inset 0 1px 0 var(--bevel-top), 0 1px 0 var(--ink-outline);
+}
+
+.preset-pill-wrap.is-preset-inactive:hover {
+  border-color: rgba(230, 190, 99, 0.54);
+}
+
+/* Uniform Black Velvet Element Filter Pills (All, Fire, Water, Nature, Electric, Light, Shadow, Pacts) */
+.roster-filter-btn,
+.roster-filter-btn[data-element="pacts"] {
+  border: 1px solid var(--border-slate);
+  border-top-color: rgba(255, 244, 222, 0.16);
+  background: var(--surf-tile);
+  color: #ada79c;
+  box-shadow:
+    inset 0 1px 0 var(--bevel-top),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.82),
+    0 1.5px 0 var(--ink-outline);
+}
+
+.roster-filter-btn:hover:not(.is-active) {
+  color: #f5f3ee;
+  border-color: var(--med-accent, var(--gold-rim));
+  background: linear-gradient(180deg, #221f1d 0%, #151312 100%);
+}
+
+.roster-filter-btn.is-active {
+  color: var(--gold-champagne);
+  border-color: var(--med-accent, var(--gold-rim));
+  background:
+    linear-gradient(180deg, rgba(246, 220, 151, 0.14) 0%, rgba(28, 25, 22, 0.92) 40%, rgba(14, 13, 12, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 222, 0.28),
+    inset 0 0 12px var(--med-bg-active, rgba(230, 190, 99, 0.16)),
+    0 0 10px var(--med-glow, rgba(230, 190, 99, 0.24)),
+    0 1.5px 0 var(--ink-outline);
+}
+
+.roster-filter-btn[data-element="fire"].is-active,
+.roster-filter-btn[data-element="water"].is-active,
+.roster-filter-btn[data-element="nature"].is-active,
+.roster-filter-btn[data-element="electric"].is-active,
+.roster-filter-btn[data-element="light"].is-active,
+.roster-filter-btn[data-element="shadow"].is-active {
+  color: var(--med-accent);
+}
+
+/* 3. Tier 2 Gold Hierarchy: Smoked Obsidian Glass + Sharp 1px Luminous Gold Rim (#e6be63) */
+#nav-rail .nav-btn.is-active-tab,
+#nav-rail .nav-btn[data-tab="campaign"].is-active-tab,
+#nav-rail .nav-btn[data-tab="squad"].is-active-tab,
+#nav-rail .nav-btn[data-tab="summon"].is-active-tab,
+#nav-rail .nav-btn[data-tab="battle"].is-active-tab {
+  --tab-accent: #e6be63;
+  --tab-glow: rgba(230, 190, 99, 0.28);
+  background: var(--surf-obsidian-glass-active);
+  border: 1px solid var(--gold-rim);
+  color: var(--gold-champagne);
+  text-shadow: 0 1px 2px rgba(5, 5, 6, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 222, 0.36),
+    inset 0 0 14px rgba(230, 190, 99, 0.16),
+    0 2px 0 var(--ink-outline),
+    0 0 14px rgba(230, 190, 99, 0.24);
+}
+
+#nav-rail .nav-btn.is-active-tab::after {
+  background: linear-gradient(135deg, #25221f 0%, #151413 100%);
+  border-top: 1px solid var(--gold-rim);
+  border-right: 1px solid var(--gold-rim);
+  box-shadow: 2px -1px 8px rgba(230, 190, 99, 0.36);
+}
+
+.rq-tab-forged.is-active,
+#realms-top-bar .realms-sub-btn.rq-tab-forged.is-active {
+  background: var(--surf-obsidian-glass-active);
+  border: 1px solid var(--gold-rim);
+  color: var(--gold-champagne);
+  text-shadow: 0 1px 2px rgba(5, 5, 6, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 222, 0.36),
+    inset 0 0 14px rgba(230, 190, 99, 0.16),
+    0 1px 0 var(--ink-outline),
+    0 0 12px rgba(230, 190, 99, 0.22);
+}
+
+.rq-tab-forged.is-active.is-nightmare,
+#realms-top-bar .realms-sub-btn[data-realms-sub="worldboss"].is-active {
+  background:
+    linear-gradient(180deg, rgba(251, 113, 133, 0.18) 0%, rgba(42, 17, 22, 0.92) 42%, rgba(20, 10, 13, 0.96) 100%);
+  border: 1px solid #fb7185;
+  color: #ffe4e6;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 230, 0.32),
+    inset 0 0 14px rgba(244, 63, 94, 0.18),
+    0 1px 0 var(--ink-outline),
+    0 0 12px rgba(244, 63, 94, 0.26);
+}
+
+.preset-pill-wrap.is-preset-active,
+#squad-presets-host .preset-pill-wrap.is-preset-active,
+.camp-inspector-footer .preset-pill-wrap.is-preset-active,
+.wb-inspector-footer .preset-pill-wrap.is-preset-active,
+.arena-presets-well .preset-pill-wrap.is-preset-active {
+  background: var(--surf-obsidian-glass-active);
+  border: 1px solid var(--gold-rim);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 222, 0.36),
+    inset 0 0 12px rgba(230, 190, 99, 0.16),
+    0 1px 0 var(--ink-outline),
+    0 0 12px rgba(230, 190, 99, 0.22);
+}
+
+.preset-pill-wrap.is-preset-active .btn-preset-apply {
+  color: var(--gold-champagne);
+  text-shadow: 0 1px 2px rgba(5, 5, 6, 0.88);
+}
+
+.camp-idle-pill {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  backdrop-filter: none;
+  background: linear-gradient(180deg, rgba(23, 21, 20, 0.94) 0%, rgba(12, 11, 10, 0.96) 100%);
+  border: 1px solid var(--border-slate-strong);
+  box-shadow:
+    inset 0 1px 0 var(--bevel-top),
+    0 2px 0 var(--ink-outline),
+    0 6px 14px rgba(0, 0, 0, 0.65);
+}
+
+.camp-idle-dot {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.camp-idle-pill.is-ready {
+  background: var(--surf-obsidian-glass-active);
+  border: 1px solid var(--gold-rim);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 222, 0.36),
+    inset 0 0 14px rgba(230, 190, 99, 0.16),
+    0 2px 0 var(--ink-outline),
+    0 0 14px rgba(230, 190, 99, 0.26);
+}
+
+.camp-idle-pill.is-ready:hover {
+  border-color: #f6dc97;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 220, 0.46),
+    inset 0 0 16px rgba(230, 190, 99, 0.22),
+    0 2px 0 var(--ink-outline),
+    0 0 18px rgba(246, 220, 151, 0.34);
+}
+
+.forge-set-card.is-selected,
+.forge-option-btn.is-active,
+.wl-chip-btn.wl-chip-mythic.is-selected,
+.apex-rotation-tile.is-featured,
+.spire-floor-card.is-current,
+.codex-pact-card.is-active,
+.daily-task-card.is-claimable,
+.checkin-tile.is-ready,
+.summon-milestone-tile.is-claimable,
+.liveness-chest-tile.is-claimable,
+.wb-milestone-card.is-claimable,
+.arena-daily-chest-btn.is-ready,
+.rq-flip-card-face.is-chosen {
+  background: var(--surf-obsidian-glass-active);
+  border-color: var(--gold-rim);
+  color: var(--gold-champagne);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 222, 0.36),
+    inset 0 0 14px rgba(230, 190, 99, 0.16),
+    0 0 14px rgba(230, 190, 99, 0.22);
+}
+
+/* 4. Feathered Portrait Spotlights (Eliminate Harsh Black Cutout Boxes on Summon, Squad, Enemy & Codex) */
+.rq-portrait-stage {
+  --rq-spot-soft: rgba(242, 208, 134, 0.16);
+}
+.rq-portrait-stage[data-element="fire"] { --rq-spot-soft: rgba(249, 115, 22, 0.22); }
+.rq-portrait-stage[data-element="water"] { --rq-spot-soft: rgba(56, 189, 248, 0.20); }
+.rq-portrait-stage[data-element="nature"] { --rq-spot-soft: rgba(34, 197, 94, 0.20); }
+.rq-portrait-stage[data-element="electric"] { --rq-spot-soft: rgba(250, 204, 21, 0.20); }
+.rq-portrait-stage[data-element="light"] { --rq-spot-soft: rgba(246, 220, 151, 0.24); }
+.rq-portrait-stage[data-element="shadow"] { --rq-spot-soft: rgba(168, 85, 247, 0.22); }
+
+/* Summon Featured Mythics: Translucent Smoked Obsidian Card + Seamless Feathered Gold Spotlight */
+#summon-featured-preview .summon-featured-card {
+  background: linear-gradient(180deg, rgba(22, 20, 18, 0.80) 0%, rgba(13, 12, 11, 0.84) 100%);
+  border: 1px solid rgba(232, 214, 182, 0.24);
+  box-shadow:
+    inset 0 1px 0 var(--bevel-top),
+    0 2px 0 var(--ink-outline),
+    0 8px 18px rgba(0, 0, 0, 0.56);
+}
+
+#summon-featured-preview .summon-featured-card:hover {
+  border-color: rgba(230, 190, 99, 0.62);
+}
+
+#summon-featured-preview .summon-featured-sprite,
+#summon-featured-preview .summon-featured-sprite.rq-portrait-stage {
+  background: radial-gradient(circle at 50% 48%, rgba(242, 208, 134, 0.16) 0%, transparent 70%);
+  border: none;
+  box-shadow: none;
+}
+
+#summon-featured-preview .summon-featured-sprite::before,
+#summon-featured-preview .summon-featured-sprite::after {
+  display: none;
+}
+
+/* Squad Roster Cards, Enemy Formation Tiles & Codex Cards: Dissolve Inner Black Box into Feathered Spotlight */
+#squad-roster-grid .roster-card .rq-portrait-stage,
+#squad-roster-grid .roster-card .roster-card-portrait,
+.camp-enemy-tile .camp-enemy-avatar,
+.codex-guardian-card .codex-guardian-portrait,
+.codex-pact-card .codex-pact-portrait,
+.apex-rotation-tile .apex-rotation-thumb {
+  background: radial-gradient(circle at 50% 48%, var(--rq-spot-soft, rgba(242, 208, 134, 0.15)) 0%, transparent 70%);
+  border: none;
+  box-shadow: none;
+}
+
+#squad-roster-grid .roster-card .rq-portrait-stage::before,
+#squad-roster-grid .roster-card .rq-portrait-stage::after,
+.camp-enemy-tile .camp-enemy-avatar::before,
+.camp-enemy-tile .camp-enemy-avatar::after,
+.codex-guardian-card .codex-guardian-portrait::before,
+.codex-guardian-card .codex-guardian-portrait::after,
+.codex-pact-card .codex-pact-portrait::before,
+.codex-pact-card .codex-pact-portrait::after,
+.apex-rotation-tile .apex-rotation-thumb::before,
+.apex-rotation-tile .apex-rotation-thumb::after {
+  display: none;
+}
+
+/* Jewel-like Rarity Rim Highlights on Ultra-Dark Squad Roster Cards */
+#squad-roster-grid .roster-card[data-rarity="mythic"] {
+  border-color: rgba(230, 190, 99, 0.36);
+}
+#squad-roster-grid .roster-card[data-rarity="epic"] {
+  border-color: rgba(192, 132, 252, 0.28);
+}
+#squad-roster-grid .roster-card[data-rarity="rare"] {
+  border-color: rgba(218, 206, 188, 0.16);
+}
+#squad-roster-grid .roster-card.is-inspected {
+  border-color: #38bdf8;
+  background: linear-gradient(180deg, #1e1c1b 0%, #131211 100%);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.44), 0 0 14px rgba(56, 189, 248, 0.18), 0 2px 0 var(--ink-outline);
+}
+
+.sanctuary-portrait-box {
+  background:
+    radial-gradient(circle at 50% 44%, var(--rq-spot-soft, rgba(242, 208, 134, 0.18)) 0%, rgba(16, 15, 14, 0.88) 64%, #0b0a09 100%);
+  border-color: rgba(230, 190, 99, 0.42);
+}
+
+/* 5. Full-System Black Velvet Harmonization (Realms, Spire, World Boss, Arena, Forge, Summon, Codex, Battle) */
+.camp-map-viewport.rq-frame-bronze {
+  border-color: var(--border-slate-strong);
+}
+
+.camp-map-vignette {
+  background:
+    linear-gradient(180deg, rgba(7, 7, 8, 0.78) 0%, rgba(7, 7, 8, 0.14) 26%, rgba(7, 7, 8, 0.18) 70%, rgba(7, 7, 8, 0.88) 100%),
+    radial-gradient(ellipse 85% 75% at 50% 50%, transparent 40%, rgba(6, 6, 7, 0.64) 100%);
+}
+
+.camp-node-plate,
+.camp-map-chest-dock {
+  background: linear-gradient(180deg, rgba(20, 19, 17, 0.94) 0%, rgba(11, 10, 10, 0.97) 100%);
+  border-color: var(--border-slate-strong);
+}
+
+.camp-map-node.is-locked .camp-node-medallion {
+  border-color: rgba(218, 206, 188, 0.24);
+  background: linear-gradient(180deg, #1b1918 0%, #0e0d0c 100%);
+}
+
+.camp-chest-progress,
+.summon-pity-track,
+.wb-milestone-track,
+.spire-hp-track,
+.arena-tier-track,
+.battle-telemetry-track,
+.wb-hp-track,
+.wb-rage-track,
+.battle-bar-track {
+  background: #080707;
+  border-color: rgba(218, 206, 188, 0.14);
+}
+
+.camp-chest-btn,
+.camp-enemy-tile,
+#squad-roster-grid .roster-card,
+.relic-loadout-pill,
+.forge-set-card,
+.forge-option-btn,
+.apex-rotation-tile,
+.summon-milestone-tile,
+.wl-chip-btn,
+.summon-history-row,
+.summon-reveal-card,
+.mythic-selector-row,
+.utility-jump-row,
+.checkin-tile,
+.liveness-chest-tile,
+.daily-task-card,
+.codex-guardian-card,
+.codex-pact-card,
+.spire-floor-card,
+.spire-blessing-card,
+.wb-milestone-card,
+.arena-opp-card.rq-panel-basalt,
+.arena-shop-row,
+.rq-flip-card-face,
+.battle-telemetry-row,
+.relic-loot-card {
+  background: var(--surf-tile);
+  border-color: var(--border-slate);
+  box-shadow:
+    inset 0 1px 0 var(--bevel-top),
+    0 2px 0 var(--ink-outline);
+}
+
+.spire-floor-card.is-locked {
+  background: linear-gradient(180deg, rgba(18, 17, 16, 0.86) 0%, rgba(11, 10, 10, 0.94) 100%);
+  border-color: rgba(218, 206, 188, 0.10);
+}
+
+.spire-badge-locked,
+.wb-attempt-pip.is-spent {
+  background: #121110;
+  border-color: rgba(218, 206, 188, 0.16);
+}
+
+.spire-blessing-card[data-rarity="epic"] {
+  border-color: rgba(192, 132, 252, 0.56);
+  background:
+    radial-gradient(ellipse 80% 70% at 12% 50%, rgba(168, 85, 247, 0.14) 0%, transparent 70%),
+    var(--surf-tile);
+}
+
+.spire-blessing-card[data-rarity="mythic"] {
+  border-color: var(--gold-rim);
+  background:
+    radial-gradient(ellipse 85% 75% at 15% 50%, rgba(230, 190, 99, 0.18) 0%, transparent 72%),
+    var(--surf-tile);
+}
+
+.arena-opp-card.rq-panel-basalt:hover,
+.camp-enemy-tile:hover,
+#squad-roster-grid .roster-card:hover,
+.forge-set-card:hover,
+.forge-option-btn:hover,
+.wl-chip-btn:hover:not(.is-selected),
+.mythic-selector-row:hover,
+.utility-jump-row:hover,
+.relic-inv-row:hover {
+  border-color: rgba(230, 190, 99, 0.56);
+}
+
+.arena-opp-tag,
+.spire-floor-badge,
+.spire-blessing-pick {
+  background: linear-gradient(180deg, rgba(28, 25, 22, 0.92) 0%, rgba(15, 14, 13, 0.96) 100%);
+  border-color: rgba(230, 190, 99, 0.44);
+  color: var(--gold-champagne);
+}
+
+.arena-elo-shield {
+  border-color: var(--border-slate-strong);
+}
+
+.camp-inspector-footer,
+.spire-inspector-footer,
+.wb-inspector-footer,
+.forge-modal-footer,
+.battle-result-actions {
+  background: linear-gradient(180deg, rgba(18, 17, 16, 0.96) 0%, rgba(10, 9, 9, 0.99) 100%);
+  border-top: 1px solid var(--border-slate);
+  box-shadow: inset 0 1px 0 var(--bevel-top);
+}
+
+.squad-formation-header,
+.utility-drawer-head {
+  background: linear-gradient(180deg, rgba(23, 21, 20, 0.9) 0%, rgba(13, 12, 11, 0.95) 100%);
+}
+
+.squad-filter-trough {
+  background: var(--surf-well);
+  border-bottom-color: var(--border-slate);
+}
+
+.relic-substat-chip,
+.wb-meta-pill,
+.battle-log-round-badge,
+.status-overflow-chip {
+  background: rgba(11, 10, 10, 0.92);
+  border-color: rgba(218, 206, 188, 0.16);
+  color: #dcd8cf;
+}
+
+.forge-last-forged-strip {
+  border-color: rgba(230, 190, 99, 0.62);
+  background: linear-gradient(180deg, rgba(28, 25, 22, 0.92) 0%, rgba(14, 13, 12, 0.96) 100%);
+}
+
+#summon-right-pane.rq-panel-basalt {
+  background: var(--surf-panel);
+  border-color: var(--border-slate);
+}
+
+.summon-banner-kicker {
+  background: var(--surf-obsidian-glass-active);
+  border-color: rgba(230, 190, 99, 0.54);
+  color: var(--gold-champagne);
+}
+
+.summon-pity-box {
+  background: linear-gradient(180deg, rgba(13, 12, 11, 0.92) 0%, rgba(9, 8, 8, 0.96) 100%);
+  border-color: var(--border-slate);
+}
+
+.summon-reveal-overlay {
+  background:
+    radial-gradient(ellipse 75% 58% at 50% 42%, rgba(42, 36, 26, 0.30) 0%, rgba(7, 7, 8, 0.96) 72%),
+    var(--surf-panel-solid);
+}
+
+.summon-reveal-card[data-rarity="mythic"] {
+  border-color: var(--gold-rim);
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 12%, rgba(246, 220, 151, 0.18) 0%, transparent 72%),
+    linear-gradient(180deg, #211d18 0%, #121110 100%);
+}
+
+.checkin-tile.is-grand {
+  border-color: rgba(230, 190, 99, 0.58);
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 15%, rgba(230, 190, 99, 0.16) 0%, transparent 72%),
+    var(--surf-tile);
+}
+
+.rq-flip-card-back {
+  border-color: rgba(230, 190, 99, 0.6);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(230, 190, 99, 0.14) 0%, transparent 66%),
+    var(--surf-panel-solid);
+  box-shadow:
+    inset 0 0 0 3px rgba(18, 17, 16, 0.9),
+    inset 0 0 0 4px rgba(230, 190, 99, 0.22),
+    inset 0 1px 0 var(--bevel-top),
+    0 3px 0 var(--ink-outline),
+    0 10px 22px rgba(0, 0, 0, 0.76);
+}
+
+.story-speaker-plate.is-ally {
+  background: var(--surf-obsidian-glass-active);
+  border-color: var(--gold-rim);
+  color: var(--gold-champagne);
+}
+
+#utility-drawer.rq-panel-basalt {
+  background: var(--surf-panel-solid);
+  border-left: 1px solid var(--border-slate-strong);
+  box-shadow:
+    inset 1px 0 0 var(--bevel-top),
+    -18px 0 46px rgba(0, 0, 0, 0.92);
+}
+
+#audio-mixer-popover.rq-panel-basalt {
+  background: var(--surf-panel-solid);
+  border: 1px solid var(--border-slate-strong);
+}
+
+.rq-weekly-boon-pill,
+.spire-banner-cta,
+.wb-claim-all-cta {
+  background: var(--surf-obsidian-glass-active);
+  border: 1px solid rgba(230, 190, 99, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 222, 0.28),
+    0 2px 0 var(--ink-outline),
+    0 4px 12px rgba(0, 0, 0, 0.54);
+}
+
+.spire-banner-cta.is-weekly {
+  border-color: rgba(74, 222, 128, 0.56);
+  background:
+    linear-gradient(180deg, rgba(16, 185, 129, 0.14) 0%, rgba(16, 26, 22, 0.94) 48%, rgba(11, 14, 13, 0.96) 100%);
+}
+
+/* Battle Chrome, Raid HUD, Turn Bar & Victory/Defeat Overlays Harmonization */
+#battle-top-hud {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 222, 0.05) 0%, transparent 46%, rgba(0, 0, 0, 0.48) 100%),
+    linear-gradient(90deg, rgba(16, 15, 14, 0.95) 0%, rgba(10, 9, 9, 0.93) 50%, rgba(16, 15, 14, 0.95) 100%);
+  border-bottom: 1px solid var(--border-slate-strong);
+}
+
+.battle-stage-tag,
+.battle-anomaly-pill {
+  background: var(--surf-obsidian-glass-active);
+  border-color: rgba(230, 190, 99, 0.58);
+  color: var(--gold-champagne);
+}
+
+#battle-anomaly-popover.battle-anomaly-popover,
+.battle-inspector-card.rq-panel-basalt,
+.battle-log-card.rq-panel-basalt,
+.defeat-coach-card {
+  background: var(--surf-panel-solid);
+  border-color: var(--border-slate-strong);
+  box-shadow:
+    inset 0 0 0 calc(var(--frame-border-w) - 1px) rgba(14, 13, 12, 0.86),
+    inset 0 1px 0 var(--bevel-top),
+    0 3px 0 var(--ink-outline),
+    0 18px 40px rgba(0, 0, 0, 0.92);
+}
+
+.turn-order-chip {
+  background: var(--surf-tile);
+  border-color: var(--border-slate-strong);
+}
+
+.turn-order-chip.is-current {
+  background: var(--surf-obsidian-glass-active);
+  border-color: var(--gold-rim);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 222, 0.36),
+    0 0 10px rgba(230, 190, 99, 0.42),
+    0 1.5px 0 var(--ink-outline);
+}
+
+#world-boss-hud {
+  background:
+    url('../assets/ui/hud_pill_filigree.svg') center center / 100% 100% no-repeat,
+    linear-gradient(135deg, rgba(28, 17, 15, 0.92) 0%, rgba(11, 10, 10, 0.96) 100%);
+  border-color: rgba(230, 190, 99, 0.58);
+}
+
+.wb-info-pip {
+  background: var(--surf-tile);
+  border-color: rgba(230, 190, 99, 0.62);
+}
+
+.ult-dock-btn {
+  background: radial-gradient(circle at 50% 42%, rgba(28, 25, 22, 0.88) 0%, rgba(10, 9, 9, 0.98) 100%);
+  border-color: rgba(218, 206, 188, 0.32);
+  box-shadow:
+    inset 0 0 0 2px rgba(16, 15, 14, 0.86),
+    inset 0 1px 0 var(--bevel-top),
+    0 2px 0 var(--ink-outline),
+    0 6px 14px rgba(0, 0, 0, 0.84);
+}
+
+.ult-dock-btn.is-ult-ready {
+  border-color: #f6dc97;
+  background: radial-gradient(circle at 50% 38%, rgba(116, 78, 22, 0.92) 0%, rgba(18, 14, 10, 0.98) 100%);
+}
+
+.battle-overlay-pill,
+.battle-overlay-dock,
+#battle-floating-ticker {
+  background:
+    url('../assets/ui/hud_pill_filigree.svg') center center / 100% 100% no-repeat,
+    linear-gradient(180deg, rgba(20, 18, 17, 0.9) 0%, rgba(11, 10, 10, 0.94) 100%);
+  border-color: var(--border-slate-strong);
+}
+
+.battle-log-row.is-neutral {
+  color: #dcd8cf;
+  border-color: var(--border-slate);
+  background: rgba(13, 12, 11, 0.86);
+}
+
+.battle-log-row.is-damage {
+  color: #f5f3ee;
+  border-color: rgba(218, 206, 188, 0.18);
+  background: rgba(20, 18, 17, 0.9);
+}
+
+.rq-modal-shell.battle-result-card.is-victory {
+  background:
+    radial-gradient(ellipse 88% 42% at 50% 0%, rgba(230, 190, 99, 0.2) 0%, transparent 66%),
+    var(--surf-panel-solid);
+  border-color: var(--gold-rim);
+}
+
+.rq-modal-shell.battle-result-card.is-defeat {
+  background:
+    radial-gradient(ellipse 88% 42% at 50% 0%, rgba(244, 63, 94, 0.2) 0%, transparent 66%),
+    var(--surf-panel-solid);
+  border-color: rgba(244, 63, 94, 0.62);
+}
+
+.battle-telemetry-row.is-mvp,
+.defeat-coach-icon {
+  background: var(--surf-obsidian-glass-active);
+  border-color: rgba(230, 190, 99, 0.56);
+}
+
+.ascension-card {
+  background:
+    radial-gradient(ellipse 84% 46% at 50% 0%, rgba(230, 190, 99, 0.22) 0%, transparent 68%),
+    var(--surf-panel-solid);
+  border-color: var(--gold-rim);
+}
+
+.rq-toast {
+  background: linear-gradient(180deg, rgba(23, 21, 20, 0.97) 0%, rgba(12, 11, 10, 0.98) 100%);
+}
+
+.rq-toast-info {
+  border-color: var(--border-slate-strong);
+  color: #f5f3ee;
+}
+
+.pwa-update-banner,
+.rotate-device-card {
+  background: var(--surf-panel-solid);
+  border-color: rgba(230, 190, 99, 0.58);
+}
+
+/* 6. Campaign Map Header Banner Non-Clipping Layout (1280x720 & 852x393) */
+.camp-map-hud-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.camp-chapter-plaque {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  backdrop-filter: none;
+  background: linear-gradient(180deg, rgba(20, 19, 17, 0.92) 0%, rgba(11, 10, 10, 0.95) 100%);
+  border: 1px solid var(--border-slate-strong);
+  box-shadow:
+    inset 0 1px 0 var(--bevel-top),
+    0 4px 14px rgba(0, 0, 0, 0.64);
+}
+
+.camp-chapter-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  min-width: 0;
+}
+
+.camp-chapter-title {
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.camp-chapter-buff-pill {
+  flex-shrink: 0;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+
+@media (max-height: 500px) {
+  .camp-map-hud-top {
+    top: 3px;
+    left: 5px;
+    right: 5px;
+    gap: 6px;
+  }
+
+  .camp-chapter-plaque {
+    padding: 2.5px 6px;
+    border-radius: 8px;
+  }
+
+  .camp-chapter-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5px;
+  }
+
+  .camp-chapter-title {
+    font-size: 9.5px;
+    line-height: 1.15;
+  }
+
+  .camp-chapter-buff-pill {
+    font-size: 8px;
+    padding: 0.5px 4.5px;
+    line-height: 1.15;
+  }
+
+  /* Keep wrapped 2-line plaque compact at 852x393 so it cleanly clears 5-1 & 5-2 nodes */
+  .camp-chapter-tagline {
+    display: none;
+  }
+
+  .camp-map-nodes-layer,
+  .camp-map-svg {
+    top: 30px;
+    bottom: 38px;
+    height: calc(100% - 68px);
   }
 }
 

@@ -378,7 +378,7 @@
         <button
           type="button"
           id="btn-claim-idle-chest"
-          class="camp-idle-pill ${idleStatus.canClaim ? 'is-ready' : ''}"
+          class="camp-idle-pill shrink-0 ${idleStatus.canClaim ? 'is-ready' : ''}"
           ${idleStatus.canClaim ? '' : 'disabled'}
           title="Offline Reliquary Yield (${idleStatus.elapsedMinutes}m accrued • ${fmtNum(idleStatus.goldPerMin)} Gold/m)"
         >
@@ -398,7 +398,7 @@
               <span class="inline-flex items-center gap-0.5">${renderUiIcon('xp', 'rq-icon-xs text-emerald-300')}${fmtNum(idleStatus.accruedXp)}</span>
             </div>
           </div>
-          ${idleStatus.hasRedDot ? '<span class="notif-dot-alive w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>' : ''}
+          ${idleStatus.hasRedDot ? '<span class="camp-idle-dot notif-dot-alive relative w-2 h-2 rounded-full bg-rose-500 shrink-0" aria-hidden="true"></span>' : ''}
         </button>
       `
       : '';
@@ -482,13 +482,13 @@
           <!-- Top-Left Chapter Emblem & Weather -->
           <div class="camp-map-hud-top">
             <div class="camp-chapter-plaque">
-              <div class="flex items-center gap-1.5">
-                <span class="font-display text-xs font-extrabold tracking-wider ${isNightmare ? 'text-rose-200' : 'text-amber-200'} uppercase">
+              <div class="camp-chapter-header-row">
+                <span class="camp-chapter-title font-display text-xs font-extrabold tracking-wider ${isNightmare ? 'text-rose-200' : 'text-amber-200'} uppercase">
                   Ch.${chNum} • ${mapMeta.name}
                 </span>
-                ${chWeather ? `<span class="px-1.5 py-0.2 rounded border text-[9px] font-bold inline-flex items-center gap-1 ${chWeather.badgeClass}" title="${chWeather.description}">${renderIconGlyph(chWeather.icon, 'rq-icon-xs')} ${chWeather.name}</span>` : ''}
+                ${chWeather ? `<span class="camp-chapter-buff-pill px-1.5 py-0.5 rounded border text-[9px] font-bold inline-flex items-center gap-1 ${chWeather.badgeClass}" title="${chWeather.description}">${renderIconGlyph(chWeather.icon, 'rq-icon-xs')} ${chWeather.name}</span>` : ''}
               </div>
-              <div class="text-[10px] text-slate-300/90 truncate hidden sm:block">${mapMeta.tagline}</div>
+              <div class="camp-chapter-tagline text-[10px] text-slate-300/90 truncate hidden sm:block">${mapMeta.tagline}</div>
             </div>
             ${idlePillHTML}
           </div>

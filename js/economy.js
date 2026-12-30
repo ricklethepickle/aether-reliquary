@@ -2764,7 +2764,7 @@
         squad: canFillFormation || canStarUpIds.length > 0 || emptyGearUnitIds.length > 0 || codexDot,
         summon: freeSummonDot || this.state.currencies.gems >= ECONOMY_CONFIG.SUMMON_COST.TEN || pullMilestoneDot,
         freeDailySummon: freeSummonDot,
-        campaign: spireDot || arenaDot || worldBossDot || idleDot || chapterChestDot,
+        campaign: spireDot || arenaDot || worldBossDot || chapterChestDot,
         spire: spireDot,
         arena: arenaDot,
         worldBoss: worldBossDot,

@@ -7153,6 +7153,8 @@
       AppState.campaignMapChapter = selectedStage.chapter;
     }
     const activeChapter = Math.max(1, Math.min(5, Number(AppState.campaignMapChapter) || selectedStage?.chapter || 1));
+    const mainContentEl = $('main-content');
+    if (mainContentEl) mainContentEl.dataset.chapter = String(activeChapter);
 
     // Build Right-Pane Selected Stage Inspector
     const st = selectedStage;
