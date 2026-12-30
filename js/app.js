@@ -1253,7 +1253,57 @@
     }
   }
 
+  let _victoryStarTimers = [];
+
+  function clearVictoryStarTimers() {
+    while (_victoryStarTimers.length > 0) {
+      clearTimeout(_victoryStarTimers.pop());
+    }
+  }
+
+  function renderVictoryStarsStamped(starsEarned, opts = {}) {
+    clearVictoryStarTimers();
+    const host = $('result-stars');
+    if (!host) return () => {};
+    const earned = Math.max(0, Math.min(3, Math.floor(Number(starsEarned) || 0)));
+    const reduceMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    host.innerHTML = [1, 2, 3].map((i) => {
+      const isEarned = i <= earned;
+      const cls = isEarned
+        ? (reduceMotion ? 'victory-star-slot is-earned is-stamped' : 'victory-star-slot is-earned')
+        : 'victory-star-slot is-unearned';
+      return `<span class="${cls}" data-star-index="${i}"><span class="victory-star-flare" aria-hidden="true"></span><span class="victory-star-glyph">★</span></span>`;
+    }).join('');
+
+    const startStamps = () => {
+      clearVictoryStarTimers();
+      if (reduceMotion) return;
+      for (let i = 1; i <= earned; i++) {
+        const delayMs = 220 + (i - 1) * 250;
+        const tid = setTimeout(() => {
+          const slot = host.querySelector(`[data-star-index="${i}"]`);
+          if (!slot || !slot.isConnected) return;
+          slot.classList.add('is-stamped');
+          if (typeof SoundFX?.playVictoryStar === 'function') {
+            SoundFX.playVictoryStar(i);
+          } else {
+            SoundFX?.playUiChime?.();
+          }
+        }, delayMs);
+        _victoryStarTimers.push(tid);
+      }
+    };
+
+    if (!opts.deferStart) {
+      startStamps();
+    }
+    return startStamps;
+  }
+
   function teardownBattleState() {
+    clearVictoryStarTimers();
+    BattleVfx?.resetActiveDashes?.();
     AppState.battleRunToken += 1;
     AppState.realmEntryToken += 1;
     AppState.realmEntryActive = false;
@@ -4554,6 +4604,7 @@
     const alivePlayers = playerUnits.filter((u) => u.alive).length;
     const casualties = playerUnits.length - alivePlayers;
 
+    clearVictoryStarTimers();
     const isVictory = winner === 'A';
     const overlay = $('battle-result-overlay');
     const mode = AppState.battleContext?.mode || 'campaign';
@@ -4707,9 +4758,7 @@
         $('result-badge').className = 'inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest uppercase bg-rose-500/25 border border-rose-400/65 text-rose-200';
         $('result-badge').innerHTML = isFirstClear ? `${renderUiIcon('flame', 'rq-icon-xs text-rose-300')} NIGHTMARE ${nmStage.id} FIRST CLEAR!` : `${renderUiIcon('flame', 'rq-icon-xs text-rose-300')} NIGHTMARE ${nmStage.id} CLEARED`;
         $('result-title').textContent = 'VICTORY';
-        $('result-stars').innerHTML = [1, 2, 3].map((i) =>
-          `<span class="${i <= starsEarned ? 'text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]' : 'text-slate-700'}">★</span>`
-        ).join('');
+        renderVictoryStarsStamped(starsEarned);
         $('result-subtitle').textContent = `Nightmare cleared in ${session.round} round${session.round === 1 ? '' : 's'} with ${alivePlayers}/${playerUnits.length} guardians standing.`;
         $('result-rewards').innerHTML = `
           <div class="text-center">
@@ -4818,9 +4867,7 @@
             ? `${renderUiIcon('infinity', 'rq-icon-xs')} ENDLESS SPIRE F${floorNum} CLEARED`
             : `${renderUiIcon('spire', 'rq-icon-xs')} SPIRE FLOOR ${floorNum} CLEARED`;
         $('result-title').textContent = 'VICTORY';
-        $('result-stars').innerHTML = [1, 2, 3].map((i) =>
-          `<span class="${i <= starsEarned ? 'text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]' : 'text-slate-700'}">★</span>`
-        ).join('');
+        renderVictoryStarsStamped(starsEarned);
         $('result-subtitle').textContent = `Cleared in ${session.round} round${session.round === 1 ? '' : 's'} • ${alivePlayers}/${playerUnits.length} surviving (HP & Rage carried over).`;
 
         const univHTML = res.universalShards > 0
@@ -5090,9 +5137,7 @@
       $('result-badge').className = 'inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-widest uppercase bg-emerald-500/20 border border-emerald-400/50 text-emerald-300';
       $('result-badge').textContent = isFirstClear ? '★ FIRST CLEAR BONUS ★' : `STAGE ${stage.id} CLEARED`;
       $('result-title').textContent = 'VICTORY';
-      $('result-stars').innerHTML = [1, 2, 3].map((i) =>
-        `<span class="${i <= starsEarned ? 'text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]' : 'text-slate-700'}">★</span>`
-      ).join('');
+      const triggerCampaignStarStamps = renderVictoryStarsStamped(starsEarned, { deferStart: willPlayPostVictoryFinale });
       $('result-subtitle').textContent = `Completed in ${session.round} round${session.round === 1 ? '' : 's'} with ${alivePlayers}/${playerUnits.length} guardians standing.`;
 
       $('result-rewards').innerHTML = `
@@ -5152,6 +5197,7 @@
           economy,
           onComplete: () => {
             overlay.classList.remove('hidden');
+            triggerCampaignStarStamps();
           },
         });
       }

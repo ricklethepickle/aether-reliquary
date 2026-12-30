@@ -656,6 +656,14 @@
         },
       });
     },
+    playVictoryStar(starIndex = 1) {
+      // Subtle ascending crystalline chime per stamped Victory star (respects mute & SFX volume)
+      const idx = Math.max(1, Math.min(3, Math.floor(Number(starIndex) || 1)));
+      const freqs = [1046.5, 1318.5, 1568.0];
+      const base = freqs[idx - 1];
+      this.tone(base, 0.16, 'triangle', 0.052, base * 1.02, { tier: 'ui', key: `victory_star_${idx}` });
+      this.tone(base * 1.5, 0.12, 'sine', 0.024, null, { tier: 'ui', key: `victory_star_over_${idx}` });
+    },
     defeat() {
       BgmPlayer.duck(0.35, 1300, 650);
       this._playSample('defeat', {

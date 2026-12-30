@@ -422,8 +422,32 @@
     });
   }
 
+  function clearGroundCraters() {
+    const arena = $('battle-arena');
+    if (!arena) return;
+    arena.querySelectorAll('.vfx-ground-crater').forEach((node) => {
+      if (node._removeTimer) {
+        clearTimeout(node._removeTimer);
+        node._removeTimer = 0;
+      }
+      node.remove();
+    });
+  }
+
+  const _activeDashResets = new Set();
+
+  function resetActiveDashes() {
+    const resets = Array.from(_activeDashResets);
+    _activeDashResets.clear();
+    for (const fn of resets) {
+      try { fn(); } catch (_) {}
+    }
+  }
+
   function clearCanvas() {
     clearHitStop();
+    resetActiveDashes();
+    clearGroundCraters();
     for (let i = 0; i < PARTICLE_POOL_SIZE; i++) _particles[i].active = false;
     for (let i = 0; i < SLASH_POOL_SIZE; i++) _slashes[i].active = false;
     for (let i = 0; i < RING_POOL_SIZE; i++) _rings[i].active = false;
@@ -867,18 +891,19 @@
     const pal = getVfxPalette(element);
     const isCrit = Boolean(opts.isCrit);
     const isHeavy = Boolean(opts.isHeavy);
+    const isBlink = Boolean(opts.isBlink);
     const fromLeft = opts.fromLeft !== false;
     const s = allocSlash();
     s.active = true;
     s.x = x;
     s.y = y;
-    s.radius = isCrit ? 56 : isHeavy ? 48 : 38;
+    s.radius = isCrit ? 56 : isBlink ? 50 : isHeavy ? 48 : 38;
     s.startAngle = fromLeft ? -1.15 : Math.PI + 1.15;
-    s.sweep = isCrit ? 2.55 : 2.15;
-    s.rotation = (Math.random() - 0.5) * 0.55;
-    s.width = isCrit ? 12 : isHeavy ? 9.5 : 7.5;
+    s.sweep = isCrit ? 2.55 : isBlink ? 2.4 : 2.15;
+    s.rotation = (Math.random() - 0.5) * (isBlink ? 0.32 : 0.55);
+    s.width = isCrit ? 12 : isHeavy ? 9.5 : isBlink ? 8.5 : 7.5;
     s.life = 0;
-    s.maxLife = Math.max(0.12, (isCrit ? 0.24 : 0.19) / Math.min(1.75, getSpeedMult()));
+    s.maxLife = Math.max(0.11, (isCrit ? 0.24 : isBlink ? 0.17 : 0.19) / Math.min(1.75, getSpeedMult()));
     s.color = pal.primary;
     s.core = pal.core;
     s.flip = fromLeft ? 1 : -1;
@@ -1341,14 +1366,70 @@
 
   const VALID_ARCHETYPES = new Set([
     'dash_slash',
+    'blink',
+    'heavy_slam',
     'projectile_volley',
     'sky_drop',
     'beam_sweep',
     'support_aura',
   ]);
 
+  // Complete per-Guardian (30) & World Boss (3) strike style mapping layered cleanly
+  // on top of existing js/data.js vfxArchetype entries without altering save or data schemas.
+  const CREATURE_STRIKE_OVERRIDES = Object.freeze({
+    // 30 Playable Guardians
+    fire_tank_ignisaur:            Object.freeze({ basic: 'heavy_slam',        ult: 'sky_drop' }),
+    fire_striker_pyrolynx:         Object.freeze({ basic: 'dash_slash',        ult: 'dash_slash' }),
+    fire_support_emberling:        Object.freeze({ basic: 'projectile_volley', ult: 'support_aura' }),
+    water_tank_glacishell:         Object.freeze({ basic: 'heavy_slam',        ult: 'sky_drop' }),
+    water_striker_riptide:         Object.freeze({ basic: 'projectile_volley', ult: 'beam_sweep' }),
+    water_support_coralia:         Object.freeze({ basic: 'support_aura',      ult: 'support_aura' }),
+    nature_tank_ironbark:          Object.freeze({ basic: 'heavy_slam',        ult: 'sky_drop' }),
+    nature_striker_thornmaw:       Object.freeze({ basic: 'dash_slash',        ult: 'dash_slash' }),
+    nature_support_sylphbud:       Object.freeze({ basic: 'projectile_volley', ult: 'support_aura' }),
+    electric_tank_voltgolem:       Object.freeze({ basic: 'heavy_slam',        ult: 'sky_drop' }),
+    electric_striker_sparkwing:    Object.freeze({ basic: 'blink',             ult: 'sky_drop' }),
+    electric_support_ampkit:       Object.freeze({ basic: 'projectile_volley', ult: 'support_aura' }),
+    light_tank_aegisoul:           Object.freeze({ basic: 'heavy_slam',        ult: 'beam_sweep' }),
+    light_striker_solaris:         Object.freeze({ basic: 'dash_slash',        ult: 'beam_sweep' }),
+    light_support_lumina:          Object.freeze({ basic: 'support_aura',      ult: 'support_aura' }),
+    shadow_tank_dreadmaw:          Object.freeze({ basic: 'heavy_slam',        ult: 'sky_drop' }),
+    shadow_striker_nyxblade:       Object.freeze({ basic: 'blink',             ult: 'blink' }),
+    shadow_support_vespera:        Object.freeze({ basic: 'projectile_volley', ult: 'sky_drop' }),
+    fire_controller_cinderhex:     Object.freeze({ basic: 'projectile_volley', ult: 'sky_drop' }),
+    water_controller_frostveil:    Object.freeze({ basic: 'projectile_volley', ult: 'sky_drop' }),
+    nature_controller_briarheart:  Object.freeze({ basic: 'dash_slash',        ult: 'beam_sweep' }),
+    electric_controller_voltpulse: Object.freeze({ basic: 'projectile_volley', ult: 'beam_sweep' }),
+    light_controller_solstride:    Object.freeze({ basic: 'projectile_volley', ult: 'support_aura' }),
+    shadow_controller_umbravex:    Object.freeze({ basic: 'projectile_volley', ult: 'beam_sweep' }),
+    fire_striker_ashreaper:        Object.freeze({ basic: 'dash_slash',        ult: 'blink' }),
+    electric_controller_voltchimera: Object.freeze({ basic: 'blink',           ult: 'beam_sweep' }),
+    light_support_seraphael:       Object.freeze({ basic: 'support_aura',      ult: 'support_aura' }),
+    nature_tank_sylvaroth:         Object.freeze({ basic: 'heavy_slam',        ult: 'support_aura' }),
+    water_controller_thalassor:    Object.freeze({ basic: 'projectile_volley', ult: 'sky_drop' }),
+    shadow_striker_noctyss:        Object.freeze({ basic: 'blink',             ult: 'blink' }),
+    // 3 Colossal World Bosses (remain strictly anchored — never call startMeleeDash)
+    boss_aether_leviathan:         Object.freeze({ basic: 'heavy_slam',        ult: 'sky_drop' }),
+    boss_pyroclast:                Object.freeze({ basic: 'heavy_slam',        ult: 'heavy_slam' }),
+    boss_aethel_nyx:               Object.freeze({ basic: 'heavy_slam',        ult: 'beam_sweep' }),
+  });
+
   function resolveSkillArchetype(actor, isUltimate, events) {
-    const tmpl = actor?.templateId && CREATURE_MAP ? CREATURE_MAP[actor.templateId] : null;
+    const key = actor?.templateId || '';
+    const overrideEntry = key ? CREATURE_STRIKE_OVERRIDES[key] : null;
+    if (overrideEntry) {
+      const picked = isUltimate ? overrideEntry.ult : overrideEntry.basic;
+      if (picked && VALID_ARCHETYPES.has(picked)) return picked;
+    }
+
+    if (actor?.isColossalBoss) {
+      const idStr = String(actor.id || '').toLowerCase();
+      if (idStr.includes('pyroclast')) return 'heavy_slam';
+      if (idStr.includes('aethel_nyx')) return isUltimate ? 'beam_sweep' : 'heavy_slam';
+      return isUltimate ? 'sky_drop' : 'heavy_slam';
+    }
+
+    const tmpl = key && CREATURE_MAP ? CREATURE_MAP[key] : null;
     const explicit = isUltimate ? tmpl?.ultimate?.vfxArchetype : tmpl?.basicAttack?.vfxArchetype;
     if (explicit && VALID_ARCHETYPES.has(explicit)) return explicit;
 
@@ -1360,7 +1441,8 @@
       }
       return 'sky_drop';
     }
-    if (actor?.role === 'Tank' || actor?.role === 'Striker') return 'dash_slash';
+    if (actor?.role === 'Tank') return 'heavy_slam';
+    if (actor?.role === 'Striker') return 'dash_slash';
     return 'projectile_volley';
   }
 
@@ -1392,21 +1474,25 @@
     triggerUnitAnimation(targetId, fromLeft ? 'anim-knockback-right' : 'anim-knockback-left');
   }
 
-  function spawnDashAfterimage(actor, x, y, width, height, color, opacity = 0.44) {
+  function spawnDashAfterimage(actor, x, y, width, height, color, opacity = 0.44, opts = {}) {
     const layer = ensureBattleVfxLayer(false);
     if (!layer || !actor) return;
     const spriteWrap = $(`sprite-wrap-${actor.id}`);
     const srcImg = spriteWrap?.querySelector('img');
     if (!srcImg || !srcImg.src) return;
 
+    const isBlink = Boolean(opts.isBlink);
     const ghost = document.createElement('div');
-    ghost.className = 'vfx-afterimage-ghost';
+    ghost.className = isBlink ? 'vfx-afterimage-ghost is-blink-ghost' : 'vfx-afterimage-ghost';
     ghost.style.width = `${width}px`;
     ghost.style.height = `${height}px`;
     const tx = Math.round(x - width / 2);
     const ty = Math.round(y - height / 2);
+    const baseMs = typeof opts.durationMs === 'number' ? opts.durationMs : (isBlink ? 180 : 280);
+    const durMs = Math.max(120, Math.round(baseMs / Math.min(1.6, getSpeedMult())));
     ghost.style.setProperty('--ghost-color', color || '#fbbf24');
     ghost.style.setProperty('--ghost-opacity', String(opacity));
+    ghost.style.setProperty('--ghost-duration', `${durMs}ms`);
     ghost.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
     const img = document.createElement('img');
     img.src = srcImg.src;
@@ -1417,7 +1503,263 @@
     }
     ghost.appendChild(img);
     layer.appendChild(ghost);
-    setTimeout(() => ghost.remove(), Math.max(170, Math.round(290 / getSpeedMult())));
+    setTimeout(() => ghost.remove(), durMs + 40);
+  }
+
+  function triggerColossalSlamRecoil(unitId) {
+    if (!unitId || prefersReducedMotion()) return;
+    const wrap = $(`sprite-wrap-${unitId}`);
+    if (!wrap) return;
+    if (typeof wrap.animate === 'function') {
+      if (wrap._fxAnim) {
+        try { wrap._fxAnim.cancel(); } catch (_) {}
+        wrap._fxAnim = null;
+      }
+      const speed = Math.min(1.8, getSpeedMult());
+      const dur = Math.max(170, Math.round(310 / speed));
+      const anim = wrap.animate(
+        [
+          { transform: 'translate3d(0, 0, 0) scale(1, 1)', offset: 0 },
+          { transform: 'translate3d(6px, -11px, 0) scale(0.97, 1.05)', offset: 0.34 },
+          { transform: 'translate3d(-10px, 7px, 0) scale(1.07, 0.92)', offset: 0.62 },
+          { transform: 'translate3d(0, 0, 0) scale(1, 1)', offset: 1 },
+        ],
+        { duration: dur, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'none' }
+      );
+      wrap._fxAnim = anim;
+      const clear = () => { if (wrap._fxAnim === anim) wrap._fxAnim = null; };
+      anim.onfinish = clear;
+      anim.oncancel = clear;
+      return;
+    }
+    triggerUnitAnimation(unitId, 'anim-lunge-left');
+  }
+
+  function spawnGroundCrater(targetId, element = 'fire', opts = {}) {
+    if (!targetId || prefersReducedMotion()) return;
+    const tile = $(`unit-tile-${targetId}`);
+    if (!tile) return;
+
+    // Cap 1 active crater decal per unit tile so multi-hit AoEs never stack DOM bloat
+    tile.querySelectorAll(':scope > .vfx-ground-crater').forEach((old) => {
+      if (old._removeTimer) {
+        clearTimeout(old._removeTimer);
+        old._removeTimer = 0;
+      }
+      old.remove();
+    });
+
+    const pal = getVfxPalette(element);
+    const isColossal = Boolean(opts.colossal || tile.classList.contains('is-colossal-boss'));
+    const isHeavy = Boolean(opts.heavy || isColossal);
+    const crater = document.createElement('div');
+    crater.className = `vfx-ground-crater${isColossal ? ' is-colossal' : ''}${isHeavy ? ' is-heavy' : ''}`;
+    crater.setAttribute('aria-hidden', 'true');
+    crater.style.setProperty('--crater-glow', opts.glowColor || pal.primary || '#fbbf24');
+    crater.style.setProperty('--crater-core', opts.coreColor || pal.core || '#fef3c7');
+    crater.innerHTML = `
+      <svg viewBox="0 0 120 44" class="vfx-crater-svg" focusable="false">
+        <ellipse cx="60" cy="24" rx="44" ry="13" fill="rgba(8, 7, 6, 0.72)" />
+        <ellipse cx="60" cy="24" rx="28" ry="8" fill="var(--crater-glow)" fill-opacity="0.22" />
+        <g fill="none" stroke="#080706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60 24 L36 16 L18 19" />
+          <path d="M60 24 L32 28 L12 31" />
+          <path d="M60 24 L47 34 L38 40" />
+          <path d="M60 24 L76 34 L88 39" />
+          <path d="M60 24 L90 27 L108 30" />
+          <path d="M60 24 L84 15 L103 17" />
+          <path d="M60 24 L56 12 L48 7" />
+          <path d="M60 24 L69 12 L77 8" />
+        </g>
+        <g fill="none" stroke="var(--crater-glow)" stroke-opacity="0.82" stroke-width="1.2" stroke-linecap="round">
+          <path d="M60 24 L36 16 L24 18" />
+          <path d="M60 24 L32 28 L20 30" />
+          <path d="M60 24 L88 27 L101 29" />
+          <path d="M60 24 L84 15 L96 16" />
+          <path d="M60 24 L56 13" />
+          <path d="M60 24 L74 33" />
+        </g>
+      </svg>
+      <span class="vfx-crater-fleck vfx-crater-fleck-1"></span>
+      <span class="vfx-crater-fleck vfx-crater-fleck-2"></span>
+      <span class="vfx-crater-fleck vfx-crater-fleck-3"></span>
+      <span class="vfx-crater-fleck vfx-crater-fleck-4"></span>
+    `;
+
+    // Insert directly after .unit-ground-ring / .unit-ground-shadow (z-index: 1) so crater sits
+    // visibly above arena floor & dark ground shadow while strictly behind .unit-sprite-stage (z-index: 2)
+    const ring = tile.querySelector(':scope > .unit-ground-ring');
+    const shadow = tile.querySelector(':scope > .unit-ground-shadow');
+    const anchor = ring || shadow;
+    if (anchor && anchor.nextSibling) {
+      tile.insertBefore(crater, anchor.nextSibling);
+    } else {
+      tile.appendChild(crater);
+    }
+
+    crater._removeTimer = setTimeout(() => {
+      crater._removeTimer = 0;
+      crater.remove();
+    }, 1450);
+  }
+
+  async function startBlinkStrike(actor, targetId, element) {
+    const noopReturn = async () => {};
+    if (!actor || !targetId || actor.id === targetId || actor.isColossalBoss || actor.isWorldBossAdd) {
+      if (actor) {
+        triggerShortLunge(actor.id, actor.team === 'A' ? 1 : -1);
+        await waitScaled(110);
+      }
+      return noopReturn;
+    }
+
+    const tile = $(`unit-tile-${actor.id}`);
+    const rig = $(`dash-rig-${actor.id}`) || $(`sprite-wrap-${actor.id}`);
+    const from = getUnitArenaCenter(actor.id);
+    const to = getUnitArenaCenter(targetId);
+    if (!tile || !rig || !from || !to) {
+      triggerShortLunge(actor.id, actor.team === 'A' ? 1 : -1);
+      await waitScaled(110);
+      return noopReturn;
+    }
+
+    if (rig._dashAnim) {
+      try { rig._dashAnim.cancel(); } catch (_) {}
+      rig._dashAnim = null;
+    }
+
+    const dir = to.x >= from.x ? 1 : -1;
+    const stopOffset = 52;
+    const rawDx = to.x - from.x;
+    const dx = Math.round(Math.abs(rawDx) > stopOffset ? rawDx - dir * stopOffset : rawDx * 0.5);
+    const dy = Math.round((to.y - from.y) * 0.92);
+    const pal = getVfxPalette(element || actor.element);
+    const boxSize = getUnitBoxSize(actor.id);
+    const speed = getSpeedMult();
+    const popMs = Math.max(28, Math.round(46 / Math.min(1.6, speed)));
+    const returnPopMs = Math.max(32, Math.round(58 / Math.min(1.6, speed)));
+
+    let activeAnim = null;
+    let backAnim = null;
+    let returned = false;
+
+    const forceSnapHome = () => {
+      returned = true;
+      _activeDashResets.delete(forceSnapHome);
+      if (activeAnim) {
+        try { activeAnim.cancel(); } catch (_) {}
+        activeAnim = null;
+      }
+      if (backAnim) {
+        try { backAnim.cancel(); } catch (_) {}
+        backAnim = null;
+      }
+      if (rig._dashAnim) {
+        try { rig._dashAnim.cancel(); } catch (_) {}
+        rig._dashAnim = null;
+      }
+      rig.style.transform = '';
+      tile.classList.remove('is-dashing');
+    };
+    _activeDashResets.add(forceSnapHome);
+
+    tile.classList.add('is-dashing');
+
+    await waitTwoFrames();
+    if (!rig.isConnected || returned) {
+      forceSnapHome();
+      return noopReturn;
+    }
+
+    // Leave a tinted translucent ghost afterimage at origin tile (~180ms fade)
+    spawnDashAfterimage(
+      actor,
+      from.x,
+      from.y,
+      boxSize.width || 96,
+      boxSize.height || 96,
+      pal.primary,
+      0.56,
+      { durationMs: 180, isBlink: true }
+    );
+    playSfx('whoosh');
+    emitHitSparks(from.x, from.y + 8, element || actor.element, { count: 9, dirX: dir });
+
+    if (prefersReducedMotion()) {
+      forceSnapHome();
+      return noopReturn;
+    }
+
+    if (typeof rig.animate === 'function') {
+      activeAnim = rig.animate(
+        [
+          { transform: `translate3d(${dx - dir * 10}px, ${dy}px, 0) scale(0.92, 1.06)`, opacity: 0.25 },
+          { transform: `translate3d(${dx}px, ${dy}px, 0) scale(1, 1)`, opacity: 1 },
+        ],
+        { duration: popMs, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+      );
+      rig._dashAnim = activeAnim;
+      await new Promise((resolve) => {
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        activeAnim.onfinish = finish;
+        activeAnim.oncancel = finish;
+        setTimeout(finish, popMs + 45);
+      });
+    } else {
+      await waitScaled(45);
+    }
+
+    if (!rig.isConnected || returned) {
+      forceSnapHome();
+      return noopReturn;
+    }
+
+    return async function returnHome(immediate = false) {
+      if (returned) return;
+      if (immediate || !rig.isConnected || typeof rig.animate !== 'function') {
+        forceSnapHome();
+        return;
+      }
+      returned = true;
+      try {
+        // Subtle fading departure ghost at target tile before snapping cleanly back to origin
+        spawnDashAfterimage(
+          actor,
+          from.x + dx,
+          from.y + dy,
+          boxSize.width || 96,
+          boxSize.height || 96,
+          pal.primary,
+          0.34,
+          { durationMs: 140, isBlink: true }
+        );
+        backAnim = rig.animate(
+          [
+            { transform: 'translate3d(0, 0, 0) scale(0.94, 1.04)', opacity: 0.35 },
+            { transform: 'translate3d(0, 0, 0) scale(1, 1)', opacity: 1 },
+          ],
+          { duration: returnPopMs, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+        );
+        rig._dashAnim = backAnim;
+        try {
+          if (backAnim.ready) await Promise.race([backAnim.ready, new Promise((r) => setTimeout(r, 28))]);
+        } catch (_) {}
+        if (activeAnim) {
+          try { activeAnim.cancel(); } catch (_) {}
+          activeAnim = null;
+        }
+        await new Promise((resolve) => {
+          let done = false;
+          const finish = () => { if (!done) { done = true; resolve(); } };
+          backAnim.onfinish = finish;
+          backAnim.oncancel = finish;
+          setTimeout(finish, returnPopMs + 45);
+        });
+      } finally {
+        forceSnapHome();
+      }
+    };
   }
 
   function emitCasterChargeSparks(unitId, element) {
@@ -1447,7 +1789,7 @@
     wakeCanvasLoop();
   }
 
-  async function startMeleeDash(actor, targetId, element) {
+  async function startMeleeDash(actor, targetId, element, opts = {}) {
     const noopReturn = async () => {};
     if (!actor || !targetId || actor.id === targetId || actor.isColossalBoss || actor.isWorldBossAdd) {
       if (actor) {
@@ -1473,8 +1815,9 @@
       rig._dashAnim = null;
     }
 
+    const isHeavySlam = opts?.style === 'heavy_slam';
     const dir = to.x >= from.x ? 1 : -1;
-    const stopOffset = 54;
+    const stopOffset = isHeavySlam ? 50 : 54;
     const rawDx = to.x - from.x;
     const dx = Math.round(Math.abs(rawDx) > stopOffset ? rawDx - dir * stopOffset : rawDx * 0.5);
     const dy = Math.round((to.y - from.y) * 0.92);
@@ -1482,15 +1825,39 @@
     const boxSize = getUnitBoxSize(actor.id);
     const speed = getSpeedMult();
     // Enforce smooth minimum glide windows across 1x / 2x / 3x so iOS WebKit always interpolates frames cleanly
-    const dashMs = Math.max(125, Math.round(205 / speed));
+    const dashMs = Math.max(125, Math.round((isHeavySlam ? 230 : 205) / speed));
     const returnMs = Math.max(110, Math.round(180 / speed));
+
+    let activeAnim = null;
+    let backAnim = null;
+    let returned = false;
+
+    const forceSnapHome = () => {
+      returned = true;
+      _activeDashResets.delete(forceSnapHome);
+      if (activeAnim) {
+        try { activeAnim.cancel(); } catch (_) {}
+        activeAnim = null;
+      }
+      if (backAnim) {
+        try { backAnim.cancel(); } catch (_) {}
+        backAnim = null;
+      }
+      if (rig._dashAnim) {
+        try { rig._dashAnim.cancel(); } catch (_) {}
+        rig._dashAnim = null;
+      }
+      rig.style.transform = '';
+      tile.classList.remove('is-dashing');
+    };
+    _activeDashResets.add(forceSnapHome);
 
     tile.classList.add('is-dashing');
 
     // Two-frame rAF handoff lets iOS WebKit promote the z-index / dash layer cleanly before frame 0 starts
     await waitTwoFrames();
-    if (!rig.isConnected) {
-      tile.classList.remove('is-dashing');
+    if (!rig.isConnected || returned) {
+      forceSnapHome();
       return noopReturn;
     }
 
@@ -1501,7 +1868,7 @@
         spawnDashAfterimage(
           actor,
           from.x + dx * frac,
-          from.y + dy * frac,
+          from.y + dy * frac - (isHeavySlam ? Math.sin(frac * Math.PI) * 14 : 0),
           boxSize.width || 96,
           boxSize.height || 96,
           pal.primary,
@@ -1512,17 +1879,24 @@
 
     // Dust/spark burst & whoosh SFX at takeoff
     playSfx('whoosh');
-    emitHitSparks(from.x, from.y + 22, element || actor.element, { count: 7, dirX: -dir });
+    emitHitSparks(from.x, from.y + 22, element || actor.element, { count: isHeavySlam ? 10 : 7, dirX: -dir });
 
-    let activeAnim = null;
     if (typeof rig.animate === 'function') {
+      const keyframes = isHeavySlam
+        ? [
+            { transform: 'translate3d(0, 0, 0) scale(1, 1)', offset: 0 },
+            { transform: `translate3d(${Math.round(dx * 0.25)}px, ${Math.round(dy * 0.25) - 18}px, 0) scale(0.95, 1.07)`, offset: 0.34 },
+            { transform: `translate3d(${Math.round(dx * 0.82)}px, ${Math.round(dy * 0.82) - 14}px, 0) scale(0.97, 1.05)`, offset: 0.74 },
+            { transform: `translate3d(${dx}px, ${dy + 3}px, 0) scale(1.08, 0.91)`, offset: 1 },
+          ]
+        : [
+            { transform: 'translate3d(0, 0, 0)', offset: 0 },
+            { transform: `translate3d(${-dir * 8}px, 2px, 0)`, offset: 0.18 },
+            { transform: `translate3d(${dx}px, ${dy}px, 0)`, offset: 1 },
+          ];
       activeAnim = rig.animate(
-        [
-          { transform: 'translate3d(0, 0, 0)', offset: 0 },
-          { transform: `translate3d(${-dir * 8}px, 2px, 0)`, offset: 0.18 },
-          { transform: `translate3d(${dx}px, ${dy}px, 0)`, offset: 1 },
-        ],
-        { duration: dashMs, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+        keyframes,
+        { duration: dashMs, easing: isHeavySlam ? 'cubic-bezier(0.32, 0, 0.22, 1)' : 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
       );
       rig._dashAnim = activeAnim;
       await new Promise((resolve) => {
@@ -1536,48 +1910,44 @@
       await waitScaled(140);
     }
 
-    let returned = false;
-    return async function returnHome() {
+    if (!rig.isConnected || returned) {
+      forceSnapHome();
+      return noopReturn;
+    }
+
+    return async function returnHome(immediate = false) {
       if (returned) return;
+      if (immediate || !rig.isConnected || typeof rig.animate !== 'function') {
+        forceSnapHome();
+        return;
+      }
       returned = true;
-      let backAnim = null;
       try {
-        if (rig.isConnected && typeof rig.animate === 'function') {
-          backAnim = rig.animate(
-            [
-              { transform: `translate3d(${dx}px, ${dy}px, 0)` },
-              { transform: 'translate3d(0, 0, 0)' },
-            ],
-            { duration: returnMs, easing: 'cubic-bezier(0.25, 0.85, 0.35, 1)', fill: 'forwards' }
-          );
-          rig._dashAnim = backAnim;
-          // Wait for backAnim to commit its first compositor frame BEFORE cancelling activeAnim (prevents iOS 1-frame snap to 0,0)
-          try {
-            if (backAnim.ready) await Promise.race([backAnim.ready, new Promise((r) => setTimeout(r, 32))]);
-          } catch (_) {}
-          if (activeAnim) {
-            try { activeAnim.cancel(); } catch (_) {}
-            activeAnim = null;
-          }
-          await new Promise((resolve) => {
-            let done = false;
-            const finish = () => { if (!done) { done = true; resolve(); } };
-            backAnim.onfinish = finish;
-            backAnim.oncancel = finish;
-            setTimeout(finish, returnMs + 60);
-          });
-        }
-      } finally {
+        backAnim = rig.animate(
+          [
+            { transform: `translate3d(${dx}px, ${dy}px, 0)` },
+            { transform: 'translate3d(0, 0, 0)' },
+          ],
+          { duration: returnMs, easing: 'cubic-bezier(0.25, 0.85, 0.35, 1)', fill: 'forwards' }
+        );
+        rig._dashAnim = backAnim;
+        // Wait for backAnim to commit its first compositor frame BEFORE cancelling activeAnim (prevents iOS 1-frame snap to 0,0)
+        try {
+          if (backAnim.ready) await Promise.race([backAnim.ready, new Promise((r) => setTimeout(r, 32))]);
+        } catch (_) {}
         if (activeAnim) {
           try { activeAnim.cancel(); } catch (_) {}
+          activeAnim = null;
         }
-        if (backAnim) {
-          try { backAnim.cancel(); } catch (_) {}
-        }
-        if (rig._dashAnim === backAnim || rig._dashAnim === activeAnim) {
-          rig._dashAnim = null;
-        }
-        tile.classList.remove('is-dashing');
+        await new Promise((resolve) => {
+          let done = false;
+          const finish = () => { if (!done) { done = true; resolve(); } };
+          backAnim.onfinish = finish;
+          backAnim.oncancel = finish;
+          setTimeout(finish, returnMs + 60);
+        });
+      } finally {
+        forceSnapHome();
       }
     };
   }
@@ -1611,35 +1981,97 @@
     return layer;
   }
 
-  function triggerArenaShake(intense = false) {
+  function triggerArenaShake(config = false) {
     if (prefersReducedMotion()) return;
     const arena = $('battle-arena');
     if (!arena) return;
+
+    const opts = typeof config === 'object' && config !== null
+      ? config
+      : { tier: config ? 'heavy' : 'light' };
+    const tier = opts.tier || 'light';
+    const dirX = opts.dirX === -1 ? -1 : 1;
+    const speed = getSpeedMult();
+    const speedFactor = speed >= 3 ? 0.72 : speed >= 2 ? 0.84 : 1;
+
     if (typeof arena.animate === 'function') {
       if (_arenaShakeAnim) {
         try { _arenaShakeAnim.cancel(); } catch (_) {}
         _arenaShakeAnim = null;
       }
-      const amp = intense ? 5 : 3;
-      const dur = intense ? 240 : 180;
-      const anim = arena.animate(
-        [
+
+      let keyframes;
+      let baseDur = 180;
+      if (tier === 'kick') {
+        baseDur = 155;
+        keyframes = [
+          { transform: 'translate3d(0, 0, 0)', offset: 0 },
+          { transform: `translate3d(${dirX * 6}px, -1px, 0)`, offset: 0.2 },
+          { transform: `translate3d(${-dirX * 3.5}px, 1px, 0)`, offset: 0.52 },
+          { transform: `translate3d(${dirX * 1.5}px, 0, 0)`, offset: 0.78 },
+          { transform: 'translate3d(0, 0, 0)', offset: 1 },
+        ];
+      } else if (tier === 'intercept') {
+        baseDur = 190;
+        keyframes = [
+          { transform: 'translate3d(0, 0, 0)', offset: 0 },
+          { transform: `translate3d(${dirX * 7}px, -2px, 0)`, offset: 0.18 },
+          { transform: `translate3d(${-dirX * 4.5}px, 2px, 0)`, offset: 0.46 },
+          { transform: `translate3d(${dirX * 2}px, -1px, 0)`, offset: 0.74 },
+          { transform: 'translate3d(0, 0, 0)', offset: 1 },
+        ];
+      } else if (tier === 'slam') {
+        baseDur = 215;
+        keyframes = [
+          { transform: 'translate3d(0, 0, 0)', offset: 0 },
+          { transform: 'translate3d(0, 6px, 0)', offset: 0.18 },
+          { transform: 'translate3d(-2px, -3px, 0)', offset: 0.46 },
+          { transform: 'translate3d(1.5px, 2px, 0)', offset: 0.74 },
+          { transform: 'translate3d(0, 0, 0)', offset: 1 },
+        ];
+      } else if (tier === 'colossal') {
+        baseDur = 255;
+        keyframes = [
+          { transform: 'translate3d(0, 0, 0)', offset: 0 },
+          { transform: 'translate3d(0, 9px, 0)', offset: 0.16 },
+          { transform: 'translate3d(-4px, -4px, 0)', offset: 0.4 },
+          { transform: 'translate3d(3px, 3px, 0)', offset: 0.65 },
+          { transform: 'translate3d(-2px, -1px, 0)', offset: 0.84 },
+          { transform: 'translate3d(0, 0, 0)', offset: 1 },
+        ];
+      } else {
+        const amp = tier === 'heavy' ? 5 : 3;
+        baseDur = tier === 'heavy' ? 235 : 175;
+        keyframes = [
           { transform: 'translate3d(0, 0, 0)', offset: 0 },
           { transform: `translate3d(${-amp}px, ${Math.round(amp * 0.4)}px, 0)`, offset: 0.2 },
           { transform: `translate3d(${amp}px, ${-Math.round(amp * 0.4)}px, 0)`, offset: 0.45 },
           { transform: `translate3d(${-Math.round(amp * 0.5)}px, 1px, 0)`, offset: 0.72 },
           { transform: 'translate3d(0, 0, 0)', offset: 1 },
-        ],
-        { duration: dur, easing: 'ease-out', fill: 'none' }
-      );
+        ];
+      }
+
+      const anim = arena.animate(keyframes, {
+        duration: Math.max(95, Math.round(baseDur * speedFactor)),
+        easing: 'ease-out',
+        fill: 'none',
+      });
       _arenaShakeAnim = anim;
       const clear = () => { if (_arenaShakeAnim === anim) _arenaShakeAnim = null; };
       anim.onfinish = clear;
       anim.oncancel = clear;
       return;
     }
-    arena.classList.remove('anim-arena-shake', 'arena-crit-ult-shake');
-    requestAnimationFrame(() => arena.classList.add(intense ? 'arena-crit-ult-shake' : 'anim-arena-shake'));
+
+    const fallbackCls = tier === 'slam' || tier === 'colossal'
+      ? 'anim-arena-shake-slam'
+      : tier === 'kick' || tier === 'intercept'
+        ? 'anim-arena-shake-kick'
+        : tier === 'heavy'
+          ? 'arena-crit-ult-shake'
+          : 'anim-arena-shake';
+    arena.classList.remove('anim-arena-shake', 'arena-crit-ult-shake', 'anim-arena-shake-kick', 'anim-arena-shake-slam');
+    requestAnimationFrame(() => arena.classList.add(fallbackCls));
   }
 
   function getUnitArenaCenter(unitId) {
@@ -1994,11 +2426,11 @@
     const findUnitName = (uid, fallback = 'Unit') =>
       getSession()?.units.find((u) => u.id === uid)?.name || fallback;
 
-    const finishActiveDash = async () => {
+    const finishActiveDash = async (immediate = false) => {
       if (typeof activeDashReturn === 'function') {
         const fn = activeDashReturn;
         activeDashReturn = null;
-        await fn();
+        await fn(immediate);
       }
     };
 
@@ -2094,6 +2526,26 @@
               await waitScaled(110);
             }
             if (isStale()) return;
+          } else if (actionArchetype === 'blink' && actionDmgEvents.length > 0) {
+            aoeVolleyLaunched = true;
+            const primaryTargetId = actionDmgEvents[0].targetId;
+            activeDashReturn = await startBlinkStrike(castActor, primaryTargetId, castElement);
+            if (isStale()) return;
+          } else if (actionArchetype === 'heavy_slam' && actionDmgEvents.length > 0) {
+            aoeVolleyLaunched = true;
+            if (castActor?.isColossalBoss || castActor?.isWorldBossAdd) {
+              // Colossal World Bosses stay anchored in their 3-column flank grid
+              triggerColossalSlamRecoil(ev.actorId);
+              playSfx('whoosh');
+              if (actionDmgEvents.length >= 2) {
+                spawnAoeShockwave(castActor?.team === 'A' ? 'B' : 'A', elColor);
+              }
+              await waitScaled(145);
+            } else {
+              const primaryTargetId = actionDmgEvents[0].targetId;
+              activeDashReturn = await startMeleeDash(castActor, primaryTargetId, castElement, { style: 'heavy_slam' });
+            }
+            if (isStale()) return;
           } else if (actionArchetype === 'dash_slash' && actionDmgEvents.length > 0) {
             aoeVolleyLaunched = true;
             const primaryTargetId = actionDmgEvents[0].targetId;
@@ -2136,7 +2588,9 @@
         if (!aoeVolleyLaunched || !aoeHitSoundPlayed || ev.isCrit) {
           if (ev.isCrit) {
             playSfx('hit', true);
-          } else if (actionArchetype === 'dash_slash') {
+          } else if (actionArchetype === 'heavy_slam') {
+            playSfx(attacker?.isColossalBoss || actionIsUltimate ? 'explosion' : 'hit', true);
+          } else if (actionArchetype === 'dash_slash' || actionArchetype === 'blink') {
             playSfx('slash');
           } else if (actionArchetype === 'beam_sweep' && actionIsUltimate) {
             playSfx('explosion');
@@ -2145,43 +2599,70 @@
           }
           aoeHitSoundPlayed = true;
         }
-        // Canvas additive sparks & curved melee slash arc
+        // Canvas additive sparks, curved melee slash arcs & ground impact craters
         const hitCenter = getUnitArenaCenter(ev.targetId);
         const fromLeft = attacker?.team !== 'B';
+        const isHeavySlamHit = actionArchetype === 'heavy_slam' || Boolean(attacker?.isColossalBoss);
+        const isBlinkHit = actionArchetype === 'blink';
         if (hitCenter) {
           emitHitSparks(hitCenter.x, hitCenter.y, attackerElement, {
             isCrit: Boolean(ev.isCrit),
-            isHeavy: Boolean(actionIsUltimate),
+            isHeavy: Boolean(actionIsUltimate || isHeavySlamHit),
             dirX: fromLeft ? 1 : -1,
           });
-          if (actionArchetype === 'dash_slash' || attacker?.role === 'Striker' || attacker?.role === 'Tank') {
+          if (isHeavySlamHit) {
+            emitShockwaveRing(hitCenter.x, hitCenter.y + 18, ELEMENTS[attackerElement]?.color || '#fbbf24', {
+              startR: 10,
+              endR: attacker?.isColossalBoss ? 78 : 54,
+              width: attacker?.isColossalBoss ? 5 : 3.5,
+              durationMs: 280,
+            });
+          } else if (
+            actionArchetype === 'dash_slash' ||
+            isBlinkHit ||
+            attacker?.role === 'Striker' ||
+            attacker?.role === 'Tank'
+          ) {
             emitSlashArc(hitCenter.x, hitCenter.y, attackerElement, {
               isCrit: Boolean(ev.isCrit),
               isHeavy: Boolean(actionIsUltimate),
+              isBlink: isBlinkHit,
               fromLeft,
             });
           }
         }
-        // Combat Juice (Milestone 17B): crisp 40ms speed-aware hit-stop + tiered screen shake
+        if (isHeavySlamHit || actionIsUltimate || ev.isCrit) {
+          spawnGroundCrater(ev.targetId, attackerElement, {
+            heavy: Boolean(isHeavySlamHit || actionIsUltimate),
+            colossal: Boolean(attacker?.isColossalBoss),
+          });
+        }
+        // Combat Juice (Milestone 17B + v1.9.1): crisp 40ms speed-aware hit-stop + directional/tiered screen shake
+        const shakeDirX = fromLeft ? 1 : -1;
         if (ev.isCrit && actionIsUltimate) {
           _hooks.triggerHaptic(25);
-          triggerArenaShake(true);
+          triggerArenaShake({ tier: isHeavySlamHit ? 'colossal' : 'heavy', dirX: shakeDirX });
           if (!ultHitStopDone) {
             ultHitStopDone = true;
             await triggerHitStop(44);
             if (isStale()) return;
           }
         } else if (actionIsUltimate) {
-          triggerArenaShake(true);
+          triggerArenaShake({ tier: attacker?.isColossalBoss ? 'colossal' : isHeavySlamHit ? 'slam' : 'heavy', dirX: shakeDirX });
           if (!ultHitStopDone) {
             ultHitStopDone = true;
             await triggerHitStop(40);
             if (isStale()) return;
           }
         } else if (ev.isCrit) {
-          triggerArenaShake(false);
+          triggerArenaShake({
+            tier: isHeavySlamHit ? (attacker?.isColossalBoss ? 'colossal' : 'slam') : (isBlinkHit || actionArchetype === 'dash_slash' ? 'kick' : 'light'),
+            dirX: shakeDirX,
+          });
           await triggerHitStop(40);
           if (isStale()) return;
+        } else if (isHeavySlamHit) {
+          triggerArenaShake({ tier: attacker?.isColossalBoss ? 'colossal' : 'slam' });
         }
         flashUnitFocus(ev.targetId, 520);
         triggerKnockback(ev.targetId, fromLeft, attackerElement);
@@ -2465,9 +2946,10 @@
       } else if (ev.type === 'BOSS_BROKEN') {
         playSfx('staggerBreak');
         _hooks.triggerHaptic(35);
-        triggerArenaShake(true);
+        triggerArenaShake({ tier: 'colossal' });
         spawnUltFlash('#fbbf24');
         spawnUnitAuraVfx(ev.targetId, 'boss');
+        spawnGroundCrater(ev.targetId, 'light', { colossal: true, heavy: true, glowColor: '#fbbf24', coreColor: '#fef9c3' });
         const breakCenter = getUnitArenaCenter(ev.targetId);
         if (breakCenter) {
           emitHitSparks(breakCenter.x, breakCenter.y, 'light', { isCrit: true, count: 30 });
@@ -2531,7 +3013,7 @@
       } else if (ev.type === 'CORE_DETONATE') {
         playSfx('explosion');
         _hooks.triggerHaptic(30);
-        triggerArenaShake(true);
+        triggerArenaShake({ tier: 'colossal' });
         spawnUltFlash('#ff5722');
         spawnAoeShockwave('A', '#ff5722');
         _hooks.setBattleTicker(`💥 ${ev.actorName} DETONATED across your squad!`);
@@ -2609,7 +3091,9 @@
         _hooks.refreshAllUnitVisuals();
         await waitScaled(280);
       } else if (ev.type === 'INTERCEPT_TRIGGER') {
+        const interceptActor = getSession()?.units.find((u) => u.id === ev.actorId);
         playSfx('interrupt');
+        triggerArenaShake({ tier: 'intercept', dirX: interceptActor?.team === 'B' ? -1 : 1 });
         triggerHitStop(40);
         _hooks.triggerHaptic(28);
         spawnUltFlash('#f59e0b');
@@ -2822,7 +3306,7 @@
       }
       }
     } finally {
-      await finishActiveDash();
+      await finishActiveDash(isStale());
       resetCamera();
     }
   }
@@ -2833,9 +3317,13 @@
     splitDamageExact,
     flashUnitFocus,
     triggerUnitAnimation,
+    CREATURE_STRIKE_OVERRIDES,
     resolveSkillArchetype,
     triggerKnockback,
     startMeleeDash,
+    startBlinkStrike,
+    spawnGroundCrater,
+    resetActiveDashes,
     ensureBattleVfxLayer,
     ensureBattleVfxCanvas,
     ensureDamagePool,

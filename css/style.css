@@ -1804,6 +1804,28 @@ html, body {
   animation: arenaShake 0.22s cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
 
+@keyframes arenaShakeKick {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  22% { transform: translate3d(6px, -1px, 0); }
+  54% { transform: translate3d(-3.5px, 1px, 0); }
+  80% { transform: translate3d(1.5px, 0, 0); }
+}
+
+@keyframes arenaShakeSlam {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  18% { transform: translate3d(0, 7px, 0); }
+  46% { transform: translate3d(-2.5px, -3.5px, 0); }
+  74% { transform: translate3d(2px, 2px, 0); }
+}
+
+.anim-arena-shake-kick {
+  animation: arenaShakeKick 0.16s ease-out;
+}
+
+.anim-arena-shake-slam {
+  animation: arenaShakeSlam 0.23s ease-out;
+}
+
 /* Battle VFX Layer: Elemental Projectiles, Impact Rings & Pooled 60fps Additive Canvas */
 #battle-vfx-layer {
   position: absolute;
@@ -2019,7 +2041,12 @@ html, body {
   z-index: 24;
   transform-origin: center center;
   will-change: transform, opacity;
-  animation: afterimageFade 0.28s ease-out forwards;
+  animation: afterimageFade var(--ghost-duration, 0.28s) ease-out forwards;
+}
+
+.vfx-afterimage-ghost.is-blink-ghost {
+  filter: drop-shadow(0 0 8px var(--ghost-color, #fbbf24)) saturate(1.3);
+  animation: blinkAfterimageFade var(--ghost-duration, 180ms) ease-out forwards;
 }
 
 .vfx-afterimage-ghost img {
@@ -2035,6 +2062,198 @@ html, body {
   }
   100% {
     opacity: 0;
+  }
+}
+
+@keyframes blinkAfterimageFade {
+  0% {
+    opacity: var(--ghost-opacity, 0.56);
+    filter: drop-shadow(0 0 10px var(--ghost-color, #fbbf24)) brightness(1.35);
+  }
+  40% {
+    opacity: calc(var(--ghost-opacity, 0.56) * 0.72);
+  }
+  100% {
+    opacity: 0;
+    filter: drop-shadow(0 0 4px var(--ghost-color, #fbbf24)) brightness(0.95);
+  }
+}
+
+/* v1.9.1: Temporary Ground Crater / Impact Decals (above floor & z-index:0 shadow, behind z-index:2 sprite) */
+.vfx-ground-crater {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  width: clamp(92px, 12.2cqw, 148px);
+  height: clamp(32px, 4.4cqw, 52px);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, opacity;
+  animation: groundCraterFade 1.4s ease-out forwards;
+}
+
+.vfx-ground-crater.is-heavy {
+  width: clamp(104px, 13.6cqw, 166px);
+  height: clamp(36px, 5cqw, 58px);
+}
+
+.vfx-ground-crater.is-colossal {
+  bottom: 1px;
+  width: clamp(198px, 26cqw, 316px);
+  height: clamp(58px, 7.8cqw, 94px);
+}
+
+.vfx-crater-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px var(--crater-glow, rgba(251, 191, 36, 0.65)));
+}
+
+.vfx-crater-fleck {
+  position: absolute;
+  left: 50%;
+  bottom: 44%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--crater-core, #fef3c7);
+  box-shadow: 0 0 6px var(--crater-glow, #fbbf24);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: craterFleckRise 0.68s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+}
+
+.vfx-crater-fleck-1 { --fleck-x: -26px; --fleck-y: -22px; animation-delay: 0ms; }
+.vfx-crater-fleck-2 { --fleck-x: -10px; --fleck-y: -30px; animation-delay: 45ms; width: 3px; height: 3px; }
+.vfx-crater-fleck-3 { --fleck-x: 14px;  --fleck-y: -28px; animation-delay: 25ms; }
+.vfx-crater-fleck-4 { --fleck-x: 28px;  --fleck-y: -20px; animation-delay: 70ms; width: 3px; height: 3px; }
+
+.vfx-ground-crater.is-colossal .vfx-crater-fleck-1 { --fleck-x: -54px; --fleck-y: -36px; }
+.vfx-ground-crater.is-colossal .vfx-crater-fleck-2 { --fleck-x: -22px; --fleck-y: -46px; }
+.vfx-ground-crater.is-colossal .vfx-crater-fleck-3 { --fleck-x: 24px;  --fleck-y: -44px; }
+.vfx-ground-crater.is-colossal .vfx-crater-fleck-4 { --fleck-x: 56px;  --fleck-y: -34px; }
+
+@keyframes groundCraterFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 0, 0) scale(0.68, 0.55);
+  }
+  7% {
+    opacity: 0.96;
+    transform: translate3d(-50%, 0, 0) scale(1.05, 1.04);
+  }
+  16% {
+    opacity: 0.92;
+    transform: translate3d(-50%, 0, 0) scale(1, 1);
+  }
+  62% {
+    opacity: 0.86;
+    transform: translate3d(-50%, 0, 0) scale(1, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, 0, 0) scale(0.96, 0.96);
+  }
+}
+
+@keyframes craterFleckRise {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) scale(1.1);
+  }
+  65% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fleck-x, 12px), var(--fleck-y, -24px), 0) scale(0.3);
+  }
+}
+
+/* v1.9.1: Sequential Victory Star Stamps */
+.victory-star-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.32em;
+  height: 1.24em;
+  line-height: 1;
+}
+
+.victory-star-glyph {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.victory-star-slot.is-unearned .victory-star-glyph {
+  color: rgba(71, 85, 105, 0.75);
+  opacity: 0.72;
+}
+
+.victory-star-slot.is-earned .victory-star-glyph {
+  color: #fcd34d;
+  opacity: 0;
+  transform: scale(2.25) rotate(-14deg);
+}
+
+.victory-star-slot.is-earned.is-stamped .victory-star-glyph {
+  animation: victoryStarStamp 0.42s cubic-bezier(0.22, 1.32, 0.36, 1) forwards;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.92), 0 0 22px rgba(245, 158, 11, 0.55), 0 2px 0 rgba(8, 7, 6, 0.95);
+}
+
+.victory-star-flare {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(245, 158, 11, 0.45) 42%, transparent 72%);
+  border: 1.5px solid rgba(254, 240, 138, 0.8);
+  opacity: 0;
+  transform: scale(0.35);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.victory-star-slot.is-earned.is-stamped .victory-star-flare {
+  animation: victoryStarFlare 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes victoryStarStamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.3) rotate(-14deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(0.86) rotate(4deg);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.1) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes victoryStarFlare {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.45);
+  }
+  55% {
+    opacity: 0.58;
+    transform: scale(1.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.05);
   }
 }
 
@@ -4918,10 +5137,22 @@ html, body {
   .ui-view-enter,
   .ui-inspector-enter,
   .anim-arena-shake,
+  .anim-arena-shake-kick,
+  .anim-arena-shake-slam,
   .arena-crit-ult-shake,
-  .unit-sprite-box.is-hit-flash::after {
+  .unit-sprite-box.is-hit-flash::after,
+  .victory-star-slot.is-earned.is-stamped .victory-star-glyph,
+  .victory-star-slot.is-earned.is-stamped .victory-star-flare,
+  .forge-anvil-flash,
+  .forge-anvil-ring-svg,
+  .forge-ember-spark {
     animation: none !important;
     transition: none !important;
+  }
+
+  .victory-star-slot.is-earned .victory-star-glyph {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .ult-cutin-banner.ult-cutin-from-left,
@@ -12768,6 +12999,7 @@ html, body {
    v1.8.7 RELIC FORGE ZERO-SCROLL 2-COLUMN LANDSCAPE LAYOUT
    ============================================================================ */
 .forge-modal-shell {
+  position: relative;
   width: 100%;
   max-width: min(780px, 92%);
   max-height: 92%;
@@ -12809,24 +13041,37 @@ html, body {
 .forge-set-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 7px;
   flex: 1 1 auto;
 }
 
 .forge-set-card {
-  padding: 7px 5px 6px;
+  padding: 7px 4px 6px;
   gap: 3px;
   justify-content: center;
 }
 
 .forge-set-card .forge-set-bonus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  max-width: 100%;
   font-size: 8.5px;
-  line-height: 1.18;
-  color: rgba(254, 243, 199, 0.65);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  line-height: 1.16;
+  color: rgba(254, 243, 199, 0.72);
+}
+
+.forge-set-card .forge-bonus-line {
+  display: block;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.forge-set-card .forge-bonus-line-sub {
+  color: rgba(253, 230, 138, 0.85);
 }
 
 .forge-selected-panel {
@@ -12837,6 +13082,24 @@ html, body {
   gap: 8px;
   flex: 1 1 auto;
   justify-content: space-between;
+}
+
+/* v1.9.1: Lock selected-set summary header height across Trait & Classic sets (0px bounce) */
+.forge-selected-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 58px;
+}
+
+.forge-selected-desc {
+  font-size: 9.5px;
+  line-height: 1.25;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .forge-rarity-grid {
@@ -12867,6 +13130,106 @@ html, body {
   background: linear-gradient(180deg, rgba(58, 43, 20, 0.72) 0%, rgba(20, 16, 12, 0.94) 100%);
 }
 
+.forge-last-forged-strip.is-fresh-forge {
+  border-color: rgba(254, 240, 138, 0.95);
+  box-shadow: 0 0 18px rgba(246, 216, 139, 0.42), inset 0 0 14px rgba(254, 240, 138, 0.16);
+  animation: forgeAnvilResultPop 0.42s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+}
+
+@keyframes forgeAnvilResultPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translate3d(0, 5px, 0);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.025) translate3d(0, -1px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+/* v1.9.1: Forged-gold anvil strike flash + radial ember spark burst (zero layout/scroll impact) */
+.forge-anvil-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.forge-anvil-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 72% 76%, rgba(254, 240, 138, 0.52) 0%, rgba(245, 158, 11, 0.24) 36%, transparent 72%);
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: forgeAnvilFlash 0.46s ease-out forwards;
+}
+
+.forge-ember-burst {
+  position: absolute;
+  left: 72%;
+  top: 76%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.forge-anvil-ring-svg {
+  position: absolute;
+  left: -52px;
+  top: -52px;
+  width: 104px;
+  height: 104px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: forgeAnvilRing 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.forge-ember-spark {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbeb 0%, #f6d88b 50%, #f59e0b 100%);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.92);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: forgeEmberFly 0.56s cubic-bezier(0.12, 0.86, 0.32, 1) var(--spark-delay, 0ms) forwards;
+}
+
+@keyframes forgeAnvilFlash {
+  0% { opacity: 0.95; transform: scale(0.96); }
+  35% { opacity: 0.45; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.05); }
+}
+
+@keyframes forgeAnvilRing {
+  0% { opacity: 0.95; transform: scale(0.32) rotate(-18deg); }
+  55% { opacity: 0.65; transform: scale(1.15) rotate(12deg); }
+  100% { opacity: 0; transform: scale(1.5) rotate(28deg); }
+}
+
+@keyframes forgeEmberFly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(var(--spark-scale, 1));
+  }
+  65% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--spark-x, 32px), var(--spark-y, -48px), 0) scale(0.2);
+  }
+}
+
 @media (max-height: 500px) {
   #relic-forge-modal {
     padding: 6px;
@@ -12882,7 +13245,7 @@ html, body {
   }
 
   .forge-modal-body {
-    padding: 7px 10px;
+    padding: 6px 10px;
   }
 
   .forge-layout-grid {
@@ -12891,7 +13254,7 @@ html, body {
 
   .forge-col-left,
   .forge-col-right {
-    gap: 6px;
+    gap: 5px;
   }
 
   .forge-resource-bar {
@@ -12904,14 +13267,14 @@ html, body {
   }
 
   .forge-set-card {
-    padding: 5px 3px 4px;
+    padding: 4px 2px 3px;
     gap: 2px;
     border-radius: 9px;
   }
 
   .forge-set-card .relic-emblem-md {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
   }
 
   .forge-set-card .forge-set-name {
@@ -12919,8 +13282,8 @@ html, body {
   }
 
   .forge-set-card .forge-set-bonus {
-    font-size: 8px;
-    -webkit-line-clamp: 1;
+    font-size: 7.5px;
+    line-height: 1.12;
   }
 
   .forge-set-tag {
@@ -12931,8 +13294,18 @@ html, body {
   }
 
   .forge-selected-panel {
-    padding: 7px 8px;
+    padding: 6px 8px;
     gap: 5px;
+  }
+
+  .forge-selected-header {
+    min-height: 48px;
+    gap: 8px;
+  }
+
+  .forge-selected-desc {
+    font-size: 8.5px;
+    margin-top: 1px;
   }
 
   .forge-selected-panel .relic-emblem-lg {
@@ -12941,7 +13314,7 @@ html, body {
   }
 
   .forge-rarity-grid .forge-option-btn {
-    padding: 5px 5px;
+    padding: 4px 5px;
     font-size: 9.5px;
   }
 
@@ -12956,8 +13329,8 @@ html, body {
   }
 
   #btn-execute-relic-forge {
-    padding-top: 7px;
-    padding-bottom: 7px;
+    padding-top: 6px;
+    padding-bottom: 6px;
     font-size: 11px;
   }
 }

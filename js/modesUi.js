@@ -2411,14 +2411,73 @@
     rarity: RARITY.EPIC,
     slot: 'random',
     lastForged: null,
+    justForged: false,
     onForged: null,
   };
+
+  const FORGE_SET_BONUS_LINES = Object.freeze({
+    vampiric: Object.freeze(['+12% ATK', '18% Lifesteal']),
+    surge:    Object.freeze(['+8% SPD', '+35 Start Rage']),
+    aegis:    Object.freeze(['+12% HP', '16% Start Shield']),
+    ruin:     Object.freeze(['+12% CDMG', '+15% vs Debuffed']),
+    fury:     Object.freeze(['+20% ATK', '+6% CRIT']),
+    bastion:  Object.freeze(['+25% DEF', '+10% HP']),
+    zephyr:   Object.freeze(['+15% SPD', '+10% ATK']),
+    vitality: Object.freeze(['+22% HP', '+10% DEF']),
+  });
+
+  function getForgeCardBonusLines(setDef) {
+    if (!setDef) return ['', ''];
+    const mapped = FORGE_SET_BONUS_LINES[setDef.id];
+    if (mapped) return mapped;
+    const raw = String(setDef.bonusLabel || '');
+    const parts = raw.split(/\s*[•&]\s*/).filter(Boolean);
+    return parts.length >= 2 ? [parts[0], parts.slice(1).join(' ')] : [raw, ''];
+  }
+
+  function triggerRelicForgeAnvilFx() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const shell = document.querySelector('#relic-forge-modal .forge-modal-shell');
+    if (!shell) return;
+    shell.querySelectorAll(':scope > .forge-anvil-fx').forEach((n) => n.remove());
+
+    const fx = document.createElement('div');
+    fx.className = 'forge-anvil-fx';
+    fx.setAttribute('aria-hidden', 'true');
+    const sparks = [
+      { dx: -68, dy: -46, d: 0, s: 1.0 },
+      { dx: -44, dy: -66, d: 35, s: 0.9 },
+      { dx: -16, dy: -74, d: 20, s: 1.1 },
+      { dx: 18,  dy: -72, d: 15, s: 1.05 },
+      { dx: 48,  dy: -62, d: 40, s: 0.95 },
+      { dx: 72,  dy: -40, d: 10, s: 1.0 },
+      { dx: -76, dy: -16, d: 45, s: 0.85 },
+      { dx: 78,  dy: -14, d: 30, s: 0.85 },
+      { dx: -34, dy: 28,  d: 50, s: 0.75 },
+      { dx: 36,  dy: 26,  d: 25, s: 0.8 },
+    ];
+    const sparkNodes = sparks.map((sp) =>
+      `<span class="forge-ember-spark" style="--spark-x:${sp.dx}px;--spark-y:${sp.dy}px;--spark-delay:${sp.d}ms;--spark-scale:${sp.s};"></span>`
+    ).join('');
+    fx.innerHTML = `
+      <div class="forge-anvil-flash"></div>
+      <div class="forge-ember-burst">
+        <svg viewBox="0 0 120 120" class="forge-anvil-ring-svg" focusable="false">
+          <circle cx="60" cy="60" r="34" fill="none" stroke="#f6d88b" stroke-width="3" stroke-dasharray="14 8" />
+        </svg>
+        ${sparkNodes}
+      </div>
+    `;
+    shell.appendChild(fx);
+    setTimeout(() => fx.remove(), 700);
+  }
 
   function openRelicForgeModal(ctx, options = {}) {
     if (options.setId && RELIC_SETS[options.setId]) _relicForgeState.setId = options.setId;
     if (options.rarity === RARITY.EPIC || options.rarity === RARITY.MYTHIC) _relicForgeState.rarity = options.rarity;
     if (options.slot && (options.slot === 'random' || RELIC_SLOTS[options.slot])) _relicForgeState.slot = options.slot;
     _relicForgeState.lastForged = null;
+    _relicForgeState.justForged = false;
     _relicForgeState.onForged = typeof options.onForged === 'function' ? options.onForged : null;
     document.getElementById('relic-forge-modal')?.classList.remove('hidden');
     renderRelicForgeModal(ctx);
@@ -2448,14 +2507,21 @@
       ...allSets.filter((s) => !s.isMechanical),
     ];
 
+    const isFreshForge = Boolean(_relicForgeState.justForged);
+    _relicForgeState.justForged = false;
+
     const renderSetCards = (sets) => sets.map((s) => {
       const isSelected = s.id === selectedSet.id;
+      const [bonusLine1, bonusLine2] = getForgeCardBonusLines(s);
       return `
         <button type="button" data-forge-set="${s.id}" class="forge-set-card ${isSelected ? 'is-selected' : ''}" title="${s.name} — ${s.bonusLabel}${s.mechanicalLabel ? ` (${s.mechanicalLabel})` : ''}">
           ${s.isMechanical ? '<span class="forge-set-tag">TRAIT</span>' : ''}
           ${renderRelicSetEmblemHTML(s.id, 'relic-emblem-md')}
           <div class="forge-set-name text-[10.5px] font-extrabold text-amber-100 leading-tight truncate max-w-full">${s.name}</div>
-          <div class="forge-set-bonus">${s.bonusLabel}</div>
+          <div class="forge-set-bonus">
+            <span class="forge-bonus-line">${bonusLine1}</span>
+            ${bonusLine2 ? `<span class="forge-bonus-line forge-bonus-line-sub">${bonusLine2}</span>` : ''}
+          </div>
         </button>
       `;
     }).join('');
@@ -2483,13 +2549,13 @@
       const lfName = getRelicName(lf.setId, lf.slot);
       const lfSubSummary = lfSubs.map((s) => s.formatted).join(' • ');
       lastForgedHTML = `
-        <div class="forge-result-pop forge-last-forged-strip">
+        <div class="forge-result-pop forge-last-forged-strip${isFreshForge ? ' is-fresh-forge' : ''}">
           <div class="flex items-center gap-2 min-w-0">
             ${renderRelicSetEmblemHTML(lf.setId, 'relic-emblem-sm')}
             <div class="min-w-0">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="text-[10.5px] font-extrabold ${lfStyle.text} truncate">${lfName}</span>
-                <span class="text-[9px] font-extrabold text-amber-200 shrink-0">${lfMain.formatted}</span>
+                <span class="text-[9px] font-extrabold text-amber-200 shrink-0">+${fmtNum(lfMain.value)} ${lfMain.label}</span>
               </div>
               <div class="text-[9px] text-amber-100/70 truncate">${lfSubSummary || 'Added to Relic Vault'}</div>
             </div>
@@ -2539,7 +2605,7 @@
         <!-- Right Column (~46%): Selected Set Summary + Rarity + Target Slot + Forge CTA -->
         <div class="forge-col-right">
           <div class="rq-well-recessed forge-selected-panel">
-            <div class="flex items-center gap-2.5 min-w-0">
+            <div class="forge-selected-header">
               ${renderRelicSetEmblemHTML(selectedSet.id, 'relic-emblem-lg')}
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -2548,8 +2614,8 @@
                     ${selectedSet.isMechanical ? '2pc Trait' : '2pc Stat'}
                   </span>
                 </div>
-                <div class="text-[10.5px] font-bold text-amber-200 leading-tight mt-0.5">${selectedSet.bonusLabel}</div>
-                ${selectedSet.mechanicalLabel ? `<div class="text-[9.5px] text-amber-100/75 leading-tight mt-0.5 line-clamp-2">${selectedSet.mechanicalLabel}</div>` : ''}
+                <div class="forge-selected-primary text-[10.5px] font-bold text-amber-200 leading-tight mt-0.5 truncate">${selectedSet.bonusLabel}</div>
+                <div class="forge-selected-desc ${selectedSet.isMechanical ? 'text-amber-100/75' : 'text-amber-100/50'}">${selectedSet.mechanicalLabel || 'Classic 2pc stat bonus'}</div>
               </div>
             </div>
 
@@ -2631,6 +2697,7 @@
       if (res.ok && res.relic) {
         SoundFX.victory();
         _relicForgeState.lastForged = res.relic;
+        _relicForgeState.justForged = true;
         showToast(`Forged ${res.relic.rarity} ${getRelicName(res.relic.setId, res.relic.slot)}!`, 'success');
         if (_relicForgeState.onForged) _relicForgeState.onForged();
         renderRelicForgeModal(ctx);
@@ -2639,6 +2706,10 @@
         showToast(res.error === 'INSUFFICIENT_DUST' ? 'Not enough Relic Dust!' : 'Not enough Gold!', 'warn');
       }
     });
+
+    if (isFreshForge) {
+      triggerRelicForgeAnvilFx();
+    }
   }
 
   NS.ModesUI = {
