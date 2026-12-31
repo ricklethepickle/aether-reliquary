@@ -190,6 +190,9 @@
     nextGoalDismissed: false,
     campBossPassiveExpanded: false,
     sanctuaryMoreExpanded: false,
+    // Living Title Screen (once per page load / session)
+    titleDismissed: false,
+    titleDismissing: false,
   };
 
   if (SoundFX && typeof SoundFX.setSpeedStateProvider === 'function') {
@@ -1976,6 +1979,11 @@
       widescreen: true,
       fallbackTheme: 'eclipse',
     },
+    title_reliquary_vault: {
+      candidates: ['assets/backdrops/title_reliquary_vault.webp', 'assets/backdrops/title_reliquary_vault.jpg'],
+      widescreen: true,
+      fallbackTheme: 'sanctum',
+    },
   });
 
   const chapterBackdropCache = new Map(); // backdropKey -> resolved URL string | 'missing'
@@ -2103,6 +2111,173 @@
         shell.dataset.hasSummonAltar = '1';
       }
     });
+    resolveChapterBackdropUrl('title_reliquary_vault').then((url) => {
+      if (url) {
+        shell.style.setProperty('--title-vault-bg', toCssUrl(url));
+        shell.dataset.hasTitleVault = '1';
+      }
+    });
+  }
+
+  // ========================================================================
+  // LIVING IN-ENGINE BLACK VELVET TITLE SCREEN (v1.9.6)
+  // ========================================================================
+
+  const TITLE_ICONIC_LINEUP = Object.freeze([
+    'shadow_striker_nyxblade',
+    'fire_controller_cinderhex',
+    'electric_controller_voltchimera',
+    'light_support_seraphael',
+  ]);
+
+  function isReturningPlayerSave() {
+    const campCleared = Object.keys(economy.state.campaign?.cleared || {}).length;
+    if (campCleared > 0) return true;
+    const nmCleared = Object.keys(economy.state.nightmare?.cleared || {}).length;
+    if (nmCleared > 0) return true;
+    if ((economy.state.totalPulls || 0) > 0) return true;
+    const rosterList = Object.values(economy.state.roster || {});
+    if (rosterList.length > 3) return true;
+    if (rosterList.some((u) => Number(u?.level || 1) > 1 || Number(u?.awakening || 0) > 0)) return true;
+    if (economy.state.ftue?.completed || economy.state.ftue?.claimedBonus) return true;
+    return false;
+  }
+
+  function getTitleScreenLineup(returning) {
+    if (!returning) {
+      return {
+        left: [
+          { id: TITLE_ICONIC_LINEUP[0], stars: 5, depth: 'outer', delay: '-0.4s', dur: '4.4s' },
+          { id: TITLE_ICONIC_LINEUP[1], stars: 5, depth: 'inner', delay: '-1.6s', dur: '3.9s' },
+        ],
+        right: [
+          { id: TITLE_ICONIC_LINEUP[2], stars: 5, depth: 'inner', delay: '-0.9s', dur: '4.1s' },
+          { id: TITLE_ICONIC_LINEUP[3], stars: 5, depth: 'outer', delay: '-2.2s', dur: '4.6s' },
+        ],
+      };
+    }
+
+    const rarityRank = { [RARITY.MYTHIC]: 3, [RARITY.EPIC]: 2, [RARITY.RARE]: 1 };
+    const seen = new Set();
+    const deployedIds = (economy.state.formation || []).filter((id) => {
+      if (!id || seen.has(id) || !CREATURE_MAP[id]) return false;
+      seen.add(id);
+      return true;
+    });
+
+    const ranked = deployedIds
+      .map((id, idx) => {
+        const c = CREATURE_MAP[id];
+        const owned = economy.state.roster?.[id];
+        return {
+          id,
+          stars: Number(owned?.stars || c?.baseStars || 3),
+          score: (rarityRank[c?.rarity] || 1) * 10000 + Number(owned?.level || 1) * 100 + Number(owned?.stars || 3) * 20 - idx,
+        };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 4);
+
+    if (ranked.length === 0) {
+      return getTitleScreenLineup(false);
+    }
+
+    const left = [];
+    const right = [];
+    if (ranked[0]) left.push({ id: ranked[0].id, stars: ranked[0].stars, depth: 'inner', delay: '-1.4s', dur: '3.9s' });
+    if (ranked[1]) right.push({ id: ranked[1].id, stars: ranked[1].stars, depth: 'inner', delay: '-0.7s', dur: '4.1s' });
+    if (ranked[2]) left.unshift({ id: ranked[2].id, stars: ranked[2].stars, depth: 'outer', delay: '-0.3s', dur: '4.5s' });
+    if (ranked[3]) right.push({ id: ranked[3].id, stars: ranked[3].stars, depth: 'outer', delay: '-2.1s', dur: '4.6s' });
+
+    return { left, right };
+  }
+
+  function renderTitleGuardianWingHTML(entries) {
+    return entries.map((entry) => {
+      const c = CREATURE_MAP[entry.id];
+      if (!c) return '';
+      return `
+        <div class="title-guardian is-${entry.depth}" data-guardian-id="${c.id}" data-element="${c.element}" style="--title-float-dur: ${entry.dur}; --title-float-delay: ${entry.delay};">
+          <div class="title-guardian-sprite">
+            ${renderCreatureSVG(c.id, entry.stars, { bare: true })}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderTitleScreen() {
+    const overlay = $('title-screen-overlay');
+    if (!overlay || AppState.titleDismissed) return;
+
+    const returning = isReturningPlayerSave();
+    const lineup = getTitleScreenLineup(returning);
+    const leftHost = $('title-flank-left');
+    const rightHost = $('title-flank-right');
+
+    if (leftHost) {
+      leftHost.classList.toggle('is-single-unit', lineup.left.length === 1);
+      leftHost.innerHTML = renderTitleGuardianWingHTML(lineup.left);
+    }
+    if (rightHost) {
+      rightHost.classList.toggle('is-single-unit', lineup.right.length === 1);
+      rightHost.innerHTML = renderTitleGuardianWingHTML(lineup.right);
+    }
+
+    const enterBtn = $('btn-title-enter');
+    if (enterBtn) {
+      enterBtn.textContent = returning ? 'Continue' : 'Begin Journey';
+    }
+
+    const statusEl = $('title-save-status');
+    if (statusEl) {
+      if (returning) {
+        const hiIdx = Math.min(
+          Math.max(0, Number(economy.state.campaign?.highestUnlockedIndex || 0)),
+          Math.max(0, CAMPAIGN_STAGES.length - 1)
+        );
+        const chapter = CAMPAIGN_STAGES[hiIdx]?.chapter || 1;
+        const pwr = economy.getSquadPower();
+        statusEl.textContent = `Ch.${chapter} • PWR ${fmtNum(pwr)}`;
+        statusEl.classList.remove('hidden');
+      } else {
+        statusEl.textContent = '';
+        statusEl.classList.add('hidden');
+      }
+    }
+
+    overlay.classList.remove('hidden', 'is-dismissing');
+  }
+
+  function dismissTitleScreen({ immediate = false } = {}) {
+    const overlay = $('title-screen-overlay');
+    if (!overlay || AppState.titleDismissed || AppState.titleDismissing) return;
+
+    AppState.titleDismissing = true;
+
+    if (immediate) {
+      AppState.titleDismissed = true;
+      AppState.titleDismissing = false;
+      overlay.classList.remove('is-dismissing');
+      overlay.classList.add('hidden');
+      return;
+    }
+
+    // Unlock WebAudio & iOS Safari playback synchronously inside the user gesture
+    SoundFX.unlock();
+    BgmPlayer.unlock();
+    SoundFX.playUiChime();
+    if (BgmPlayer.enabled && BgmPlayer.volume > 0) {
+      BgmPlayer.play('menu', { fadeSec: 0.95 });
+    }
+
+    overlay.classList.add('is-dismissing');
+    setTimeout(() => {
+      AppState.titleDismissed = true;
+      AppState.titleDismissing = false;
+      overlay.classList.remove('is-dismissing');
+      overlay.classList.add('hidden');
+    }, 300);
   }
 
   function applyArenaBackdrop(keyOrChapter) {
@@ -8345,6 +8520,13 @@
 
       if ($('sfx-icon')) $('sfx-icon').innerHTML = headerIconHTML;
       if ($('battle-sfx-icon')) $('battle-sfx-icon').innerHTML = battleHeaderIconHTML;
+      if ($('title-audio-icon')) $('title-audio-icon').innerHTML = battleHeaderIconHTML;
+      const titleAudioBtn = $('btn-title-audio-toggle');
+      if (titleAudioBtn) {
+        titleAudioBtn.classList.toggle('is-muted', allMuted);
+        titleAudioBtn.setAttribute('aria-pressed', allMuted ? 'true' : 'false');
+        titleAudioBtn.title = allMuted ? 'Unmute Audio' : 'Mute Audio';
+      }
 
       const bgmIconHTML = renderUiIcon(bgmMuted ? 'mute' : 'music', 'rq-icon-sm');
       const sfxIconHTML = renderUiIcon(sfxMuted ? 'mute' : 'sound', 'rq-icon-sm');
@@ -8395,6 +8577,40 @@
     };
     $('btn-sfx-toggle')?.addEventListener('click', toggleAudioPopover);
     $('btn-battle-sfx-toggle')?.addEventListener('click', toggleAudioPopover);
+    $('btn-title-audio-toggle')?.addEventListener('click', () => {
+      const bgmMuted = !BgmPlayer.enabled || Math.round(BgmPlayer.volume * 100) === 0;
+      const sfxMuted = !SoundFX.enabled || Math.round(SoundFX.volume * 100) === 0;
+      const allMuted = bgmMuted && sfxMuted;
+      if (allMuted) {
+        if (BgmPlayer.volume <= 0) BgmPlayer.setVolume(0.55);
+        if (SoundFX.volume <= 0) SoundFX.setVolume(0.75);
+        SoundFX.enabled = true;
+        BgmPlayer.setEnabled(true);
+        SoundFX.unlock();
+        BgmPlayer.unlock();
+        SoundFX.click();
+      } else {
+        BgmPlayer.setEnabled(false);
+        SoundFX.enabled = false;
+      }
+      syncAudioControlsUI();
+      saveBattlePrefs();
+    });
+    $('btn-title-enter')?.addEventListener('click', () => {
+      dismissTitleScreen();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (AppState.titleDismissed || AppState.titleDismissing) return;
+      const overlay = $('title-screen-overlay');
+      if (!overlay || overlay.classList.contains('hidden')) return;
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const active = document.activeElement;
+      if (active && active !== document.body && active !== $('btn-title-enter')) {
+        return;
+      }
+      e.preventDefault();
+      dismissTitleScreen();
+    });
     $('btn-close-audio-popover')?.addEventListener('click', () => {
       SoundFX.playUiClose();
       setAudioPopoverOpen(false);
@@ -9322,11 +9538,13 @@
     switchRealmsSubTab('campaign');
     resetBattleLog();
     updateBattleLiveChrome();
+    renderTitleScreen();
 
     // Auto-open Dev Balance Lab when ?dev=1 is present in URL
     try {
       const params = new URLSearchParams(window.location.search || '');
       if (params.get('dev') === '1') {
+        dismissTitleScreen({ immediate: true });
         ModesUI?.openBalanceLabModal(getModesUiContext());
       }
     } catch {}

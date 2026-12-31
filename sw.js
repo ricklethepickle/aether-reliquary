@@ -1,5 +1,5 @@
-/* Aether Reliquary — Lightweight Offline PWA Service Worker (v1.9.5 • v65) */
-const CACHE_NAME = 'aether-reliquary-shell-v65';
+/* Aether Reliquary — Lightweight Offline PWA Service Worker (v1.9.6 • v66) */
+const CACHE_NAME = 'aether-reliquary-shell-v66';
 
 const CORE_ASSETS = [
   './',
@@ -26,6 +26,7 @@ const CORE_ASSETS = [
   './assets/backdrops/hub_reliquary_sanctum.webp',
   './assets/backdrops/sanctuary_dragon_vault.webp',
   './assets/backdrops/summon_monolith_altar.webp',
+  './assets/backdrops/title_reliquary_vault.webp',
   './assets/backdrops/chapter_1.webp',
   './assets/backdrops/chapter_2.webp',
   './assets/backdrops/chapter_3.webp',
@@ -51,6 +52,7 @@ const CORE_ASSETS = [
   './assets/ui/tex_header_basalt_veins.webp',
   './assets/ui/tex_rail_runic_stone.webp',
   './assets/ui/crest_dragon_emblem.webp',
+  './assets/ui/title_reliquary_artifact.webp',
   './assets/ui/crest_vs_swords.webp',
   './assets/ui/chest_tier_bronze.webp',
   './assets/ui/chest_tier_epic.webp',

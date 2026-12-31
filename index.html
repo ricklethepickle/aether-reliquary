@@ -927,7 +927,7 @@
               Close
             </button>
             <div id="settings-build-stamp" class="pt-1 text-center text-[10px] font-mono tracking-wide text-amber-100/50">
-              Aether Reliquary v1.9.5 • Cache v65
+              Aether Reliquary v1.9.6 • Cache v66
             </div>
           </div>
         </div>
@@ -979,6 +979,118 @@
       </button>
       <button id="btn-close-pwa-banner" type="button" class="rq-btn-bronze w-6 h-6 rounded-md text-amber-200 hover:text-white flex items-center justify-center text-[10px] font-bold" aria-label="Dismiss update notice">✕</button>
     </div>
+
+    <!-- ==================== LIVING IN-ENGINE BLACK VELVET TITLE SCREEN (v1.9.6) ==================== -->
+    <section id="title-screen-overlay" class="title-screen-overlay" role="dialog" aria-modal="true" aria-label="Aether Reliquary Title Screen">
+      <div class="title-bg-art" aria-hidden="true"></div>
+      <div class="title-vignette" aria-hidden="true"></div>
+
+      <!-- Lightweight GPU-Composited Drifting Golden Ember Motes -->
+      <div class="title-ember-layer" aria-hidden="true">
+        <span class="rq-ember-mote" style="--ex: 6%; --ed: 12s; --edelay: -2s; --esize: 2.5px; --edrift: 14px;"></span>
+        <span class="rq-ember-mote" style="--ex: 15%; --ed: 14.5s; --edelay: -6s; --esize: 3px; --edrift: -12px;"></span>
+        <span class="rq-ember-mote" style="--ex: 25%; --ed: 11.5s; --edelay: -9s; --esize: 2px; --edrift: 12px;"></span>
+        <span class="rq-ember-mote" style="--ex: 36%; --ed: 15s; --edelay: -4s; --esize: 2.5px; --edrift: -14px;"></span>
+        <span class="rq-ember-mote" style="--ex: 48%; --ed: 13s; --edelay: -11s; --esize: 2px; --edrift: 10px;"></span>
+        <span class="rq-ember-mote" style="--ex: 60%; --ed: 14s; --edelay: -3s; --esize: 2.5px; --edrift: -10px;"></span>
+        <span class="rq-ember-mote" style="--ex: 72%; --ed: 12.5s; --edelay: -8s; --esize: 3px; --edrift: 14px;"></span>
+        <span class="rq-ember-mote" style="--ex: 82%; --ed: 15.5s; --edelay: -12s; --esize: 2.5px; --edrift: -15px;"></span>
+        <span class="rq-ember-mote" style="--ex: 90%; --ed: 11s; --edelay: -5s; --esize: 2.5px; --edrift: 12px;"></span>
+        <span class="rq-ember-mote" style="--ex: 95%; --ed: 13.5s; --edelay: -1s; --esize: 2px; --edrift: -12px;"></span>
+      </div>
+
+      <!-- Full-Bleed Symmetrical Stage: Flanking Living Guardians + Focal Crest & Single CTA -->
+      <div class="title-stage">
+        <div id="title-flank-left" class="title-flank title-flank-left" aria-hidden="true"></div>
+
+        <div class="title-center-column">
+          <div class="title-crest-block">
+            <div class="title-emblem-wrap" aria-hidden="true">
+              <img src="assets/ui/crest_dragon_emblem.webp" alt="" class="title-emblem-img" width="56" height="56" onerror="this.style.display='none';" />
+            </div>
+            <div class="title-kicker">THE OBSIDIAN SANCTUM</div>
+            <h1 class="title-wordmark font-display">AETHER RELIQUARY</h1>
+            <div class="title-crest-divider" aria-hidden="true"></div>
+            <p class="title-tagline">6v6 Tactical Creature RPG</p>
+          </div>
+
+          <!-- Living Floating Aether Reliquary Centerpiece (Pure SVG + GPU-Composited CSS) -->
+          <div id="title-reliquary-core" class="title-reliquary-core" aria-hidden="true">
+            <div class="reliquary-aura"></div>
+            <div class="reliquary-rays reliquary-rays-primary"></div>
+            <div class="reliquary-rays reliquary-rays-secondary"></div>
+
+            <!-- Grounded Elliptical Dais Rune Glow (Inversely Coupled to Lantern Hover) -->
+            <div class="reliquary-dais-glow">
+              <svg viewBox="0 0 200 60" class="reliquary-dais-svg" focusable="false">
+                <defs>
+                  <radialGradient id="rq-dais-pool" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff4cf" stop-opacity="0.48" />
+                    <stop offset="38%" stop-color="#e6be63" stop-opacity="0.22" />
+                    <stop offset="72%" stop-color="#c99235" stop-opacity="0.06" />
+                    <stop offset="100%" stop-color="#c99235" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <ellipse cx="100" cy="30" rx="94" ry="26" fill="url(#rq-dais-pool)" />
+                <ellipse cx="100" cy="30" rx="64" ry="15" fill="none" stroke="#e6be63" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="6 5" />
+                <ellipse cx="100" cy="30" rx="40" ry="9" fill="none" stroke="#f6dc97" stroke-opacity="0.26" stroke-width="0.9" />
+              </svg>
+            </div>
+
+            <!-- Counter-Rotating Tilted Runic Orbit Rings -->
+            <div class="reliquary-orbit is-outer">
+              <svg viewBox="0 0 200 200" class="reliquary-orbit-svg" focusable="false">
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#e6be63" stroke-opacity="0.44" stroke-width="1.2" stroke-dasharray="14 8 3 8" />
+                <circle cx="100" cy="100" r="82" fill="none" stroke="#f6dc97" stroke-opacity="0.22" stroke-width="0.8" />
+                <polygon points="100,4 104,10 100,16 96,10" fill="#fff4cf" fill-opacity="0.85" />
+                <polygon points="100,184 104,190 100,196 96,190" fill="#f6dc97" fill-opacity="0.72" />
+                <polygon points="4,100 10,96 16,100 10,104" fill="#f6dc97" fill-opacity="0.72" />
+                <polygon points="184,100 190,96 196,100 190,104" fill="#fff4cf" fill-opacity="0.85" />
+              </svg>
+            </div>
+            <div class="reliquary-orbit is-inner">
+              <svg viewBox="0 0 200 200" class="reliquary-orbit-svg" focusable="false">
+                <circle cx="100" cy="100" r="76" fill="none" stroke="#f6dc97" stroke-opacity="0.38" stroke-width="1.1" stroke-dasharray="4 7 18 7" />
+                <circle cx="100" cy="100" r="68" fill="none" stroke="#c99235" stroke-opacity="0.26" stroke-width="0.8" stroke-dasharray="2 6" />
+                <circle cx="100" cy="24" r="2.6" fill="#fff4cf" fill-opacity="0.88" />
+                <circle cx="100" cy="176" r="2.4" fill="#e6be63" fill-opacity="0.78" />
+              </svg>
+            </div>
+
+            <!-- Hovering Painterly Obsidian & Antique-Gold Reliquary Artifact -->
+            <div class="reliquary-lantern-wrap">
+              <img src="assets/ui/title_reliquary_artifact.webp" alt="" class="title-reliquary-art" draggable="false" />
+              <span class="reliquary-heart-glow" aria-hidden="true"></span>
+            </div>
+
+            <!-- 6 Lightweight Rising Gold Ember Sparks -->
+            <div class="reliquary-sparks">
+              <span class="reliquary-spark" style="--sx: 34%; --sy: 64%; --sdx: -10px; --sdur: 4.4s; --sdelay: -0.6s; --ssize: 3px;"></span>
+              <span class="reliquary-spark" style="--sx: 66%; --sy: 60%; --sdx: 12px; --sdur: 5.1s; --sdelay: -2.1s; --ssize: 2.5px;"></span>
+              <span class="reliquary-spark" style="--sx: 45%; --sy: 72%; --sdx: -6px; --sdur: 5.8s; --sdelay: -3.4s; --ssize: 2px;"></span>
+              <span class="reliquary-spark" style="--sx: 58%; --sy: 70%; --sdx: 8px; --sdur: 4.8s; --sdelay: -1.3s; --ssize: 3px;"></span>
+              <span class="reliquary-spark" style="--sx: 28%; --sy: 52%; --sdx: -14px; --sdur: 6.2s; --sdelay: -4.2s; --ssize: 2px;"></span>
+              <span class="reliquary-spark" style="--sx: 72%; --sy: 50%; --sdx: 14px; --sdur: 5.4s; --sdelay: -2.8s; --ssize: 2.5px;"></span>
+            </div>
+          </div>
+
+          <div class="title-cta-block">
+            <button id="btn-title-enter" type="button" class="title-enter-cta rq-btn-forged-gold btn-cta-sheen">
+              Begin Journey
+            </button>
+            <div id="title-save-status" class="hidden title-save-status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div id="title-flank-right" class="title-flank title-flank-right" aria-hidden="true"></div>
+      </div>
+
+      <!-- Quiet Bottom Corner Controls (Audio Mute + Build Stamp) -->
+      <button id="btn-title-audio-toggle" type="button" class="title-corner-audio" aria-label="Mute or unmute audio" aria-pressed="false" title="Mute / Unmute Audio">
+        <span id="title-audio-icon" class="inline-flex items-center justify-center"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4.2 9.4h3.6l4.7-4v13.2l-4.7-4H4.2V9.4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.8 8.6a4.8 4.8 0 0 1 0 6.8M18.4 6.2a8 8 0 0 1 0 11.6"/></svg></span>
+      </button>
+      <div id="title-build-stamp" class="title-corner-version">v1.9.6 • Cache v66</div>
+    </section>
   </div>
 
   <!-- ==================== PORTRAIT ORIENTATION GUARD (MOBILE TOUCH ONLY) ==================== -->

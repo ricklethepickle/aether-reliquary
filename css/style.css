@@ -12208,7 +12208,7 @@ html, body {
 
   /* 10x Summon Reveal (2x5 grid): fits completely above footer with zero vertical clipping on 393px height */
   #summon-reveal-modal {
-    padding: 8px 12px;
+    padding: 8px max(12px, var(--safe-r)) 8px max(12px, var(--safe-l));
   }
 
   #summon-reveal-modal .summon-reveal-head {
@@ -12257,6 +12257,40 @@ html, body {
 
   .summon-reveal-card.is-multi .summon-reveal-title {
     display: none;
+  }
+
+  /* 1x Single Summon Reveal: fits all 4 borders, top badges & subtitle cleanly inside 393px height */
+  .summon-reveal-single {
+    margin: auto 0;
+    padding: 10px 0 6px;
+  }
+
+  .summon-reveal-card.is-single {
+    width: 260px;
+    max-width: calc(100% - 24px);
+    padding: 14px 18px 10px;
+    gap: 5px;
+    border-radius: 16px;
+  }
+
+  .summon-reveal-card.is-single .summon-reveal-portrait {
+    width: clamp(134px, 36dvh, 152px);
+    height: clamp(134px, 36dvh, 152px);
+  }
+
+  .summon-reveal-card.is-single .summon-reveal-meta {
+    font-size: 9px;
+    line-height: 1.2;
+  }
+
+  .summon-reveal-card.is-single .summon-reveal-name {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  .summon-reveal-card.is-single .summon-reveal-title {
+    font-size: 9.5px;
+    line-height: 1.2;
   }
 
   #summon-reveal-footer {
@@ -14943,6 +14977,854 @@ html, body {
 
   #campaign-inspector-pane .camp-weather-pill.is-explain-trigger {
     white-space: nowrap;
+  }
+}
+
+/* ============================================================================
+   v1.9.6 LIVING IN-ENGINE BLACK VELVET TITLE SCREEN
+   Full-bleed obsidian vault backdrop, dynamic flanking guardians, carved gold
+   crest, single forged-gold primary CTA, and quiet corner controls.
+   ============================================================================ */
+
+.title-screen-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--safe-l, 0px);
+  right: var(--safe-r, 0px);
+  z-index: 80;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+  container-type: size;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 44%, rgba(28, 22, 16, 0.92) 0%, rgba(11, 10, 9, 0.98) 60%, #070708 100%);
+  box-shadow: -64px 0 0 0 #050404, 64px 0 0 0 #050404;
+  backdrop-filter: none;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.title-screen-overlay.hidden {
+  display: none;
+}
+
+.title-screen-overlay.is-dismissing {
+  opacity: 0;
+  transform: scale(1.015);
+  pointer-events: none;
+}
+
+.title-bg-art {
+  position: absolute;
+  inset: -2%;
+  z-index: 0;
+  background-color: #090808;
+  background-image:
+    var(--title-vault-bg,
+      radial-gradient(ellipse 46% 42% at 12% 84%, rgba(230, 190, 99, 0.16) 0%, transparent 72%),
+      radial-gradient(ellipse 46% 42% at 88% 84%, rgba(230, 190, 99, 0.16) 0%, transparent 72%),
+      linear-gradient(180deg, #171412 0%, #0d0b0a 56%, #070708 100%));
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  will-change: transform;
+  animation: titleBackdropDrift 26s ease-in-out infinite alternate;
+}
+
+@keyframes titleBackdropDrift {
+  0% {
+    transform: scale(1.015) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.05) translate3d(0, -0.6%, 0);
+  }
+}
+
+.title-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 44% 52% at 50% 48%, rgba(7, 7, 8, 0.56) 0%, rgba(7, 7, 8, 0.18) 62%, transparent 100%),
+    radial-gradient(ellipse 92% 88% at 50% 50%, transparent 46%, rgba(5, 5, 6, 0.84) 100%),
+    linear-gradient(180deg, rgba(6, 6, 7, 0.52) 0%, transparent 26%, transparent 72%, rgba(5, 5, 6, 0.78) 100%);
+}
+
+.title-ember-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  --aether-mote-core: #fff6dc;
+  --aether-mote-mid: rgba(230, 190, 99, 0.82);
+  --aether-mote-alt: rgba(214, 146, 56, 0.78);
+}
+
+.title-screen-overlay.hidden .title-bg-art,
+.title-screen-overlay.hidden .rq-ember-mote,
+.title-screen-overlay.hidden .title-guardian,
+.title-screen-overlay.hidden .title-reliquary-core *,
+.title-screen-overlay.hidden .title-reliquary-core {
+  animation: none;
+  animation-play-state: paused;
+}
+
+.title-stage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Flanking Living Guardian Wings */
+.title-flank {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.title-flank-left {
+  left: 0;
+}
+
+.title-flank-right {
+  right: 0;
+}
+
+.title-guardian {
+  --title-rim: rgba(230, 190, 99, 0.42);
+  --title-floor: rgba(230, 190, 99, 0.22);
+  --title-float-dur: 4.2s;
+  --title-float-delay: 0s;
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  will-change: transform;
+  animation: titleGuardianFloat var(--title-float-dur) ease-in-out var(--title-float-delay) infinite;
+}
+
+.title-guardian::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -4%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--title-floor) 0%, rgba(5, 5, 6, 0.62) 56%, transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.title-guardian.is-inner {
+  width: clamp(180px, 28cqh, 240px);
+  height: clamp(180px, 28cqh, 240px);
+  bottom: 10%;
+  z-index: 4;
+}
+
+.title-guardian.is-outer {
+  width: clamp(148px, 22cqh, 198px);
+  height: clamp(148px, 22cqh, 198px);
+  bottom: 18%;
+  z-index: 3;
+  opacity: 0.9;
+}
+
+.title-flank-left .title-guardian.is-outer {
+  left: 6%;
+}
+
+.title-flank-left .title-guardian.is-inner {
+  left: 40%;
+}
+
+.title-flank-right .title-guardian.is-outer {
+  right: 6%;
+}
+
+.title-flank-right .title-guardian.is-inner {
+  right: 40%;
+}
+
+/* Single guardian per wing (1-2 deployed units on returning save) centers nicely in its wing */
+.title-flank.is-single-unit .title-guardian.is-inner {
+  left: 24%;
+}
+
+.title-flank-right.is-single-unit .title-guardian.is-inner {
+  left: auto;
+  right: 24%;
+}
+
+.title-guardian-sprite {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter:
+    drop-shadow(0 12px 18px rgba(0, 0, 0, 0.86))
+    drop-shadow(0 0 14px var(--title-rim));
+}
+
+.title-guardian-sprite img,
+.title-guardian-sprite svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Mirror right-flank sprites inward so both wings face the center crest */
+.title-flank-right .title-guardian-sprite {
+  transform: scaleX(-1);
+}
+
+.title-guardian[data-element="fire"] {
+  --title-rim: rgba(249, 115, 22, 0.44);
+  --title-floor: rgba(249, 115, 22, 0.24);
+}
+.title-guardian[data-element="water"] {
+  --title-rim: rgba(56, 189, 248, 0.42);
+  --title-floor: rgba(56, 189, 248, 0.22);
+}
+.title-guardian[data-element="nature"] {
+  --title-rim: rgba(52, 211, 153, 0.42);
+  --title-floor: rgba(52, 211, 153, 0.22);
+}
+.title-guardian[data-element="electric"] {
+  --title-rim: rgba(250, 204, 21, 0.46);
+  --title-floor: rgba(250, 204, 21, 0.24);
+}
+.title-guardian[data-element="light"] {
+  --title-rim: rgba(250, 235, 194, 0.48);
+  --title-floor: rgba(246, 220, 151, 0.26);
+}
+.title-guardian[data-element="shadow"] {
+  --title-rim: rgba(192, 132, 252, 0.44);
+  --title-floor: rgba(168, 85, 247, 0.22);
+}
+
+@keyframes titleGuardianFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) scaleY(1.015);
+  }
+}
+
+/* Center Focal Crest, Living Reliquary Centerpiece & Single Primary CTA Column */
+.title-center-column {
+  position: relative;
+  z-index: 6;
+  width: min(460px, 44%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(36px, 6.4cqh, 58px) 12px clamp(38px, 6.6cqh, 58px);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Living Floating Aether Reliquary Centerpiece (Strict GPU transform/opacity only) */
+.title-reliquary-core {
+  position: relative;
+  width: clamp(170px, 25.5cqh, 195px);
+  height: clamp(170px, 25.5cqh, 195px);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.title-screen-overlay.is-dismissing .title-reliquary-core {
+  transform: scale(1.22);
+  opacity: 0;
+}
+
+.reliquary-aura {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 235%;
+  height: 235%;
+  transform: translate(-50%, -50%) scale(1);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 244, 207, 0.28) 0%,
+    rgba(246, 220, 151, 0.16) 24%,
+    rgba(201, 146, 53, 0.07) 48%,
+    rgba(150, 102, 29, 0.02) 64%,
+    transparent 74%
+  );
+  will-change: transform, opacity;
+  animation: reliquaryAuraBreathe 4.6s ease-in-out infinite;
+  transition: opacity 0.28s ease;
+}
+
+@keyframes reliquaryAuraBreathe {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.reliquary-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 215%;
+  height: 215%;
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.42) 34%, transparent 66%);
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.42) 34%, transparent 66%);
+  will-change: transform, opacity;
+}
+
+.reliquary-rays-primary {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 244, 207, 0.17) 0deg 8deg,
+    transparent 8deg 30deg
+  );
+  animation: reliquaryRaysCW 42s linear infinite;
+}
+
+.reliquary-rays-secondary {
+  background: repeating-conic-gradient(
+    from 15deg,
+    rgba(230, 190, 99, 0.12) 0deg 5deg,
+    transparent 5deg 45deg
+  );
+  animation: reliquaryRaysCCW 58s linear infinite;
+}
+
+@keyframes reliquaryRaysCW {
+  0% {
+    opacity: 0.62;
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.98);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) rotate(180deg) scale(1.04);
+  }
+  100% {
+    opacity: 0.62;
+    transform: translate(-50%, -50%) rotate(360deg) scale(0.98);
+  }
+}
+
+@keyframes reliquaryRaysCCW {
+  0% {
+    opacity: 0.52;
+    transform: translate(-50%, -50%) rotate(360deg) scale(1.03);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) rotate(180deg) scale(0.97);
+  }
+  100% {
+    opacity: 0.52;
+    transform: translate(-50%, -50%) rotate(0deg) scale(1.03);
+  }
+}
+
+/* Grounded Elliptical Dais Rune Glow (Inversely Coupled to Lantern Hover) */
+.reliquary-dais-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -9%;
+  width: 112%;
+  height: 30%;
+  transform: translate3d(-50%, 0, 0) scale(1);
+  z-index: 1;
+  will-change: transform, opacity;
+  animation: reliquaryDaisPulse 4.6s ease-in-out infinite;
+}
+
+.reliquary-dais-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes reliquaryDaisPulse {
+  0%, 100% {
+    opacity: 0.94;
+    transform: translate3d(-50%, 0, 0) scale(0.94);
+  }
+  50% {
+    opacity: 0.62;
+    transform: translate3d(-50%, 0, 0) scale(1.07);
+  }
+}
+
+/* Two Counter-Rotating Tilted Gold Runic Orbit Rings */
+.reliquary-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.reliquary-orbit.is-outer {
+  width: 122%;
+  height: 122%;
+  transform: translate(-50%, -50%) perspective(520px) rotateX(69deg) rotateZ(-14deg);
+}
+
+.reliquary-orbit.is-inner {
+  width: 96%;
+  height: 96%;
+  transform: translate(-50%, -50%) perspective(520px) rotateX(67deg) rotateZ(18deg);
+}
+
+.reliquary-orbit-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  will-change: transform;
+}
+
+.reliquary-orbit.is-outer .reliquary-orbit-svg {
+  animation: reliquaryRingCW 28s linear infinite;
+}
+
+.reliquary-orbit.is-inner .reliquary-orbit-svg {
+  animation: reliquaryRingCCW 20s linear infinite;
+}
+
+@keyframes reliquaryRingCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes reliquaryRingCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Hovering Painterly Reliquary Artifact + Inner Crystal Heart Pulse */
+.reliquary-lantern-wrap {
+  position: relative;
+  z-index: 4;
+  width: 90%;
+  height: 108%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  animation: reliquaryHover 4.6s ease-in-out infinite;
+}
+
+.title-reliquary-art {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.reliquary-heart-glow {
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  z-index: 2;
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 252, 232, 0.72) 0%,
+    rgba(255, 240, 184, 0.38) 32%,
+    rgba(230, 190, 99, 0.14) 58%,
+    transparent 76%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: reliquaryCoreBreathe 3.2s ease-in-out infinite;
+}
+
+@keyframes reliquaryHover {
+  0%, 100% {
+    transform: translate3d(0, 4px, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes reliquaryCoreBreathe {
+  0%, 100% {
+    opacity: 0.48;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* 6 Rising Gold Ember Sparks Drifting Off the Lantern */
+.reliquary-sparks {
+  position: absolute;
+  inset: -14% -16%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.reliquary-spark {
+  position: absolute;
+  left: var(--sx, 50%);
+  top: var(--sy, 60%);
+  width: var(--ssize, 2.5px);
+  height: var(--ssize, 2.5px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf4 0%, #f6dc97 52%, transparent 100%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: reliquarySparkRise var(--sdur, 5s) ease-out var(--sdelay, 0s) infinite;
+}
+
+@keyframes reliquarySparkRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.45;
+    transform: translate3d(var(--sdx, 8px), -42px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--sdx, 8px) * 1.35), -68px, 0) scale(0.45);
+  }
+}
+
+/* Awaken Surge: Hovering/Focusing Primary CTA Gently Intensifies Reliquary Radiance */
+.title-screen-overlay:has(#btn-title-enter:hover) .reliquary-aura,
+.title-screen-overlay:has(#btn-title-enter:focus-visible) .reliquary-aura {
+  opacity: 1;
+}
+
+.title-screen-overlay:has(#btn-title-enter:hover) .title-reliquary-core,
+.title-screen-overlay:has(#btn-title-enter:focus-visible) .title-reliquary-core {
+  transform: scale(1.045);
+}
+
+.title-crest-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.title-emblem-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(246, 220, 151, 0.16) 0%, rgba(12, 11, 10, 0.72) 70%, transparent 100%);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 14px rgba(230, 190, 99, 0.34));
+}
+
+.title-emblem-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.title-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(246, 220, 151, 0.78);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
+}
+
+.title-wordmark {
+  margin: 0;
+  font-size: clamp(28px, 3.6cqw, 46px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: 0.11em;
+  background: linear-gradient(180deg, #fff8e2 0%, #f6dc97 38%, #d9a444 78%, #b37a24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 2px 0 rgba(5, 5, 5, 0.95))
+    drop-shadow(0 8px 22px rgba(0, 0, 0, 0.92))
+    drop-shadow(0 0 22px rgba(230, 190, 99, 0.28));
+}
+
+.title-crest-divider {
+  width: min(260px, 74%);
+  height: 10px;
+  margin-top: 2px;
+  background: url('../assets/ui/divider_brass_diamond.svg') center center / 100% 100% no-repeat;
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+}
+
+.title-tagline {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 228, 0.74);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.title-cta-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.title-enter-cta {
+  min-width: 224px;
+  min-height: 48px;
+  padding: 12px 36px;
+  border-radius: 14px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.title-save-status {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(12, 11, 10, 0.84);
+  border: 1px solid rgba(230, 190, 99, 0.32);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold-champagne);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.72);
+  white-space: nowrap;
+}
+
+/* Quiet Corner Controls */
+.title-corner-audio {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 8;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surf-panel-solid);
+  border: 1px solid var(--border-slate-strong);
+  color: var(--gold-champagne);
+  box-shadow: inset 0 1px 0 var(--bevel-top), 0 4px 14px rgba(0, 0, 0, 0.78);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.title-corner-audio:hover {
+  border-color: var(--gold-rim);
+  color: #fff6dc;
+}
+
+.title-corner-audio:active {
+  transform: scale(0.95);
+}
+
+.title-corner-audio.is-muted {
+  color: rgba(218, 206, 188, 0.56);
+  border-color: var(--border-slate);
+}
+
+.title-corner-version {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: rgba(250, 235, 194, 0.44);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.92);
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .title-corner-audio {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Mobile Landscape (852x393): explicit dvh sprite & Reliquary sizing, zero overlap & clean bottom clearance */
+@media (max-height: 500px) {
+  .title-center-column {
+    width: min(336px, 44%);
+    padding: 12px 8px 18px;
+  }
+
+  .title-crest-block {
+    gap: 2px;
+  }
+
+  .title-emblem-wrap {
+    width: 32px;
+    height: 32px;
+  }
+
+  .title-kicker {
+    font-size: 8px;
+    letter-spacing: 0.24em;
+  }
+
+  .title-wordmark {
+    font-size: clamp(20px, 5.8dvh, 25px);
+    letter-spacing: 0.09em;
+  }
+
+  .title-crest-divider {
+    width: min(176px, 70%);
+    height: 7px;
+    margin-top: 1px;
+  }
+
+  .title-tagline {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .title-reliquary-core {
+    width: clamp(96px, 26.5dvh, 112px);
+    height: clamp(96px, 26.5dvh, 112px);
+  }
+
+  .title-cta-block {
+    gap: 5px;
+  }
+
+  .title-enter-cta {
+    min-width: 192px;
+    min-height: 44px;
+    padding: 9px 28px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .title-save-status {
+    padding: 2px 10px;
+    font-size: 9.5px;
+    line-height: 1.25;
+  }
+
+  .title-flank {
+    width: 31%;
+  }
+
+  .title-guardian.is-inner {
+    width: clamp(110px, 34dvh, 142px);
+    height: clamp(110px, 34dvh, 142px);
+    bottom: 7%;
+  }
+
+  .title-guardian.is-outer {
+    width: clamp(90px, 28dvh, 116px);
+    height: clamp(90px, 28dvh, 116px);
+    bottom: 15%;
+  }
+
+  .title-flank-left .title-guardian.is-outer {
+    left: 4%;
+  }
+
+  .title-flank-left .title-guardian.is-inner {
+    left: 38%;
+  }
+
+  .title-flank-right .title-guardian.is-outer {
+    right: 4%;
+  }
+
+  .title-flank-right .title-guardian.is-inner {
+    right: 38%;
+  }
+
+  .title-corner-audio {
+    left: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .title-corner-version {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-bg-art,
+  .title-guardian,
+  .title-ember-layer .rq-ember-mote,
+  .title-reliquary-core,
+  .title-reliquary-core * {
+    animation: none;
+  }
+
+  .title-ember-layer,
+  .reliquary-sparks {
+    display: none;
   }
 }
 
