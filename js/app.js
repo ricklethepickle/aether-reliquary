@@ -270,6 +270,7 @@
     $('utility-drawer')?.classList.toggle('hidden', !AppState.utilityDrawerOpen);
     $('utility-drawer-backdrop')?.classList.toggle('hidden', !AppState.utilityDrawerOpen);
     if (AppState.utilityDrawerOpen) {
+      closeExplainPopover();
       renderUtilityDrawerSummary();
     }
   }
@@ -418,17 +419,44 @@
     $('badge-codex')?.classList.toggle('hidden', !dots.codex);
     $('badge-dailies')?.classList.toggle('hidden', !dots.dailies);
 
+    const unlocks = economy.getModeUnlocks ? economy.getModeUnlocks() : { forge: true, requirements: {} };
+    const forgeUnlocked = Boolean(unlocks.forge);
+    const forgeReq = unlocks.requirements?.forge || '2-1';
     const minForgeRecipe = economy.getRelicForgeRecipe
       ? economy.getRelicForgeRecipe(RARITY.EPIC, false)
       : { dust: 60, gold: 450 };
     const relicDustVal = Math.max(0, Math.floor(Number(economy.state.relicDust || 0)));
-    const canForgeRelic = relicDustVal >= (minForgeRecipe?.dust || 60) && gold >= (minForgeRecipe?.gold || 450);
+    const canForgeRelic = forgeUnlocked && relicDustVal >= (minForgeRecipe?.dust || 60) && gold >= (minForgeRecipe?.gold || 450);
     $('badge-forge')?.classList.toggle('hidden', !canForgeRelic);
     const navForgeBtn = $('nav-btn-forge');
     if (navForgeBtn) {
-      navForgeBtn.title = canForgeRelic
-        ? `Aether Relic Forge (${fmtNum(relicDustVal)} Dust — Ready to Forge!)`
-        : `Aether Relic Forge (${fmtNum(relicDustVal)} / ${minForgeRecipe?.dust || 60} Dust)`;
+      navForgeBtn.classList.toggle('is-mode-locked', !forgeUnlocked);
+      navForgeBtn.setAttribute('aria-disabled', forgeUnlocked ? 'false' : 'true');
+      navForgeBtn.title = !forgeUnlocked
+        ? `Clear Stage ${forgeReq} to unlock Relic Forge`
+        : canForgeRelic
+          ? `Aether Relic Forge (${fmtNum(relicDustVal)} Dust — Ready to Forge!)`
+          : `Aether Relic Forge (${fmtNum(relicDustVal)} / ${minForgeRecipe?.dust || 60} Dust)`;
+      let lockPip = navForgeBtn.querySelector('.nav-forge-lock-pip');
+      if (!forgeUnlocked) {
+        if (!lockPip) {
+          lockPip = document.createElement('span');
+          lockPip.className = 'nav-forge-lock-pip';
+          lockPip.setAttribute('aria-hidden', 'true');
+          lockPip.innerHTML = renderUiIcon('lock', 'rq-icon-xs');
+          navForgeBtn.appendChild(lockPip);
+        }
+      } else if (lockPip) {
+        lockPip.remove();
+      }
+    }
+    const drawerForgeBtn = $('btn-open-relic-forge');
+    if (drawerForgeBtn) {
+      drawerForgeBtn.classList.toggle('is-mode-locked', !forgeUnlocked);
+      drawerForgeBtn.setAttribute('aria-disabled', forgeUnlocked ? 'false' : 'true');
+      drawerForgeBtn.title = forgeUnlocked
+        ? 'Aether Relic Forge'
+        : `Clear Stage ${forgeReq} to unlock Relic Forge`;
     }
 
     const ftue = economy.getFtueStatus();
@@ -452,6 +480,310 @@
     renderFtueBanner();
     renderUtilityDrawerSummary();
     syncRealmsSubTabLocks();
+  }
+
+  // ========================================================================
+  // REUSABLE TAP-TO-EXPLAIN POPOVER & FIRST-VISIT MODE INTRO CARDS (v1.9.5)
+  // ========================================================================
+
+  const EXPLAIN_COPY = Object.freeze({
+    pwr: {
+      title: 'Squad Power (PWR)',
+      body: 'Combined combat rating of your deployed Squad based on levels, stars, and equipped Relics—compare it to a stage\'s Recommended Power.',
+    },
+    gold: {
+      title: 'Gold',
+      body: 'Primary coin earned from battles, sweeps, and chests to level up Guardians, enhance Relics, and craft in the Relic Forge.',
+    },
+    xp: {
+      title: 'Aether XP',
+      body: 'Experience essence spent in the Squad tab to raise Guardian levels and unlock higher base stats.',
+    },
+    gems: {
+      title: 'Aether Gems',
+      body: 'Premium crystals earned from stage clears, star chests, and dailies to Summon new Guardians in the Reliquary.',
+    },
+    sweeps: {
+      title: 'Daily Sweep Tickets',
+      body: 'Battles are free—spend a Sweep Ticket to instantly collect rewards from any 3★ cleared stage (refills to 10 every day).',
+    },
+    stars: {
+      title: 'Campaign Stars',
+      body: 'Earn up to 3★ per stage by winning with zero KOs to unlock Chapter Star Chests at 3★, 6★, and 9★ in each chapter.',
+    },
+    stat_hp: {
+      title: 'Health (HP)',
+      body: 'Total damage this Guardian can absorb before being knocked out in battle.',
+    },
+    stat_atk: {
+      title: 'Attack (ATK)',
+      body: 'Base offensive strength that scales this Guardian\'s Basic, Skill, and Ultimate damage (plus Burn and Poison ticks).',
+    },
+    stat_def: {
+      title: 'Defense (DEF)',
+      body: 'Armor that reduces incoming physical and elemental damage from enemy attacks.',
+    },
+    stat_spd: {
+      title: 'Speed (SPD)',
+      body: 'Determines turn order—Guardians with higher Speed act earlier each round.',
+    },
+    stat_crt: {
+      title: 'Crit Rate (CRT)',
+      body: 'Percentage chance for this Guardian\'s attacks to land a Critical Hit for bonus damage.',
+    },
+    stat_cdm: {
+      title: 'Crit Damage (CDM)',
+      body: 'Total damage multiplier applied whenever this Guardian lands a Critical Hit (e.g., 150% deals 1.5× normal damage).',
+    },
+    formation_rows: {
+      title: 'Frontline vs. Backline',
+      body: 'Frontline slots (F1–F3) absorb direct front-row strikes for tanks and bruisers, while Backline slots (B1–B3) shelter fragile strikers and healers.',
+    },
+  });
+
+  const WEATHER_EXPLAIN_COPY = Object.freeze({
+    volcanic_heat: {
+      title: 'Volcanic Heat (Ch. 1)',
+      body: 'Fire Guardians gain +15% Attack, and all Burn effects deal +20% extra damage each turn.',
+    },
+    abyssal_tide: {
+      title: 'Abyssal Tide (Ch. 2)',
+      body: 'Water Guardians gain +15% Defense, and all healing effects restore +15% more HP.',
+    },
+    static_storm: {
+      title: 'Static Storm (Ch. 3)',
+      body: 'Electric and Nature Guardians gain +12% Speed, and all Stun effects have +10% higher chance to land.',
+    },
+    eclipse_veil: {
+      title: 'Eclipse Veil (Ch. 4)',
+      body: 'Light and Shadow Guardians gain +15% Crit Rate, and every unit gains +10 bonus Rage whenever hit.',
+    },
+    aether_convergence: {
+      title: 'Aether Convergence (Ch. 5)',
+      body: 'Every unit gains +10% Crit Damage, and back-to-back Ultimate Chains and Duo Pacts hit 10% harder.',
+    },
+  });
+
+  const MODE_INTRO_COPY = Object.freeze({
+    summon: {
+      title: 'Welcome to Aether Summon',
+      body: 'Spend Aether Gems to recruit new Guardians—duplicates convert into Shards to Star-Up your squad, with a guaranteed Mythic within 50 pulls.',
+    },
+    spire: {
+      title: 'Welcome to Aether Spire',
+      body: 'Climb a 15-floor roguelike gauntlet where HP and Rage carry over between fights and every floor grants a stackable Run Blessing.',
+    },
+    forge: {
+      title: 'Welcome to Relic Forge',
+      body: 'Salvage spare Relics into Dust, then transmute it here into targeted Epic or Mythic Set pieces for your favorite Guardians.',
+    },
+    arena: {
+      title: 'Welcome to Aether Arena',
+      body: 'Test your 6-Guardian lineup against rival squads to climb divisions, claim daily Arena chests, or trade offline Friend Duel codes.',
+    },
+    worldboss: {
+      title: 'Welcome to World Boss Trial',
+      body: 'Bring your best single-target team for a 10-round raid—Stagger-break the colossal boss, crush its Molten Cores, and unlock weekly reward chests.',
+    },
+  });
+
+  const _explainState = {
+    open: false,
+    anchorEl: null,
+    key: null,
+    introMode: null,
+    suppressDocClick: false,
+    suppressTimerId: null,
+  };
+
+  function closeExplainPopover() {
+    const pop = $('rq-explain-popover');
+    if (pop) {
+      pop.classList.add('hidden');
+      pop.classList.remove('is-intro', 'is-lock');
+    }
+    const pendingIntro = _explainState.introMode;
+    _explainState.open = false;
+    _explainState.anchorEl = null;
+    _explainState.key = null;
+    _explainState.introMode = null;
+    if (pendingIntro) {
+      economy.markModeIntroSeen(pendingIntro);
+    }
+  }
+
+  function resolveExplainEntry(key) {
+    if (!key) return null;
+    if (EXPLAIN_COPY[key]) return EXPLAIN_COPY[key];
+    if (key.startsWith('weather:')) {
+      const wid = key.slice('weather:'.length);
+      if (WEATHER_EXPLAIN_COPY[wid]) return WEATHER_EXPLAIN_COPY[wid];
+      const w = getFieldWeatherById?.(wid);
+      if (w) return { title: w.name, body: w.description };
+    }
+    return null;
+  }
+
+  function positionExplainPopover(anchorEl, align = 'anchor') {
+    const pop = $('rq-explain-popover');
+    const shell = $('app-shell');
+    if (!pop || !shell) return;
+
+    const shellRect = shell.getBoundingClientRect();
+    const shellStyle = window.getComputedStyle(shell);
+    const safeL = parseFloat(shellStyle.getPropertyValue('--safe-l')) || 0;
+    const safeR = parseFloat(shellStyle.getPropertyValue('--safe-r')) || 0;
+    const padX = 10;
+    const padY = 8;
+    const minLeft = safeL + padX;
+    const maxRight = shellRect.width - safeR - padX;
+
+    const popW = pop.offsetWidth || 260;
+    const popH = pop.offsetHeight || 76;
+
+    let left = (shellRect.width - popW) / 2;
+    let top = 52;
+
+    if (align === 'modal-top' && anchorEl && anchorEl.getBoundingClientRect) {
+      const r = anchorEl.getBoundingClientRect();
+      const relLeft = r.left - shellRect.left;
+      const relTop = r.top - shellRect.top;
+      left = relLeft + (r.width - popW) / 2;
+      top = relTop + 44;
+    } else if (align === 'top-center') {
+      const workspace = $('app-workspace');
+      if (workspace) {
+        const wr = workspace.getBoundingClientRect();
+        left = (wr.left - shellRect.left) + (wr.width - popW) / 2;
+        top = (wr.top - shellRect.top) + 52;
+      } else {
+        left = (shellRect.width - popW) / 2;
+        top = 52;
+      }
+    } else if (anchorEl && anchorEl.getBoundingClientRect) {
+      const r = anchorEl.getBoundingClientRect();
+      const relLeft = r.left - shellRect.left;
+      const relTop = r.top - shellRect.top;
+      const relBottom = r.bottom - shellRect.top;
+
+      left = relLeft + (r.width - popW) / 2;
+      const belowTop = relBottom + 7;
+      const aboveTop = relTop - popH - 7;
+      if (belowTop + popH <= shellRect.height - padY) {
+        top = belowTop;
+      } else if (aboveTop >= padY) {
+        top = aboveTop;
+      } else {
+        top = Math.max(padY, shellRect.height - popH - padY);
+      }
+    }
+
+    const clampedLeft = Math.max(minLeft, Math.min(left, maxRight - popW));
+    const clampedTop = Math.max(padY, Math.min(top, shellRect.height - popH - padY));
+    pop.style.left = `${Math.round(clampedLeft)}px`;
+    pop.style.top = `${Math.round(clampedTop)}px`;
+  }
+
+  function openExplainPopover(opts = {}) {
+    const pop = $('rq-explain-popover');
+    const titleEl = $('rq-explain-title');
+    const bodyEl = $('rq-explain-body');
+    const footerEl = $('rq-explain-footer');
+    if (!pop || !titleEl || !bodyEl) return false;
+
+    const {
+      key = null,
+      title = '',
+      body = '',
+      anchorEl = null,
+      variant = 'explain',
+      introMode = null,
+      align = 'anchor',
+      iconHtml = '',
+    } = opts;
+
+    // Toggle off if tapping the exact same explain trigger again
+    if (
+      variant === 'explain' &&
+      _explainState.open &&
+      !_explainState.introMode &&
+      key &&
+      _explainState.key === key &&
+      _explainState.anchorEl === anchorEl
+    ) {
+      closeExplainPopover();
+      return false;
+    }
+
+    // If replacing an active intro card, mark the previous intro seen first
+    if (_explainState.open && _explainState.introMode && _explainState.introMode !== introMode) {
+      economy.markModeIntroSeen(_explainState.introMode);
+    }
+
+    titleEl.innerHTML = iconHtml ? `${iconHtml}<span>${title}</span>` : title;
+    bodyEl.textContent = body;
+    pop.classList.remove('hidden', 'is-intro', 'is-lock');
+    if (variant === 'intro') pop.classList.add('is-intro');
+    if (variant === 'lock') pop.classList.add('is-lock');
+    if (footerEl) footerEl.classList.toggle('hidden', variant !== 'intro');
+
+    _explainState.open = true;
+    _explainState.anchorEl = anchorEl;
+    _explainState.key = key;
+    _explainState.introMode = variant === 'intro' ? introMode : null;
+
+    // Prevent the opening click from bubbling into the document outside-click listener on the same tick
+    _explainState.suppressDocClick = true;
+    if (_explainState.suppressTimerId) window.clearTimeout(_explainState.suppressTimerId);
+    _explainState.suppressTimerId = window.setTimeout(() => {
+      _explainState.suppressDocClick = false;
+      _explainState.suppressTimerId = null;
+    }, 0);
+
+    positionExplainPopover(anchorEl, align);
+    return true;
+  }
+
+  function showModeLockedPopover(modeKey, anchorEl) {
+    const unlocks = economy.getModeUnlocks ? economy.getModeUnlocks() : { requirements: {} };
+    const req = unlocks.requirements?.[modeKey] || '1-3';
+    const modeNames = {
+      spire: 'Aether Spire',
+      forge: 'Relic Forge',
+      arena: 'Aether Arena',
+      worldboss: 'World Boss Trial',
+      nightmare: 'Nightmare Realms',
+    };
+    const name = modeNames[modeKey] || 'this mode';
+    const msg = `Clear Stage ${req} to unlock ${name}.`;
+    if (anchorEl && anchorEl.getBoundingClientRect && anchorEl.getBoundingClientRect().width > 0) {
+      openExplainPopover({
+        key: `lock:${modeKey}`,
+        variant: 'lock',
+        title: `${name} Locked`,
+        body: msg,
+        anchorEl,
+        iconHtml: renderUiIcon('lock', 'rq-icon-xs text-amber-300 shrink-0'),
+      });
+    } else {
+      showToast(`🔒 ${msg}`, 'warn');
+    }
+  }
+
+  function maybeShowModeIntro(modeKey, opts = {}) {
+    if (!modeKey || !MODE_INTRO_COPY[modeKey]) return false;
+    if (economy.hasSeenModeIntro && economy.hasSeenModeIntro(modeKey)) return false;
+    const copy = MODE_INTRO_COPY[modeKey];
+    return openExplainPopover({
+      key: `intro:${modeKey}`,
+      variant: 'intro',
+      introMode: modeKey,
+      title: copy.title,
+      body: copy.body,
+      anchorEl: opts.anchorEl || null,
+      align: opts.align || (opts.anchorEl ? 'anchor' : 'top-center'),
+      iconHtml: renderUiIcon('spark', 'rq-icon-xs text-amber-300 shrink-0'),
+    });
   }
 
   function syncRealmsSubTabLocks() {
@@ -1348,6 +1680,7 @@
 
   function switchTab(tabName, options = {}) {
     if (!options.silent && tabName !== 'battle') SoundFX.playUiTab();
+    closeExplainPopover();
     const prevTab = AppState.activeTab;
     AppState.activeTab = tabName;
     if (AppState.utilityDrawerOpen) setUtilityDrawerOpen(false);
@@ -1375,7 +1708,12 @@
       CampaignMap?.stopParticles?.();
     }
     if (tabName === 'squad') renderSquadScreen();
-    if (tabName === 'summon') renderSummonScreen();
+    if (tabName === 'summon') {
+      renderSummonScreen();
+      if (!options.silent) {
+        maybeShowModeIntro('summon', { anchorEl: $('summon-banner-tabs') || $('view-summon'), align: 'top-center' });
+      }
+    }
     if (tabName === 'campaign') renderActiveRealmsView();
     if (tabName === 'battle') {
       updateBattleLiveChrome();
@@ -1395,6 +1733,8 @@
       showToast,
       switchTab,
       returnToRealms,
+      closeExplainPopover,
+      maybeShowModeIntro,
       renderRelicLootCardHTML,
       renderFormationPresetBarHTML,
       bindFormationPresetBar,
@@ -1422,20 +1762,20 @@
     };
   }
 
-  function switchRealmsSubTab(subTab) {
+  function switchRealmsSubTab(subTab, options = {}) {
     const prevSub = AppState.realmsSubTab;
     const requested = ['campaign', 'spire', 'worldboss', 'arena'].includes(subTab) ? subTab : 'campaign';
     const unlocks = economy.getModeUnlocks ? economy.getModeUnlocks() : { campaign: true, spire: true, worldboss: true, arena: true, requirements: {} };
     if (requested !== 'campaign' && !unlocks[requested]) {
-      const modeNames = { arena: 'Aether Arena', spire: 'Aether Spire', worldboss: 'World Boss Trial' };
-      const req = unlocks.requirements?.[requested] || '1-3';
-      showToast(`🔒 Clear Stage ${req} to unlock ${modeNames[requested] || 'this mode'}!`, 'warn');
+      const lockedAnchor = options.anchorEl || document.querySelector(`.realms-sub-btn[data-realms-sub="${requested}"]`);
+      showModeLockedPopover(requested, lockedAnchor);
       if (prevSub && prevSub !== requested && (prevSub === 'campaign' || unlocks[prevSub])) {
         syncRealmsSubTabLocks();
         return;
       }
       AppState.realmsSubTab = 'campaign';
     } else {
+      closeExplainPopover();
       AppState.realmsSubTab = requested;
     }
     const sub = AppState.realmsSubTab;
@@ -1491,6 +1831,11 @@
     });
 
     renderActiveRealmsView();
+
+    if (sub !== 'campaign' && AppState.activeTab === 'campaign' && !options.silent) {
+      const subBtn = document.querySelector(`.realms-sub-btn[data-realms-sub="${sub}"]`);
+      maybeShowModeIntro(sub, { anchorEl: subBtn, align: subBtn ? 'anchor' : 'top-center' });
+    }
   }
 
   function renderActiveRealmsView() {
@@ -5340,7 +5685,9 @@
     });
   }
 
-  function renderSquadScreen() {
+  function renderSquadScreen(options = {}) {
+    const rosterScrollEl = document.querySelector('#squad-left-pane .squad-roster-scroll');
+    const savedRosterScrollTop = options.resetRosterScroll ? 0 : (rosterScrollEl ? rosterScrollEl.scrollTop : 0);
     const squad = economy.getActiveSquad();
     const activeCount = squad.filter((s) => !s.empty).length;
     const redDots = economy.getRedDots();
@@ -5400,7 +5747,7 @@
         ? 'Ready to Star-Up!'
         : 'Empty Relic slot (spare gear available)';
       return `
-        <button type="button" data-slot="${slot.slotIndex}" data-element="${c.element}" title="${c.name} Lv.${c.level} (${rowLabel} • ${isFront ? 'Front' : 'Back'}) — Click to inspect or swap" class="squad-slot-btn squad-slot-tile ${isFront ? 'is-front-slot' : 'is-back-slot'} cursor-pointer transition ${
+        <button type="button" data-slot="${slot.slotIndex}" data-creature-id="${c.id}" data-element="${c.element}" title="${c.name} Lv.${c.level} (${rowLabel} • ${isFront ? 'Front' : 'Back'}) — Click to inspect or swap" class="squad-slot-btn squad-slot-tile ${isFront ? 'is-front-slot' : 'is-back-slot'} cursor-pointer transition ${
           isSelected
             ? 'is-slot-selected'
             : isInspected
@@ -5481,7 +5828,7 @@
       btn.addEventListener('click', () => {
         SoundFX.playUiLatch();
         AppState.rosterFilter = btn.dataset.filter;
-        renderSquadScreen();
+        renderSquadScreen({ resetRosterScroll: true });
       });
     });
 
@@ -5597,10 +5944,21 @@
             AppState.selectedRelicSlot = null;
             AppState.confirmingUnitReset = false;
             AppState.swappingCultivation = false;
-            renderSquadScreen();
+            // Fast-path: update selection rings in place so the roster never rebuilds or snaps scroll
+            $('squad-roster-grid').querySelectorAll('.roster-card').forEach((el) => {
+              el.classList.toggle('is-inspected', el.dataset.creatureId === cid);
+            });
+            $('squad-formation-grid').querySelectorAll('.squad-slot-btn').forEach((el) => {
+              el.classList.toggle('is-slot-inspected', el.dataset.creatureId === cid);
+            });
+            renderSquadInlineInspector();
           }
         });
       });
+    }
+
+    if (rosterScrollEl) {
+      rosterScrollEl.scrollTop = savedRosterScrollTop;
     }
 
     renderSquadInlineInspector();
@@ -5636,6 +5994,7 @@
     }
 
     const changedGuardian = container.dataset.lastCreatureId !== id;
+    const savedInspectorScrollTop = changedGuardian ? 0 : container.scrollTop;
     if (changedGuardian) {
       AppState.sanctuaryMoreExpanded = false;
     }
@@ -5648,6 +6007,8 @@
         if (!$('creature-modal')?.classList.contains('hidden')) renderCreatureModal();
       },
     });
+
+    container.scrollTop = savedInspectorScrollTop;
 
     if (changedGuardian) {
       triggerEnterAnim(container, 'ui-inspector-enter');
@@ -6024,12 +6385,12 @@
           </div>
 
           <div class="sanctuary-stat-grid grid grid-cols-3 gap-1.5 text-[11px] pt-0.5 tabular-nums">
-            <div class="sanctuary-stat-tablet"><span class="sanctuary-stat-label">${renderUiIcon('stat_hp', 'rq-icon-xs rq-icon-brass')}HP</span><b class="text-emerald-300 shrink-0">${fmtNum(stats.hp)}</b></div>
-            <div class="sanctuary-stat-tablet"><span class="sanctuary-stat-label">${renderUiIcon('stat_atk', 'rq-icon-xs rq-icon-brass')}ATK</span><b class="text-rose-300 shrink-0">${fmtNum(stats.atk)}</b></div>
-            <div class="sanctuary-stat-tablet"><span class="sanctuary-stat-label">${renderUiIcon('stat_def', 'rq-icon-xs rq-icon-brass')}DEF</span><b class="text-sky-300 shrink-0">${fmtNum(stats.def)}</b></div>
-            <div class="sanctuary-stat-tablet"><span class="sanctuary-stat-label">${renderUiIcon('stat_spd', 'rq-icon-xs rq-icon-brass')}SPD</span><b class="text-amber-200 shrink-0">${stats.spd}</b></div>
-            <div class="sanctuary-stat-tablet"><span class="sanctuary-stat-label">${renderUiIcon('stat_crt', 'rq-icon-xs rq-icon-brass')}CRT</span><b class="text-yellow-300 shrink-0">${Math.round(stats.critRate * 100)}%</b></div>
-            <div class="sanctuary-stat-tablet"><span class="sanctuary-stat-label">${renderUiIcon('stat_cdm', 'rq-icon-xs rq-icon-brass')}CDM</span><b class="text-orange-300 shrink-0">${Math.round(stats.critDmg * 100)}%</b></div>
+            <div data-explain="stat_hp" role="button" tabindex="0" aria-haspopup="dialog" title="Health (Tap to explain)" class="sanctuary-stat-tablet is-explain-trigger"><span class="sanctuary-stat-label">${renderUiIcon('stat_hp', 'rq-icon-xs rq-icon-brass')}HP</span><b class="text-emerald-300 shrink-0">${fmtNum(stats.hp)}</b></div>
+            <div data-explain="stat_atk" role="button" tabindex="0" aria-haspopup="dialog" title="Attack (Tap to explain)" class="sanctuary-stat-tablet is-explain-trigger"><span class="sanctuary-stat-label">${renderUiIcon('stat_atk', 'rq-icon-xs rq-icon-brass')}ATK</span><b class="text-rose-300 shrink-0">${fmtNum(stats.atk)}</b></div>
+            <div data-explain="stat_def" role="button" tabindex="0" aria-haspopup="dialog" title="Defense (Tap to explain)" class="sanctuary-stat-tablet is-explain-trigger"><span class="sanctuary-stat-label">${renderUiIcon('stat_def', 'rq-icon-xs rq-icon-brass')}DEF</span><b class="text-sky-300 shrink-0">${fmtNum(stats.def)}</b></div>
+            <div data-explain="stat_spd" role="button" tabindex="0" aria-haspopup="dialog" title="Speed (Tap to explain)" class="sanctuary-stat-tablet is-explain-trigger"><span class="sanctuary-stat-label">${renderUiIcon('stat_spd', 'rq-icon-xs rq-icon-brass')}SPD</span><b class="text-amber-200 shrink-0">${stats.spd}</b></div>
+            <div data-explain="stat_crt" role="button" tabindex="0" aria-haspopup="dialog" title="Crit Rate (Tap to explain)" class="sanctuary-stat-tablet is-explain-trigger"><span class="sanctuary-stat-label">${renderUiIcon('stat_crt', 'rq-icon-xs rq-icon-brass')}CRT</span><b class="text-yellow-300 shrink-0">${Math.round(stats.critRate * 100)}%</b></div>
+            <div data-explain="stat_cdm" role="button" tabindex="0" aria-haspopup="dialog" title="Crit Damage (Tap to explain)" class="sanctuary-stat-tablet is-explain-trigger"><span class="sanctuary-stat-label">${renderUiIcon('stat_cdm', 'rq-icon-xs rq-icon-brass')}CDM</span><b class="text-orange-300 shrink-0">${Math.round(stats.critDmg * 100)}%</b></div>
           </div>
         </div>
       </div>
@@ -6358,7 +6719,13 @@
       });
     });
 
-    containerEl.querySelector('#btn-relic-forge-open')?.addEventListener('click', () => {
+    containerEl.querySelector('#btn-relic-forge-open')?.addEventListener('click', (ev) => {
+      const unlocks = economy.getModeUnlocks ? economy.getModeUnlocks() : { forge: true };
+      if (!unlocks.forge) {
+        SoundFX.playUiLatch();
+        showModeLockedPopover('forge', ev.currentTarget);
+        return;
+      }
       SoundFX.click();
       ModesUI?.openRelicForgeModal(getModesUiContext(), {
         onForged: () => {
@@ -7234,10 +7601,10 @@
               </div>
             </div>
             ${stWeather ? `
-              <div class="camp-weather-pill banner-content mt-1.5 px-2 py-0.5 rounded-lg border text-[10.5px] font-bold ${stWeather.badgeClass}" title="${stWeather.name}: ${stWeather.description}">
+              <div data-explain="weather:${stWeather.id}" role="button" tabindex="0" aria-haspopup="dialog" class="camp-weather-pill is-explain-trigger banner-content mt-1.5 px-2 py-0.5 rounded-lg border text-[10.5px] font-bold ${stWeather.badgeClass}" title="${stWeather.name} (Tap for effect)">
                 <span class="whitespace-nowrap inline-flex items-center gap-1">${renderIconGlyph(stWeather.icon, 'rq-icon-xs')} ${stWeather.name}</span>
-                <span class="camp-weather-desc-full font-normal opacity-90">• ${stWeather.description}</span>
-                <span class="camp-weather-desc-short font-normal opacity-90">• ${stWeather.short || stWeather.description}</span>
+                <span class="camp-weather-cue-text">• Tap for effect</span>
+                <span class="camp-weather-info-mark" aria-hidden="true">i</span>
               </div>
             ` : ''}
           </div>
@@ -8291,11 +8658,66 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (_explainState.open) closeExplainPopover();
         closeBattleAnomalyPopover();
         if (AppState.utilityDrawerOpen) setUtilityDrawerOpen(false);
         if (AppState.battleLogOpen) setBattleLogOpen(false);
         if (AppState.inspectingBattleUnitId) closeBattleUnitInspector();
       }
+    });
+
+    // Global Delegated Tap-to-Explain Popover Triggers & Outside-Tap Dismiss (v1.9.5)
+    const triggerExplainFromElement = (triggerEl) => {
+      if (!triggerEl) return;
+      const key = triggerEl.dataset.explain;
+      const entry = resolveExplainEntry(key);
+      if (!entry) return;
+      SoundFX.playUiLatch();
+      openExplainPopover({
+        key,
+        variant: 'explain',
+        title: entry.title,
+        body: entry.body,
+        anchorEl: triggerEl,
+      });
+    };
+
+    $('app-shell')?.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-explain]');
+      if (!trigger) return;
+      e.stopPropagation();
+      triggerExplainFromElement(trigger);
+    });
+
+    $('app-shell')?.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const trigger = e.target.closest('[data-explain]');
+      if (!trigger || trigger.tagName === 'BUTTON') return;
+      e.preventDefault();
+      triggerExplainFromElement(trigger);
+    });
+
+    $('btn-close-explain-popover')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      SoundFX.playUiClose();
+      closeExplainPopover();
+    });
+
+    $('btn-ack-explain-popover')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      SoundFX.playUiClose();
+      closeExplainPopover();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!_explainState.open || _explainState.suppressDocClick) return;
+      if (e.target.closest('#rq-explain-popover')) return;
+      if (e.target.closest('[data-explain]')) return;
+      closeExplainPopover();
+    });
+
+    window.addEventListener('resize', () => {
+      if (_explainState.open) closeExplainPopover();
     });
 
     // Reliquary Codex Modal
@@ -8452,11 +8874,11 @@
       }
     });
 
-    // Realms 3-Mode Switcher (Campaign / Spire / Arena)
+    // Realms 4-Mode Switcher (Story / Spire / Boss / Arena)
     document.querySelectorAll('.realms-sub-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         SoundFX.playUiTab();
-        switchRealmsSubTab(btn.dataset.realmsSub);
+        switchRealmsSubTab(btn.dataset.realmsSub, { anchorEl: btn });
       });
     });
 
@@ -8495,7 +8917,13 @@
     });
 
     // Relic Forge Modal Open & Close (shared by #nav-btn-forge rail plaque and #btn-open-relic-forge drawer tile)
-    const openRelicForgeFromChrome = () => {
+    const openRelicForgeFromChrome = (ev) => {
+      const unlocks = economy.getModeUnlocks ? economy.getModeUnlocks() : { forge: true };
+      if (!unlocks.forge) {
+        SoundFX.playUiLatch();
+        showModeLockedPopover('forge', ev?.currentTarget || $('nav-btn-forge'));
+        return;
+      }
       SoundFX.playUiTab();
       setUtilityDrawerOpen(false);
       ModesUI?.openRelicForgeModal(getModesUiContext(), {

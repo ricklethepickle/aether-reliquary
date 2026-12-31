@@ -486,7 +486,7 @@
                 <span class="camp-chapter-title font-display text-xs font-extrabold tracking-wider ${isNightmare ? 'text-rose-200' : 'text-amber-200'} uppercase">
                   Ch.${chNum} • ${mapMeta.name}
                 </span>
-                ${chWeather ? `<span class="camp-chapter-buff-pill px-1.5 py-0.5 rounded border text-[9px] font-bold inline-flex items-center gap-1 ${chWeather.badgeClass}" title="${chWeather.description}">${renderIconGlyph(chWeather.icon, 'rq-icon-xs')} ${chWeather.name}</span>` : ''}
+                ${chWeather ? `<span data-explain="weather:${chWeather.id}" role="button" tabindex="0" aria-haspopup="dialog" class="camp-chapter-buff-pill is-explain-trigger px-1.5 py-0.5 rounded border text-[9px] font-bold inline-flex items-center gap-1 ${chWeather.badgeClass}" title="${chWeather.name} (Tap for effect)">${renderIconGlyph(chWeather.icon, 'rq-icon-xs')} ${chWeather.name}</span>` : ''}
               </div>
               <div class="camp-chapter-tagline text-[10px] text-slate-300/90 truncate hidden sm:block">${mapMeta.tagline}</div>
             </div>

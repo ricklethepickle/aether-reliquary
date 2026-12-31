@@ -318,6 +318,7 @@
         },
         campaignChapterChests: {},
         seenStoryBeats: {},
+        seenModeIntros: {},
         ftue: {
           skipped: false,
           completed: false,
@@ -827,6 +828,31 @@
           completed: isVeteran,
           claimedBonus: isVeteran,
         };
+      }
+
+      // Safely hydrate one-time mode welcome cards (fresh saves see intros; veteran saves auto-seed modes already played)
+      const modeIntroKeys = ['summon', 'spire', 'forge', 'arena', 'worldboss'];
+      const rawIntros = raw?.seenModeIntros;
+      if (rawIntros && typeof rawIntros === 'object') {
+        base.seenModeIntros = {};
+        for (const mk of modeIntroKeys) {
+          if (rawIntros[mk]) base.seenModeIntros[mk] = true;
+        }
+      } else {
+        const clearedMap = base.campaign?.cleared || {};
+        const isFreshSave = (base.totalPulls || 0) === 0 && Object.keys(clearedMap).length === 0;
+        base.seenModeIntros = isFreshSave
+          ? {}
+          : {
+              summon: (base.totalPulls || 0) > 0,
+              spire: (base.spire?.bestFloor || 0) > 0 || (base.spire?.currentFloor || 1) > 1,
+              forge: (base.relicDust || 0) > 0 || (base.relics?.length || 0) > 4 || Boolean(clearedMap['2-1']),
+              arena:
+                (base.arena?.wins || 0) > 0 ||
+                (base.arena?.losses || 0) > 0 ||
+                (base.arena?.rating || ECONOMY_CONFIG.ARENA_START_RATING) !== ECONOMY_CONFIG.ARENA_START_RATING,
+              worldboss: (base.worldBoss?.bestDamage || 0) > 0 || (base.worldBoss?.runsThisWeek || 0) > 0,
+            };
       }
 
       // Safely hydrate Squad Formation Presets (Story / Boss / Arena — backwards-compatible)
@@ -4466,18 +4492,24 @@
       const highestIdx = Math.max(0, Number(this.state.campaign?.highestUnlockedIndex) || 0);
       const hasCleared = (stageId) => Boolean(cleared[stageId]);
 
-      const arenaUnlocked =
+      const spireUnlocked =
         hasCleared('1-3') ||
         highestIdx >= 3 ||
+        (this.state.spire?.bestFloor || 0) > 0 ||
+        (this.state.spire?.currentFloor || 1) > 1;
+
+      const forgeUnlocked =
+        hasCleared('2-1') ||
+        highestIdx >= 4 ||
+        (this.state.relicDust || 0) > 0 ||
+        (this.state.relics?.length || 0) > 4;
+
+      const arenaUnlocked =
+        hasCleared('2-2') ||
+        highestIdx >= 5 ||
         (this.state.arena?.wins || 0) > 0 ||
         (this.state.arena?.losses || 0) > 0 ||
         (this.state.arena?.rating || ECONOMY_CONFIG.ARENA_START_RATING) !== ECONOMY_CONFIG.ARENA_START_RATING;
-
-      const spireUnlocked =
-        hasCleared('2-2') ||
-        highestIdx >= 5 ||
-        (this.state.spire?.bestFloor || 0) > 0 ||
-        (this.state.spire?.currentFloor || 1) > 1;
 
       const worldBossUnlocked =
         hasCleared('3-1') ||
@@ -4487,17 +4519,35 @@
 
       return {
         campaign: true,
-        arena: arenaUnlocked,
         spire: spireUnlocked,
+        forge: forgeUnlocked,
+        arena: arenaUnlocked,
         worldboss: worldBossUnlocked,
         nightmare: this.isNightmareUnlocked(),
         requirements: {
-          arena: '1-3',
-          spire: '2-2',
+          spire: '1-3',
+          forge: '2-1',
+          arena: '2-2',
           worldboss: '3-1',
           nightmare: '4-3',
         },
       };
+    }
+
+    hasSeenModeIntro(modeKey) {
+      if (!modeKey) return true;
+      return Boolean(this.state.seenModeIntros?.[modeKey]);
+    }
+
+    markModeIntroSeen(modeKey) {
+      if (!modeKey) return false;
+      if (!this.state.seenModeIntros || typeof this.state.seenModeIntros !== 'object') {
+        this.state.seenModeIntros = {};
+      }
+      if (this.state.seenModeIntros[modeKey]) return false;
+      this.state.seenModeIntros[modeKey] = true;
+      this.saveState();
+      return true;
     }
 
     // ======================================================================

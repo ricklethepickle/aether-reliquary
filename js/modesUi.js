@@ -2479,11 +2479,18 @@
     _relicForgeState.lastForged = null;
     _relicForgeState.justForged = false;
     _relicForgeState.onForged = typeof options.onForged === 'function' ? options.onForged : null;
+    _relicForgeState.closeExplainPopover = typeof ctx?.closeExplainPopover === 'function' ? ctx.closeExplainPopover : null;
+    ctx?.closeExplainPopover?.();
     document.getElementById('relic-forge-modal')?.classList.remove('hidden');
     renderRelicForgeModal(ctx);
+    ctx?.maybeShowModeIntro?.('forge', {
+      anchorEl: document.querySelector('#relic-forge-modal .forge-modal-shell'),
+      align: 'modal-top',
+    });
   }
 
   function closeRelicForgeModal() {
+    _relicForgeState.closeExplainPopover?.();
     document.getElementById('relic-forge-modal')?.classList.add('hidden');
   }
 

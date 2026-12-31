@@ -1,5 +1,5 @@
-/* Aether Reliquary — Lightweight Offline PWA Service Worker (v1.9.4 • v64) */
-const CACHE_NAME = 'aether-reliquary-shell-v64';
+/* Aether Reliquary — Lightweight Offline PWA Service Worker (v1.9.5 • v65) */
+const CACHE_NAME = 'aether-reliquary-shell-v65';
 
 const CORE_ASSETS = [
   './',

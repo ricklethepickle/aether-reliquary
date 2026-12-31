@@ -14632,6 +14632,321 @@ html, body {
   }
 }
 
+/* ========================================================================
+   v1.9.5 • Cache v65 — Tap-to-Explain Popover, Progressive Mode Locks &
+   Zero-Shift First-Visit Mode Welcome Cards (Black Velvet Obsidian)
+   ======================================================================== */
+
+#rq-explain-popover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 75;
+  width: max-content;
+  min-width: 210px;
+  max-width: min(296px, calc(100% - 20px - var(--safe-l, 0px) - var(--safe-r, 0px)));
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surf-panel-solid);
+  border: 1px solid var(--gold-rim);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(5, 5, 5, 0.92),
+    inset 0 1px 0 rgba(250, 235, 194, 0.14);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #ece6db;
+  pointer-events: auto;
+  animation: rqExplainIn 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#rq-explain-popover.hidden {
+  display: none;
+}
+
+#rq-explain-popover.is-intro {
+  max-width: min(352px, calc(100% - 24px - var(--safe-l, 0px) - var(--safe-r, 0px)));
+  padding: 10px 13px;
+  border-color: var(--gold-rim);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.84),
+    0 0 0 1px rgba(5, 5, 5, 0.95),
+    0 0 18px rgba(230, 190, 99, 0.14),
+    inset 0 1px 0 rgba(250, 235, 194, 0.18);
+}
+
+#rq-explain-popover.is-lock {
+  border-color: rgba(230, 190, 99, 0.72);
+}
+
+@keyframes rqExplainIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rq-explain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.rq-explain-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--gold-champagne);
+  line-height: 1.25;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.rq-explain-close {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(230, 190, 99, 0.32);
+  background: rgba(25, 23, 22, 0.92);
+  color: var(--gold-champagne);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.rq-explain-close:hover,
+.rq-explain-close:focus-visible {
+  border-color: var(--gold-rim);
+  color: #ffffff;
+  background: rgba(42, 36, 28, 0.95);
+  outline: none;
+}
+
+.rq-explain-body {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.42;
+  color: rgba(242, 236, 225, 0.92);
+}
+
+.rq-explain-footer {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.rq-explain-footer.hidden {
+  display: none;
+}
+
+.rq-explain-ack {
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--gold-rim);
+  background: var(--surf-obsidian-glass-active);
+  color: var(--gold-champagne);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+
+.rq-explain-ack:hover,
+.rq-explain-ack:focus-visible {
+  filter: brightness(1.12);
+  outline: none;
+}
+
+.rq-explain-ack:active {
+  transform: scale(0.97);
+}
+
+/* Subtle Interactive Affordance on Read-Only Tap-to-Explain Chips (0px layout shift) */
+.is-explain-trigger {
+  cursor: pointer;
+  transition: border-color 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+.is-explain-trigger:hover {
+  filter: brightness(1.08);
+}
+
+.is-explain-trigger:focus-visible {
+  outline: 1px solid var(--gold-rim);
+  outline-offset: 1px;
+}
+
+.sanctuary-stat-tablet.is-explain-trigger:hover {
+  border-color: rgba(230, 190, 99, 0.45);
+}
+
+/* Compact Frontline vs Backline "?" Chip beside #squad-count-label */
+.rq-explain-chip-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 190, 99, 0.42);
+  background: rgba(25, 23, 22, 0.9);
+  color: var(--gold-champagne);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, filter 120ms ease;
+}
+
+.rq-explain-chip-btn::after {
+  content: '';
+  position: absolute;
+  inset: -10px -6px;
+}
+
+.rq-explain-chip-btn:hover,
+.rq-explain-chip-btn:focus-visible {
+  border-color: var(--gold-rim);
+  background: var(--surf-obsidian-glass-active);
+  outline: none;
+}
+
+.rq-explain-chip-q {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: rgba(230, 190, 99, 0.2);
+  color: var(--gold-rim);
+  font-size: 9px;
+  font-weight: 900;
+}
+
+/* Streamlined Campaign Inspector Weather Pill (Calm Tap-to-Explain Cue) */
+#campaign-inspector-pane .camp-weather-pill.is-explain-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.camp-weather-cue-text {
+  font-weight: 500;
+  opacity: 0.82;
+}
+
+.camp-weather-info-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 8.5px;
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0.88;
+  flex-shrink: 0;
+}
+
+/* Progressive Mode Lock Styling for Relic Forge Nav Rail & Menu Drawer Tile */
+#nav-btn-forge.is-mode-locked,
+#btn-open-relic-forge.is-mode-locked {
+  opacity: 0.56;
+  filter: saturate(0.55);
+}
+
+#nav-btn-forge.is-mode-locked:hover,
+#btn-open-relic-forge.is-mode-locked:hover {
+  opacity: 0.82;
+}
+
+.nav-forge-lock-pip {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(230, 190, 99, 0.85);
+  pointer-events: none;
+}
+
+@media (max-height: 500px) {
+  #rq-explain-popover {
+    padding: 8px 10px;
+    max-width: min(272px, calc(100% - 16px - var(--safe-l, 0px) - var(--safe-r, 0px)));
+  }
+
+  #rq-explain-popover.is-intro {
+    max-width: min(326px, calc(100% - 20px - var(--safe-l, 0px) - var(--safe-r, 0px)));
+  }
+
+  .rq-explain-title {
+    font-size: 10px;
+  }
+
+  .rq-explain-body {
+    font-size: 10.5px;
+    line-height: 1.36;
+  }
+
+  /* Tight-fit 852x393: collapse F/B ? chip to a compact 20px circular ? badge */
+  .rq-explain-chip-btn {
+    width: 20px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0;
+  }
+
+  .rq-explain-chip-text {
+    display: none;
+  }
+
+  .rq-explain-chip-q {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    font-size: 10px;
+  }
+
+  /* Tight-fit 852x393: show [icon] <Weather> ⓘ cleanly on one line */
+  .camp-weather-cue-text {
+    display: none;
+  }
+
+  #campaign-inspector-pane .camp-weather-pill.is-explain-trigger {
+    white-space: nowrap;
+  }
+}
+
+
 
 
 
