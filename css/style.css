@@ -14300,6 +14300,338 @@ html, body {
   }
 }
 
+/* ============================================================================
+   v1.9.4 (CACHE v64): HUB DECLUTTER, SLEEK 7px–8px NOTIFICATION PIPS,
+   MOBILE/DESKTOP PORTRAIT FRAMING & ZOOM-IN MICRO-BUG FIXES
+   Preserves Black Velvet palette, Ch.5 banner, matte-black gutters & Forge 0px lock.
+   ============================================================================ */
+
+/* 1. Sleek 7px–8px Notification Pips with Crisp Dark Obsidian Halo */
+#nav-rail .nav-rail-dot,
+#nav-rail .nav-forge-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1.5px solid #0c0b0a;
+  pointer-events: none;
+}
+
+#nav-rail .nav-rail-dot {
+  background: #f43f5e;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.52),
+    0 0 6px rgba(244, 63, 94, 0.62);
+}
+
+#nav-rail .nav-forge-dot {
+  background: #f6dc97;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.52),
+    0 0 6px rgba(246, 220, 151, 0.62);
+}
+
+#realms-top-bar .realms-sub-dot,
+#campaign-list .camp-ch-tab .camp-ch-tab-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #f43f5e;
+  border: 1.5px solid #0c0b0a;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.48),
+    0 0 5px rgba(244, 63, 94, 0.58);
+  pointer-events: none;
+}
+
+.camp-idle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #f43f5e;
+  border: 1.5px solid #0c0b0a;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.48),
+    0 0 5px rgba(244, 63, 94, 0.58);
+}
+
+#nav-rail .nav-rail-dot.hidden,
+#nav-rail .nav-forge-dot.hidden,
+#realms-top-bar .realms-sub-dot.hidden {
+  display: none;
+}
+
+.notif-dot-alive {
+  box-shadow: 0 0 6px rgba(244, 63, 94, 0.58);
+}
+
+.notif-dot-alive::after {
+  inset: -1.5px;
+  border: 1px solid rgba(251, 113, 133, 0.62);
+  animation: notifDotRingSoft 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+#nav-rail .nav-forge-dot.notif-dot-alive::after {
+  border-color: rgba(246, 220, 151, 0.62);
+}
+
+@keyframes notifDotRingSoft {
+  0% { transform: scale(0.95); opacity: 0.55; }
+  70%, 100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* 2. Guardian Sanctuary Star Track (Explicit Filled Gold vs. Smoked Stone Unfilled) */
+.sanctuary-star-track {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  letter-spacing: 0.03em;
+}
+
+.sanctuary-star-filled {
+  color: #f6dc97;
+  text-shadow: 0 0 6px rgba(246, 220, 151, 0.38);
+}
+
+.sanctuary-star-empty {
+  color: rgba(218, 206, 188, 0.22);
+  text-shadow: none;
+}
+
+/* 3. Desktop Portrait Framing & Clean Overflow Clipping */
+#campaign-inspector-pane .camp-enemy-tile {
+  padding: 5px 4px;
+  gap: 3px;
+}
+
+#campaign-inspector-pane .camp-enemy-avatar {
+  width: 48px;
+  height: 48px;
+  padding: 1px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+#campaign-inspector-pane .camp-enemy-avatar > img,
+#campaign-inspector-pane .camp-enemy-avatar > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.06);
+  transform-origin: center 52%;
+}
+
+#campaign-inspector-pane .camp-enemy-meta {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+#campaign-inspector-pane .camp-enemy-name {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+#campaign-inspector-pane .camp-enemy-star-chip {
+  position: static;
+  flex-shrink: 0;
+  padding: 0.5px 3.5px;
+  border-radius: 4px;
+  background: rgba(13, 12, 11, 0.86);
+  border: 1px solid rgba(230, 190, 99, 0.38);
+  color: #f6dc97;
+  font-size: 7.5px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+#squad-roster-grid .roster-card {
+  padding: 5px 5px 6px;
+  gap: 3px;
+}
+
+#squad-roster-grid .roster-card-portrait {
+  padding: 1px;
+  overflow: hidden;
+}
+
+#squad-roster-grid .roster-card-portrait > img,
+#squad-roster-grid .roster-card-portrait > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.1);
+  transform-origin: center 52%;
+}
+
+#squad-roster-grid .roster-corner-badge.is-slot {
+  top: 2px;
+  left: 2px;
+}
+
+#squad-roster-grid .roster-corner-badge.is-starup {
+  top: 2px;
+  right: 2px;
+}
+
+#squad-roster-grid .roster-star-chip {
+  bottom: 2px;
+  right: 2px;
+}
+
+#summon-apex-banner .apex-rotation-thumb {
+  width: 44px;
+  height: 44px;
+  padding: 1px;
+  overflow: hidden;
+}
+
+#summon-apex-banner .apex-rotation-thumb > img,
+#summon-apex-banner .apex-rotation-thumb > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.08);
+  transform-origin: center 52%;
+}
+
+#summon-apex-banner .apex-rotation-name-text {
+  white-space: nowrap;
+}
+
+/* 4. Mobile Landscape (852x393) Enlarged Portraits & Non-Truncating Apex Names */
+@media (max-height: 500px) {
+  #campaign-inspector-pane .camp-enemies-grid {
+    gap: 3px;
+    margin-top: 2px;
+  }
+
+  #campaign-inspector-pane .camp-enemy-tile {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 2px 4px;
+    gap: 5px;
+    border-radius: 8px;
+  }
+
+  #campaign-inspector-pane .camp-enemy-avatar {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #campaign-inspector-pane .camp-enemy-avatar > img,
+  #campaign-inspector-pane .camp-enemy-avatar > svg {
+    transform: scale(1.08);
+    transform-origin: center 52%;
+  }
+
+  #campaign-inspector-pane .camp-enemy-meta {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.5px;
+  }
+
+  #campaign-inspector-pane .camp-enemy-name {
+    width: 100%;
+    font-size: 8.5px;
+    line-height: 1.1;
+    justify-content: flex-start;
+  }
+
+  #campaign-inspector-pane .camp-enemy-star-chip {
+    font-size: 7px;
+    padding: 0 3px;
+    line-height: 1.15;
+  }
+
+  #squad-roster-grid .roster-card {
+    padding: 3px 3px 4px;
+    gap: 2px;
+  }
+
+  #squad-roster-grid .roster-card-portrait {
+    height: 78px;
+    padding: 1px;
+    overflow: hidden;
+  }
+
+  #squad-roster-grid .roster-card-portrait > img,
+  #squad-roster-grid .roster-card-portrait > svg {
+    transform: scale(1.12);
+    transform-origin: center 52%;
+  }
+
+  #squad-roster-grid .roster-corner-badge,
+  #squad-roster-grid .roster-star-chip {
+    font-size: 8px;
+    padding: 0.5px 3.5px;
+  }
+
+  #squad-inline-inspector .sanctuary-portrait-box {
+    width: 96px;
+    height: 96px;
+    padding: 1px;
+    overflow: hidden;
+  }
+
+  #squad-inline-inspector .sanctuary-portrait-box > img,
+  #squad-inline-inspector .sanctuary-portrait-box > svg {
+    transform: scale(1.16);
+    transform-origin: center 50%;
+  }
+
+  #summon-apex-banner .apex-rotation-grid {
+    gap: 4px;
+  }
+
+  #summon-apex-banner .apex-rotation-tile {
+    padding: 3.5px 4.5px;
+    gap: 4px;
+    border-radius: 9px;
+  }
+
+  #summon-apex-banner .apex-rotation-thumb {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #summon-apex-banner .apex-rotation-thumb > img,
+  #summon-apex-banner .apex-rotation-thumb > svg {
+    transform: scale(1.12);
+    transform-origin: center 52%;
+  }
+
+  #summon-apex-banner .apex-rotation-name {
+    font-size: 8.75px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    gap: 2px;
+    white-space: nowrap;
+  }
+
+  #summon-apex-banner .apex-rotation-sub {
+    font-size: 8px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+}
+
 
 
 

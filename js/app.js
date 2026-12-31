@@ -474,7 +474,7 @@
       const badgeEl = info.badgeId ? $(info.badgeId) : null;
       const badgeWasHidden = badgeEl ? badgeEl.classList.contains('hidden') : true;
       btn.innerHTML = `${renderUiIcon(unlocked ? info.icon : 'lock', 'rq-icon-sm')} <span>${info.label}</span>${
-        info.badgeId ? `<span id="${info.badgeId}" class="${!unlocked || badgeWasHidden ? 'hidden ' : ''}realms-sub-dot notif-dot-alive absolute w-2 h-2 rounded-full bg-rose-500"></span>` : ''
+        info.badgeId ? `<span id="${info.badgeId}" class="${!unlocked || badgeWasHidden ? 'hidden ' : ''}realms-sub-dot notif-dot-alive"></span>` : ''
       }`;
     });
   }
@@ -693,7 +693,9 @@
     }
 
     const goal = computeNextGoal();
-    if (!goal) {
+    // v1.9.4: Keep Hub Next Goal strip exclusively for active new-player FTUE Steps 1-4;
+    // post-FTUE Check-In & Free Summon alerts remain surfaced via Menu badge & Summon rail pip.
+    if (!goal || goal.mode !== 'ftue') {
       bar.classList.add('hidden');
       bar.innerHTML = '';
       return;
@@ -6011,7 +6013,7 @@
             <span class="text-xs font-extrabold text-amber-300 tabular-nums">PWR ${fmtNum(power)}</span>
           </div>
           <div class="flex items-center justify-between gap-2 text-xs font-bold text-amber-100">
-            <span>Lv <span class="text-amber-300">${owned.level}</span>/${levelCap} <span class="ml-1.5 text-amber-300">${'★'.repeat(owned.stars)}<span class="text-amber-100/25">${'★'.repeat(5 - owned.stars)}</span></span></span>
+            <span>Lv <span class="text-amber-300">${owned.level}</span>/${levelCap} <span class="sanctuary-star-track" aria-label="${owned.stars} of 5 stars"><span class="sanctuary-star-filled">${'★'.repeat(owned.stars)}</span><span class="sanctuary-star-empty">${'★'.repeat(5 - owned.stars)}</span></span></span>
             <button data-role="quick-assign" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${
               inSlot !== -1
                 ? 'bg-rose-500/20 border border-rose-400/45 text-rose-200 hover:bg-rose-500/30'
@@ -6690,7 +6692,7 @@
       ? `${ms.nextMilestone.pullsRequired - ms.totalPulls} pulls to ${ms.nextMilestone.label}`
       : ms.claimableCount > 0
         ? `${ms.claimableCount} reward${ms.claimableCount > 1 ? 's' : ''} ready!`
-        : `${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} All Pull Milestones Claimed!`;
+        : `${renderUiIcon('crown', 'rq-icon-xs text-amber-300')} All Claimed`;
 
     container.innerHTML = `
       <div class="flex items-center justify-between gap-2 text-[10px] font-bold">
@@ -6862,9 +6864,9 @@
                   entry.isFeatured ? 'is-featured' : ''
                 }">
                   <div class="apex-rotation-thumb rq-portrait-stage svg-box w-10 h-10 rounded-lg overflow-hidden shrink-0" data-element="${c.element}">${renderCreatureSVG(c.id, 5, { bare: true })}</div>
-                  <div class="min-w-0 flex-1 leading-tight">
-                    <div class="apex-rotation-name text-[10px] font-extrabold ${entry.isFeatured ? 'text-amber-200' : 'text-slate-200'} flex items-center gap-0.5 max-w-full min-w-0">${renderElementIcon(c.element, 'rq-icon-2xs shrink-0')} <span class="truncate min-w-0">${c.name}</span></div>
-                    <div class="text-[9px] font-bold ${entry.isFeatured ? 'text-emerald-300' : 'text-amber-100/50'} truncate">${entry.isFeatured ? '★ Rate-Up' : `Wk ${entry.weekSlot}`}</div>
+                  <div class="apex-rotation-info min-w-0 flex-1 leading-tight">
+                    <div class="apex-rotation-name text-[10px] font-extrabold ${entry.isFeatured ? 'text-amber-200' : 'text-slate-200'} flex items-center gap-0.5 min-w-0">${renderElementIcon(c.element, 'rq-icon-2xs shrink-0')} <span class="apex-rotation-name-text">${c.name}</span></div>
+                    <div class="apex-rotation-sub text-[9px] font-bold ${entry.isFeatured ? 'text-emerald-300' : 'text-amber-100/50'}">${entry.isFeatured ? '★ Rate-Up' : `Wk ${entry.weekSlot}`}</div>
                   </div>
                 </div>
               `;
@@ -7172,11 +7174,13 @@
       const enemyStars = e.stars || 3;
       return `
         <div class="camp-enemy-tile rq-well-recessed rounded-xl p-1.5 flex flex-col items-center gap-1" title="${tpl?.name || e.templateId} Lv.${e.level} (${enemyStars}★)">
-          <div class="camp-enemy-avatar rq-portrait-stage svg-box w-11 h-11 rounded-lg" data-element="${tpl?.element || 'fire'}">
+          <div class="camp-enemy-avatar rq-portrait-stage svg-box rounded-lg" data-element="${tpl?.element || 'fire'}">
             ${renderCreatureSVG(e.templateId, enemyStars, { bare: true })}
+          </div>
+          <div class="camp-enemy-meta">
+            <div class="camp-enemy-name text-[9.5px] font-bold text-slate-200 truncate inline-flex items-center gap-0.5">${renderElementIcon(tpl?.element || 'fire', 'rq-icon-2xs shrink-0')} <span class="truncate">${tpl?.name || ''}</span></div>
             <span class="camp-enemy-star-chip">${enemyStars}★</span>
           </div>
-          <div class="camp-enemy-name text-[9.5px] font-bold text-slate-200 truncate w-full text-center inline-flex items-center justify-center gap-0.5">${renderElementIcon(tpl?.element || 'fire', 'rq-icon-xs')} <span class="truncate">${tpl?.name || ''}</span></div>
         </div>
       `;
     }).join('') : '';
