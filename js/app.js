@@ -492,74 +492,74 @@
   const EXPLAIN_COPY = Object.freeze({
     pwr: {
       title: 'Squad Power (PWR)',
-      body: 'Combined combat rating of your deployed Squad based on levels, stars, and equipped Relics—compare it to a stage\'s Recommended Power.',
+      body: 'Total strength of your active Squad from levels, stars, and Relics. Compare it against a stage\'s Recommended Power.',
     },
     gold: {
       title: 'Gold',
-      body: 'Primary coin earned from battles, sweeps, and chests to level up Guardians, enhance Relics, and craft in the Relic Forge.',
+      body: 'Earned from battles, sweeps, and chests. Used to level up Guardians and craft or enhance Relics.',
     },
     xp: {
       title: 'Aether XP',
-      body: 'Experience essence spent in the Squad tab to raise Guardian levels and unlock higher base stats.',
+      body: 'Spent in the Squad tab to level up Guardians and raise their base stats.',
     },
     gems: {
       title: 'Aether Gems',
-      body: 'Premium crystals earned from stage clears, star chests, and dailies to Summon new Guardians in the Reliquary.',
+      body: 'Earned from stage clears, star chests, and dailies. Used to Summon new Guardians.',
     },
     sweeps: {
       title: 'Daily Sweep Tickets',
-      body: 'Battles are free—spend a Sweep Ticket to instantly collect rewards from any 3★ cleared stage (refills to 10 every day).',
+      body: 'Battles are free. Spend a Sweep Ticket to instantly collect rewards from any 3★ cleared stage (refills to 10 daily).',
     },
     stars: {
       title: 'Campaign Stars',
-      body: 'Earn up to 3★ per stage by winning with zero KOs to unlock Chapter Star Chests at 3★, 6★, and 9★ in each chapter.',
+      body: 'Win with zero KOs to earn 3★ on a stage. Unlock Chapter Star Chests at 3★, 6★, and 9★ in each chapter.',
     },
     stat_hp: {
       title: 'Health (HP)',
-      body: 'Total damage this Guardian can absorb before being knocked out in battle.',
+      body: 'Total damage this Guardian can take before falling in battle.',
     },
     stat_atk: {
       title: 'Attack (ATK)',
-      body: 'Base offensive strength that scales this Guardian\'s Basic, Skill, and Ultimate damage (plus Burn and Poison ticks).',
+      body: 'Scales this Guardian\'s Basic, Skill, and Ultimate damage, plus Burn and Poison ticks.',
     },
     stat_def: {
       title: 'Defense (DEF)',
-      body: 'Armor that reduces incoming physical and elemental damage from enemy attacks.',
+      body: 'Reduces incoming damage from enemy attacks.',
     },
     stat_spd: {
       title: 'Speed (SPD)',
-      body: 'Determines turn order—Guardians with higher Speed act earlier each round.',
+      body: 'Sets turn order. Faster Guardians act earlier each round.',
     },
     stat_crt: {
       title: 'Crit Rate (CRT)',
-      body: 'Percentage chance for this Guardian\'s attacks to land a Critical Hit for bonus damage.',
+      body: 'Chance for this Guardian\'s attacks to land a Critical Hit.',
     },
     stat_cdm: {
       title: 'Crit Damage (CDM)',
-      body: 'Total damage multiplier applied whenever this Guardian lands a Critical Hit (e.g., 150% deals 1.5× normal damage).',
+      body: 'Damage multiplier on Critical Hits (for example, 150% deals 1.5× normal damage).',
     },
     formation_rows: {
       title: 'Frontline vs. Backline',
-      body: 'Frontline slots (F1–F3) absorb direct front-row strikes for tanks and bruisers, while Backline slots (B1–B3) shelter fragile strikers and healers.',
+      body: 'Frontline slots (F1–F3) soak up front-row hits for tanks and bruisers. Backline slots (B1–B3) shield fragile strikers and healers.',
     },
   });
 
   const WEATHER_EXPLAIN_COPY = Object.freeze({
     volcanic_heat: {
       title: 'Volcanic Heat (Ch. 1)',
-      body: 'Fire Guardians gain +15% Attack, and all Burn effects deal +20% extra damage each turn.',
+      body: 'Fire Guardians gain +15% Attack, and Burn effects deal +20% extra damage each turn.',
     },
     abyssal_tide: {
       title: 'Abyssal Tide (Ch. 2)',
-      body: 'Water Guardians gain +15% Defense, and all healing effects restore +15% more HP.',
+      body: 'Water Guardians gain +15% Defense, and all healing restores +15% more HP.',
     },
     static_storm: {
       title: 'Static Storm (Ch. 3)',
-      body: 'Electric and Nature Guardians gain +12% Speed, and all Stun effects have +10% higher chance to land.',
+      body: 'Electric and Nature Guardians gain +12% Speed, and Stun effects have +10% higher chance to land.',
     },
     eclipse_veil: {
       title: 'Eclipse Veil (Ch. 4)',
-      body: 'Light and Shadow Guardians gain +15% Crit Rate, and every unit gains +10 bonus Rage whenever hit.',
+      body: 'Light and Shadow Guardians gain +15% Crit Rate, and every unit gains +10 bonus Rage when hit.',
     },
     aether_convergence: {
       title: 'Aether Convergence (Ch. 5)',
@@ -570,23 +570,23 @@
   const MODE_INTRO_COPY = Object.freeze({
     summon: {
       title: 'Welcome to Aether Summon',
-      body: 'Spend Aether Gems to recruit new Guardians—duplicates convert into Shards to Star-Up your squad, with a guaranteed Mythic within 50 pulls.',
+      body: 'Spend Aether Gems to recruit new Guardians. Duplicates become Shards for Star-Ups, with a guaranteed Mythic within 50 pulls.',
     },
     spire: {
       title: 'Welcome to Aether Spire',
-      body: 'Climb a 15-floor roguelike gauntlet where HP and Rage carry over between fights and every floor grants a stackable Run Blessing.',
+      body: 'Climb a 15-floor roguelike gauntlet where HP and Rage carry over between fights and every clear grants a stackable Blessing.',
     },
     forge: {
       title: 'Welcome to Relic Forge',
-      body: 'Salvage spare Relics into Dust, then transmute it here into targeted Epic or Mythic Set pieces for your favorite Guardians.',
+      body: 'Break down spare Relics into Dust, then forge the exact Epic or Mythic set pieces your Squad needs.',
     },
     arena: {
       title: 'Welcome to Aether Arena',
-      body: 'Test your 6-Guardian lineup against rival squads to climb divisions, claim daily Arena chests, or trade offline Friend Duel codes.',
+      body: 'Pit your 6-Guardian squad against rival teams to climb divisions, claim daily Arena chests, or trade offline Friend Duel codes.',
     },
     worldboss: {
       title: 'Welcome to World Boss Trial',
-      body: 'Bring your best single-target team for a 10-round raid—Stagger-break the colossal boss, crush its Molten Cores, and unlock weekly reward chests.',
+      body: 'Bring your strongest single-target squad for a 10-round raid. Break the boss\'s Stagger bar, shatter Molten Cores, and unlock weekly chests.',
     },
   });
 
@@ -769,7 +769,7 @@
         iconHtml: renderUiIcon('lock', 'rq-icon-xs text-amber-300 shrink-0'),
       });
     } else {
-      showToast(`🔒 ${msg}`, 'warn');
+      showToast(msg, 'warn');
     }
   }
 
@@ -822,8 +822,8 @@
           mode: 'ftue',
           kind: 'ftue_graduate',
           icon: 'chest',
-          kicker: 'Guide Complete',
-          text: 'Claim Graduation Bonus (+150 Gems & +500 Gold)',
+          kicker: 'First Steps Complete',
+          text: 'Claim Starter Bonus (+150 Gems & +500 Gold)',
           cta: 'Claim',
           ctaVariant: 'gold',
           ftue,
@@ -903,7 +903,7 @@
         kind: 'free_summon',
         icon: 'star',
         kicker: 'Free Summon',
-        text: '1 Free Daily Standard Conjuration ready (0 Gems)',
+        text: '1 Free Daily Standard Summon ready (0 Gems)',
         cta: 'Summon →',
         ctaVariant: 'gold',
       };
@@ -931,8 +931,8 @@
         mode: 'smart',
         kind: 'claim_yield',
         icon: 'hourglass',
-        kicker: 'Yield Ready',
-        text: `Reliquary Yield Chest has ${fmtNum(yieldGold)} Gold & ${fmtNum(yieldXp)} XP waiting`,
+        kicker: 'Spoils Ready',
+        text: `Vault Spoils has ${fmtNum(yieldGold)} Gold & ${fmtNum(yieldXp)} XP waiting`,
         cta: 'Collect',
         ctaVariant: 'gold',
       };
@@ -1076,7 +1076,7 @@
         const res = economy.claimFtueGraduationBonus();
         if (res.ok) {
           SoundFX.playUiChime();
-          showToast(`Starter Guide Graduated: +${res.gems} Gems & +${res.gold} Gold!`, 'success');
+          showToast(`Starter Bonus claimed: +${res.gems} Gems & +${res.gold} Gold!`, 'success');
         }
         return;
       }
@@ -1128,7 +1128,7 @@
         const res = economy.claimIdleChest ? economy.claimIdleChest() : { ok: false };
         if (res.ok) {
           SoundFX.playUiChime();
-          showToast(`Reliquary Yield Collected: +${fmtNum(res.gold)} Gold & +${fmtNum(res.xp)} XP!`, 'success');
+          showToast(`Vault Spoils claimed: +${fmtNum(res.gold)} Gold & +${fmtNum(res.xp)} XP!`, 'success');
           if (AppState.activeTab === 'campaign' && AppState.realmsSubTab === 'campaign') {
             renderCampaignScreen({ preserveChapter: true });
           }
@@ -1203,10 +1203,10 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-300 inline-flex items-center gap-1">${renderUiIcon('guide', 'rq-icon-xs')} Starter Guide Complete!</span>
+              <span class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-300 inline-flex items-center gap-1">${renderUiIcon('guide', 'rq-icon-xs')} First Steps Complete!</span>
               <div class="flex items-center gap-1">${dotsHTML}</div>
             </div>
-            <div class="text-[10.5px] font-bold text-amber-100 truncate">Claim your Graduation Bonus (+${renderUiIcon('gem', 'rq-icon-xs text-sky-300')} 150 &amp; +${renderUiIcon('gold', 'rq-icon-xs text-amber-300')} 500)!</div>
+            <div class="text-[10.5px] font-bold text-amber-100 truncate">Claim your Starter Bonus (+${renderUiIcon('gem', 'rq-icon-xs text-sky-300')} 150 &amp; +${renderUiIcon('gold', 'rq-icon-xs text-amber-300')} 500)!</div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button id="btn-ftue-graduate" class="px-2.5 py-1 rounded-lg btn-gold text-[10px] font-extrabold animate-pulse inline-flex items-center gap-1">Claim ${renderUiIcon('chest', 'rq-icon-xs')}</button>
@@ -1258,7 +1258,7 @@
       const res = economy.claimFtueGraduationBonus();
       if (res.ok) {
         SoundFX.playUiChime();
-        showToast(`🎓 Starter Guide Graduated: +💎 ${res.gems} Gems & +🪙 ${res.gold} Gold!`, 'success');
+        showToast(`Starter Bonus claimed: +${res.gems} Gems & +${res.gold} Gold!`, 'success');
       }
     });
 
@@ -1797,7 +1797,7 @@
 
     const titleMap = {
       campaign: [
-        AppState.campaignDifficulty === 'nightmare' ? '🔥 NIGHTMARE REALMS' : 'CAMPAIGN REALMS',
+        AppState.campaignDifficulty === 'nightmare' ? 'NIGHTMARE REALMS' : 'CAMPAIGN REALMS',
         AppState.campaignDifficulty === 'nightmare'
           ? 'Lv. 28–50 Nightmare • Dual Boss Passives & Guaranteed Epic/Mythic Relics'
           : 'Clear stages to earn Gold, XP & Aether Gems',
@@ -2416,7 +2416,7 @@
         return null;
       }
       if (!buildPlayerBlueprints().length) {
-        showToast('Assign at least 1 creature in Squad first!', 'warn');
+        showToast('Deploy at least 1 Guardian in Squad first.', 'warn');
         switchTab('squad');
         return null;
       }
@@ -2439,7 +2439,7 @@
       const challenge = descriptor.duelChallenge;
       if (!challenge || !Array.isArray(challenge.units) || !challenge.units.length) return null;
       if (!buildPlayerBlueprints().length) {
-        showToast('Assign at least 1 guardian in Squad first!', 'warn');
+        showToast('Deploy at least 1 Guardian in Squad first.', 'warn');
         switchTab('squad');
         return null;
       }
@@ -2466,7 +2466,7 @@
         return null;
       }
       if (!buildPlayerBlueprints().length) {
-        showToast('Assign at least 1 creature in Squad first!', 'warn');
+        showToast('Deploy at least 1 Guardian in Squad first.', 'warn');
         switchTab('squad');
         return null;
       }
@@ -2492,7 +2492,7 @@
 
     // Default: Normal Campaign
     if (!buildPlayerBlueprints().length) {
-      showToast('Assign at least 1 creature in Squad first!', 'warn');
+      showToast('Deploy at least 1 Guardian in Squad first.', 'warn');
       switchTab('squad');
       return null;
     }
@@ -2852,11 +2852,11 @@
     renderBattleActionDock();
     const readyText = playerBps.length > 0
       ? (ultShowcaseName
-          ? `⚡ ${ultShowcaseName}'s Ultimate is READY! Tap its glowing portrait or hit AUTO to unleash!`
+          ? `${ultShowcaseName}'s Ultimate is READY! Tap its glowing portrait or hit AUTO to unleash.`
           : stage.isBoss && stage.boss
-            ? `👑 Boss ${stage.id}: ${stage.boss.title} • ${stage.boss.passiveName}`
-            : `Stage ${stage.id} • ${fieldModifier ? `${fieldModifier.icon} ${fieldModifier.name}` : `${playerBps.length} vs ${enemyBps.length}`}`)
-      : 'Assign creatures in Squad tab to fight!';
+            ? `Boss ${stage.id}: ${stage.boss.title} • ${stage.boss.passiveName}`
+            : `Stage ${stage.id} • ${fieldModifier ? fieldModifier.name : `${playerBps.length} vs ${enemyBps.length}`}`)
+      : 'Deploy Guardians in Squad to fight.';
     setBattleTicker(readyText);
     appendBattleLog(readyText, stage.isBoss ? '👑' : '🗺️', stage.isBoss ? 'boss' : 'neutral');
     if (resolveBuff) {
@@ -2942,8 +2942,8 @@
     renderTurnOrderBar();
     renderBattleActionDock();
     const spireText = floorDef.isBoss && floorDef.boss
-      ? `👑 Spire Boss F${floorDef.floor}: ${floorDef.boss.title} • ${floorDef.boss.passiveName}`
-      : `🗼 Spire Floor ${floorDef.floor}: ${floorDef.name} • ${spireStatus.activeBuffs.length} Blessing${spireStatus.activeBuffs.length === 1 ? '' : 's'}`;
+      ? `Spire Boss F${floorDef.floor}: ${floorDef.boss.title} • ${floorDef.boss.passiveName}`
+      : `Spire Floor ${floorDef.floor}: ${floorDef.name} • ${spireStatus.activeBuffs.length} Blessing${spireStatus.activeBuffs.length === 1 ? '' : 's'}`;
     setBattleTicker(spireText);
     appendBattleLog(spireText, floorDef.isBoss ? '👑' : '🗼', floorDef.isBoss ? 'boss' : 'neutral');
     if (weeklyAnomaly) {
@@ -2968,7 +2968,7 @@
 
     const playerBps = buildPlayerBlueprints();
     if (playerBps.length === 0) {
-      showToast('Assign at least 1 creature in Squad first!', 'warn');
+      showToast('Deploy at least 1 Guardian in Squad first.', 'warn');
       switchTab('squad');
       return;
     }
@@ -2989,7 +2989,7 @@
     $('battle-result-overlay').classList.add('hidden');
     $('battle-staging-panel')?.classList.add('hidden');
     $('battle-stage-tag').textContent = 'ARENA';
-    $('battle-stage-name').textContent = `${opp.name} (🏆${opp.rating})`;
+    $('battle-stage-name').textContent = `${opp.name} (${opp.rating} Rating)`;
     $('battle-round-badge').textContent = 'Rd 1';
     if ($('enemy-side-label')) $('enemy-side-label').textContent = 'Arena Rival';
 
@@ -3011,7 +3011,7 @@
     renderBattleSynergyBadge();
     renderTurnOrderBar();
     renderBattleActionDock();
-    const arenaText = `⚔️ Arena vs ${opp.commander}'s ${opp.name} (${opp.tag})`;
+    const arenaText = `Arena vs ${opp.commander}'s ${opp.name} (${opp.tag})`;
     setBattleTicker(arenaText);
     appendBattleLog(arenaText, '⚔️', 'neutral');
     updateBattleLiveChrome();
@@ -3033,7 +3033,7 @@
 
     const playerBps = buildPlayerBlueprints();
     if (playerBps.length === 0) {
-      showToast('Assign at least 1 guardian in Squad first!', 'warn');
+      showToast('Deploy at least 1 Guardian in Squad first.', 'warn');
       switchTab('squad');
       return;
     }
@@ -3067,7 +3067,7 @@
     $('battle-result-overlay').classList.add('hidden');
     $('battle-staging-panel')?.classList.add('hidden');
     closeBattleAnomalyPopover();
-    $('battle-stage-tag').textContent = '🐉 BOSS';
+    $('battle-stage-tag').textContent = 'BOSS';
     $('battle-stage-name').textContent = `${cfg.name} (${cfg.maxRounds || 10} Rds)`;
     $('battle-round-badge').textContent = `Rd 1/${cfg.maxRounds || 10}`;
     if ($('enemy-side-label')) $('enemy-side-label').textContent = 'Colossal World Boss';
@@ -3119,7 +3119,7 @@
     renderBattleSynergyBadge();
     renderTurnOrderBar();
     renderBattleActionDock();
-    const wbText = `🐉 ${cfg.name} Trial: ${cfg.mechanicName} • Fill Stagger Bar for +35% Break DMG!`;
+    const wbText = `${cfg.name} Trial: ${cfg.mechanicName} • Fill Stagger Bar for +35% Break DMG!`;
     setBattleTicker(wbText);
     appendBattleLog(wbText, '🐉', 'boss');
     if (weeklyAnomaly) {
@@ -3137,7 +3137,7 @@
 
     const playerBps = buildPlayerBlueprints();
     if (playerBps.length === 0) {
-      showToast('Assign at least 1 guardian in Squad first!', 'warn');
+      showToast('Deploy at least 1 Guardian in Squad first.', 'warn');
       switchTab('squad');
       return;
     }
@@ -3160,7 +3160,7 @@
 
     $('battle-result-overlay').classList.add('hidden');
     $('battle-staging-panel')?.classList.add('hidden');
-    $('battle-stage-tag').textContent = '🤝 DUEL';
+    $('battle-stage-tag').textContent = 'DUEL';
     $('battle-stage-name').textContent = `${challenge.commander} (PWR ${fmtNum(challenge.power)})`;
     $('battle-round-badge').textContent = 'Rd 1';
     if ($('enemy-side-label')) $('enemy-side-label').textContent = 'Friend Squad';
@@ -3194,7 +3194,7 @@
     renderBattleSynergyBadge();
     renderTurnOrderBar();
     renderBattleActionDock();
-    const duelText = `🤝 Offline Friend Duel vs ${challenge.commander} (0 Tickets)`;
+    const duelText = `Offline Friend Duel vs ${challenge.commander} (Free)`;
     setBattleTicker(duelText);
     appendBattleLog(duelText, '🤝', 'neutral');
     updateBattleLiveChrome();
@@ -3261,8 +3261,8 @@
     renderTurnOrderBar();
     renderBattleActionDock();
     const nmText = stage.isBoss && stage.boss
-      ? `🔥 NIGHTMARE BOSS ${stage.id}: ${stage.boss.title} (${stage.boss.passiveName})`
-      : `🔥 Nightmare ${stage.id}: ${stage.name} • Guaranteed ${stage.relicMinRarity}+ Relic`;
+      ? `NIGHTMARE BOSS ${stage.id}: ${stage.boss.title} (${stage.boss.passiveName})`
+      : `Nightmare ${stage.id}: ${stage.name} • Guaranteed ${stage.relicMinRarity}+ Relic`;
     setBattleTicker(nmText);
     appendBattleLog(nmText, '🔥', stage.isBoss ? 'boss' : 'neutral');
     if (resolveBuff) {
@@ -3973,9 +3973,9 @@
     const statusIcons = renderStatusChipsHTML(unit.statuses, { compact: useCompactStatuses });
 
     const bossTitleAttr = unit.isBoss && unit.bossPassive
-      ? ` title="👑 Boss Passive — ${unit.bossPassive.name}: ${unit.bossPassive.desc}"`
+      ? ` title="Boss Passive — ${unit.bossPassive.name}: ${unit.bossPassive.desc}"`
       : isWbAdd
-        ? ` title="💣 Molten Core — Destroy in ${unit.coreCountdown || 1}t for +25 Boss Stagger & +20 Team Rage!"`
+        ? ` title="Molten Core — Destroy in ${unit.coreCountdown || 1}t for +25 Boss Stagger & +20 Team Rage!"`
         : '';
 
     const coreCountdownHTML = isWbAdd && unit.alive
@@ -4466,9 +4466,9 @@
       const wbBoss = session.units.find((u) => u.team === 'B' && u.isColossalBoss);
       if (wbBadge) {
         const stagPart = wbBoss
-          ? ((wbBoss.brokenTurns || 0) > 0 ? ' • 💥 BROKEN!' : ` • ⚡${wbBoss.stagger || 0}/${wbBoss.staggerMax || 100}`)
+          ? ((wbBoss.brokenTurns || 0) > 0 ? ' • BROKEN!' : ` • Stagger ${wbBoss.stagger || 0}/${wbBoss.staggerMax || 100}`)
           : '';
-        wbBadge.textContent = `🐉 Ph.${session.worldBossPhase || 1} • 💥 ${fmtNum(session.getWorldBossDamage())}${stagPart}`;
+        wbBadge.textContent = `Ph.${session.worldBossPhase || 1} • ${fmtNum(session.getWorldBossDamage())} DMG${stagPart}`;
       }
     }
     if (AppState.inspectingBattleUnitId) {
@@ -4819,7 +4819,7 @@
   async function startBattleLoop() {
     const aliveInSession = AppState.battleSession?.units.filter((u) => u.team === 'A' && u.alive) || [];
     if (aliveInSession.length === 0) {
-      showToast('Assign at least 1 living creature in Squad first!', 'warn');
+      showToast('Deploy at least 1 living Guardian in Squad first.', 'warn');
       switchTab('squad');
       return;
     }
@@ -4846,7 +4846,7 @@
           durationMs: 1650,
         });
       });
-      setBattleTicker(`✦ Aether Pact Active: ${activePacts.map((p) => `${p.icon} ${p.name} (${p.short})`).join(' • ')}`);
+      setBattleTicker(`✦ Aether Pact Active: ${activePacts.map((p) => `${p.name} (${p.short})`).join(' • ')}`);
     }
 
     const bossSource = AppState.battleContext?.bossMeta || CAMPAIGN_STAGES[AppState.selectedStageIndex];
@@ -4854,7 +4854,7 @@
     if (bossSource?.isBoss && bossSource.boss && bossUnit) {
       SoundFX.ultimate();
       triggerArenaShake();
-      setBattleTicker(`👑 BOSS: ${bossUnit.name} — ${bossSource.boss.title} (${bossSource.boss.passiveName})`);
+      setBattleTicker(`BOSS: ${bossUnit.name} — ${bossSource.boss.title} (${bossSource.boss.passiveName})`);
       showBossIntroBanner(bossSource, bossUnit);
       await sleep(1150);
       if (runToken !== AppState.battleRunToken) return;
@@ -5364,7 +5364,7 @@
         });
         $('btn-res-nm-retry-resolve')?.addEventListener('click', () => {
           SoundFX.playUiFight();
-          showToast('🔥 +10% Squad Resolve active for Nightmare attempt!', 'success');
+          showToast('+10% Squad Resolve active for Nightmare attempt!', 'success');
           enterRealmBattle({ mode: 'nightmare', stageIndex: AppState.selectedNightmareIndex, useResolveBuff: true, returnSubTab: 'campaign' });
         });
       }
@@ -5635,9 +5635,9 @@
       const starsEarned = casualties === 0 ? 3 : casualties === 1 ? 2 : 1;
       const isFirstClear = economy.recordStageClear(AppState.selectedStageIndex, stage.id, starsEarned);
       if (isFirstClear) {
-        if (stage.id === '1-3') showToast('🔓 Aether Arena Unlocked in Realms!', 'success');
-        else if (stage.id === '2-2') showToast('🔓 Aether Spire Unlocked in Realms!', 'success');
-        else if (stage.id === '3-1') showToast('🔓 World Boss Trial Unlocked in Realms!', 'success');
+        if (stage.id === '1-3') showToast('Aether Arena unlocked in Realms!', 'success');
+        else if (stage.id === '2-2') showToast('Aether Spire unlocked in Realms!', 'success');
+        else if (stage.id === '3-1') showToast('World Boss Trial unlocked in Realms!', 'success');
       }
       const totalGems = stage.rewards.gems + (isFirstClear ? stage.firstClearGems : 0);
 
@@ -5769,7 +5769,7 @@
       });
       $('btn-res-retry-resolve')?.addEventListener('click', () => {
         SoundFX.playUiFight();
-        showToast('🔥 +10% Squad Resolve active for this attempt!', 'success');
+        showToast('+10% Squad Resolve active for this attempt!', 'success');
         enterRealmBattle({ mode: 'campaign', stageIndex: AppState.selectedStageIndex, useResolveBuff: true, returnSubTab: 'campaign' });
       });
     }
@@ -5827,7 +5827,7 @@
         const res = economy.applyFormationPreset(pid);
         if (res.ok) {
           SoundFX.playUiLatch();
-          showToast(`${res.preset.icon} Loaded ${res.preset.name} Preset (${res.preset.filledCount}/6 • PWR ${fmtNum(res.power)})`, 'success');
+          showToast(`Loaded ${res.preset.name} Preset (${res.preset.filledCount}/6 • PWR ${fmtNum(res.power)})`, 'success');
           AppState.selectedFormationSlot = null;
           syncIdleBattlePreviewIfMounted();
           if (typeof onChanged === 'function') onChanged();
@@ -5835,10 +5835,10 @@
           const saveRes = economy.saveFormationPreset(pid);
           if (saveRes.ok) {
             SoundFX.playUiChime();
-            showToast(`💾 Saved current squad into ${pid.toUpperCase()} preset!`, 'success');
+            showToast(`Saved current squad into ${pid.toUpperCase()} preset!`, 'success');
             if (typeof onChanged === 'function') onChanged();
           } else {
-            showToast('Assign at least 1 guardian before saving a preset.', 'warn');
+            showToast('Deploy at least 1 Guardian before saving a preset.', 'warn');
           }
         }
       });
@@ -5851,10 +5851,10 @@
         const res = economy.saveFormationPreset(pid);
         if (res.ok) {
           SoundFX.playUiChime();
-          showToast(`💾 Saved ${res.filledCount}/6 squad to ${pid.toUpperCase()} preset!`, 'success');
+          showToast(`Saved ${res.filledCount}/6 squad to ${pid.toUpperCase()} preset!`, 'success');
           if (typeof onChanged === 'function') onChanged();
         } else {
-          showToast('Assign at least 1 guardian before saving a preset.', 'warn');
+          showToast('Deploy at least 1 Guardian before saving a preset.', 'warn');
         }
       });
     });
@@ -6889,7 +6889,7 @@
           syncIdleBattlePreviewIfMounted();
           onRefresh();
         } else if (res.error === 'INSUFFICIENT_GOLD') {
-          showToast(`Need 🪙 ${fmtNum(res.required)} Gold to enhance!`, 'warn');
+          showToast(`Need ${fmtNum(res.required)} Gold to enhance!`, 'warn');
         }
       });
     });
@@ -6929,7 +6929,7 @@
       const res = economy.salvageUnusedRares();
       if (res.ok) {
         SoundFX.levelUp();
-        showToast(`Salvaged ${res.count} Rare +0 for +⚗️ ${fmtNum(res.dustEarned)} Dust & +🪙 ${fmtNum(res.goldEarned)} Gold!`, 'success');
+        showToast(`Salvaged ${res.count} Rare +0 for +${fmtNum(res.dustEarned)} Dust & +${fmtNum(res.goldEarned)} Gold!`, 'success');
         onRefresh();
       } else {
         SoundFX.click();
@@ -6941,7 +6941,7 @@
       const res = typeof economy.salvageUnusedEpics === 'function' ? economy.salvageUnusedEpics() : { ok: false };
       if (res.ok) {
         SoundFX.levelUp();
-        showToast(`Salvaged ${res.count} Epic +0 for +⚗️ ${fmtNum(res.dustEarned)} Dust & +🪙 ${fmtNum(res.goldEarned)} Gold!`, 'success');
+        showToast(`Salvaged ${res.count} Epic +0 for +${fmtNum(res.dustEarned)} Dust & +${fmtNum(res.goldEarned)} Gold!`, 'success');
         onRefresh();
       } else {
         SoundFX.click();
@@ -6956,7 +6956,7 @@
         const res = economy.toggleRelicLock(uid);
         if (res.ok) {
           SoundFX.click();
-          showToast(res.locked ? '🔒 Relic locked (salvage protected).' : '🔓 Relic unlocked.', 'info');
+          showToast(res.locked ? 'Relic locked (salvage protected).' : 'Relic unlocked.', 'info');
           onRefresh();
         }
       });
@@ -6968,14 +6968,14 @@
         const res = economy.applyRelicPreset(pid, id);
         if (res.ok) {
           SoundFX.levelUp();
-          showToast(`${res.preset.icon} Equipped ${res.preset.name} (${res.equippedCount} relics) on ${c.name}!`, 'success');
+          showToast(`Equipped ${res.preset.name} (${res.equippedCount} relics) on ${c.name}!`, 'success');
           syncIdleBattlePreviewIfMounted();
           onRefresh();
         } else if (res.error === 'PRESET_EMPTY') {
           const saveRes = economy.saveRelicPreset(pid, id);
           if (saveRes.ok) {
             SoundFX.levelUp();
-            showToast(`💾 Saved ${c.name}'s ${saveRes.filledCount} equipped relic(s) to ${pid.replace('_', ' ')}!`, 'success');
+            showToast(`Saved ${c.name}'s ${saveRes.filledCount} equipped relic(s) to ${pid.replace('_', ' ')}!`, 'success');
             onRefresh();
           } else {
             showToast(`Equip at least 1 relic on ${c.name} first to save a loadout.`, 'warn');
@@ -6991,7 +6991,7 @@
         const res = economy.saveRelicPreset(pid, id);
         if (res.ok) {
           SoundFX.levelUp();
-          showToast(`💾 Saved ${res.filledCount} relic(s) to Loadout!`, 'success');
+          showToast(`Saved ${res.filledCount} relic(s) to Loadout!`, 'success');
           onRefresh();
         } else {
           showToast(`Equip at least 1 relic on ${c.name} first to save a loadout.`, 'warn');
@@ -7005,11 +7005,11 @@
         const res = economy.salvageRelic(uid);
         if (res.ok && res.relic) {
           SoundFX.click();
-          showToast(`Salvaged ${getRelicName(res.relic.setId, res.relic.slot)} +${res.relic.level} for +⚗️ ${fmtNum(res.dustEarned)} Dust & +🪙 ${fmtNum(res.goldEarned)} Gold!`, 'success');
+          showToast(`Salvaged ${getRelicName(res.relic.setId, res.relic.slot)} +${res.relic.level} for +${fmtNum(res.dustEarned)} Dust & +${fmtNum(res.goldEarned)} Gold!`, 'success');
           onRefresh();
         } else if (res.error === 'RELIC_LOCKED') {
           SoundFX.click();
-          showToast('🔒 Unlock this relic before salvaging.', 'warn');
+          showToast('Unlock this relic before salvaging.', 'warn');
         }
       });
     });
@@ -7060,7 +7060,7 @@
           SoundFX.victory();
           AppState.swappingCultivation = false;
           const overflowNote = (res.overflowGold > 0 || res.overflowXp > 0)
-            ? ` (Cap overflow refunded: +🪙${fmtNum(res.overflowGold)} +✨${fmtNum(res.overflowXp)})`
+            ? ` (Cap overflow refunded: +${fmtNum(res.overflowGold)} Gold, +${fmtNum(res.overflowXp)} XP)`
             : '';
           showToast(`⇄ Swapped Level & Relics between ${c.name} (Lv.${res.levelA}) & ${targetTpl?.name} (Lv.${res.levelB})!${overflowNote}`, 'success');
           syncIdleBattlePreviewIfMounted();
@@ -7087,11 +7087,11 @@
       if (res.ok) {
         SoundFX.levelUp();
         AppState.confirmingUnitReset = false;
-        showToast(`↺ ${c.name} reset to Lv.1! Refunded +🪙 ${fmtNum(res.refundGold)} & +✨ ${fmtNum(res.refundXp)}`, 'success');
+        showToast(`↺ ${c.name} reset to Lv.1! Refunded +${fmtNum(res.refundGold)} Gold & +${fmtNum(res.refundXp)} XP`, 'success');
         syncIdleBattlePreviewIfMounted();
         onRefresh();
       } else if (res.error === 'INSUFFICIENT_GEMS') {
-        showToast(`Need 💎 ${res.required} Gems to reset above Lv.${ECONOMY_CONFIG.UNIT_RESET_FREE_MAX_LEVEL}!`, 'warn');
+        showToast(`Need ${res.required} Gems to reset above Lv.${ECONOMY_CONFIG.UNIT_RESET_FREE_MAX_LEVEL}!`, 'warn');
       }
     });
 
@@ -7101,7 +7101,7 @@
         const res = economy.convertUniversalShards(id, amt);
         if (res.ok) {
           SoundFX.levelUp();
-          showToast(`🌟 Converted +${res.converted} Universal Shards into ${c.name} Shards!`, 'success');
+          showToast(`Converted +${res.converted} Universal Shards into ${c.name} Shards!`, 'success');
           onRefresh();
         }
       });
@@ -7216,7 +7216,7 @@
           const detail = res.shardsGranted > 0
             ? (res.convertedToUniversal ? `+${res.shardsGranted} Universal Shards` : `+${res.shardsGranted} ${res.selectedGuardian.name} Shards`)
             : `Recruited ${res.selectedGuardian.name}!`;
-          showToast(`👑 Mythic Selector Claimed: ${detail}`, 'success');
+          showToast(`Mythic Selector claimed: ${detail}`, 'success');
           renderSummonScreen();
           renderSquadScreen();
         }
@@ -7282,8 +7282,8 @@
           SoundFX.playUiChime();
           const rewardMsg = res.droppedRelic
             ? `${res.droppedRelic.rarity} Relic (${getRelicName(res.droppedRelic.setId, res.droppedRelic.slot)})!`
-            : `+🌟 ${res.universalShards} Universal Shards!`;
-          showToast(`🎁 ${target.pullsRequired}-Pull Milestone: ${rewardMsg}`, 'success');
+            : `+${res.universalShards} Universal Shards!`;
+          showToast(`${target.pullsRequired}-Pull Milestone: ${rewardMsg}`, 'success');
           renderSummonScreen();
         }
       });
@@ -7461,7 +7461,7 @@
     if (!pullHistory || pullHistory.length === 0) {
       $('summon-history-list').innerHTML = `
         <div class="text-center py-4 text-[11px] text-amber-100/55">
-          No conjurations yet. Use your starting ${renderUiIcon('gem', 'rq-icon-xs text-sky-300')} Gems for a 10× pull!
+          No summons yet. Use your starting ${renderUiIcon('gem', 'rq-icon-xs text-sky-300')} Gems for a 10× pull!
         </div>`;
     } else {
       $('summon-history-list').innerHTML = pullHistory.slice(0, 20).map((entry) => {
@@ -7493,7 +7493,7 @@
       : (count === 10 ? economy.summonTen() : economy.summonSingle());
     if (!res.ok) {
       SoundFX.click();
-      showToast(`Need 💎 ${res.required} Gems (you have ${res.available}). Clear Campaign stages!`, 'warn');
+      showToast(`Need ${res.required} Gems (you have ${res.available}). Clear Campaign stages!`, 'warn');
       return;
     }
 
@@ -7516,7 +7516,7 @@
     const bannerPrefix = isApex ? 'Apex ' : '';
     $('reveal-subtitle').textContent = isMulti
       ? `${bannerPrefix}Revealing 10 Guardians • Pity: ${res.pityCounter}/${pityMax}`
-      : `${res.usedFreeDaily ? 'Free Daily ' : bannerPrefix}Single Conjuration • Pity: ${res.pityCounter}/${pityMax}`;
+      : `${res.usedFreeDaily ? 'Free Daily ' : bannerPrefix}Single Summon • Pity: ${res.pityCounter}/${pityMax}`;
 
     // 0.8s Aether Core Summon Beam Telegraph (Blue -> Purple -> crackling Gold Mythic)
     const highestRarity = res.pulls.some((p) => p.rarity === RARITY.MYTHIC)
@@ -8065,12 +8065,12 @@
         if (!res.ok) return;
         SoundFX.playUiChime();
         const parts = [];
-        if (res.gold) parts.push(`+🪙 ${fmtNum(res.gold)}`);
-        if (res.xp) parts.push(`+✨ ${fmtNum(res.xp)}`);
-        if (res.gems) parts.push(`+💎 ${res.gems}`);
-        if (res.universalShards) parts.push(`+🌟 ${res.universalShards} Univ.`);
-        if (res.droppedRelic) parts.push(`+🎁 ${getRelicName(res.droppedRelic.setId, res.droppedRelic.slot)} (${res.droppedRelic.rarity})`);
-        showToast(`👑 Ch.${ch} ${threshold}★ Chest Claimed! ${parts.join(' • ')}`, 'success');
+        if (res.gold) parts.push(`+${fmtNum(res.gold)} Gold`);
+        if (res.xp) parts.push(`+${fmtNum(res.xp)} XP`);
+        if (res.gems) parts.push(`+${res.gems} Gems`);
+        if (res.universalShards) parts.push(`+${res.universalShards} Univ. Shards`);
+        if (res.droppedRelic) parts.push(`+${getRelicName(res.droppedRelic.setId, res.droppedRelic.slot)} (${res.droppedRelic.rarity})`);
+        showToast(`Ch.${ch} ${threshold}★ Chest claimed! ${parts.join(' • ')}`, 'success');
         updateHeaderAndBadges();
         renderCampaignScreen({ preserveChapter: true });
       });
@@ -8080,7 +8080,7 @@
       const res = economy.claimIdleChest();
       if (res.ok) {
         SoundFX.playUiChime();
-        showToast(`🎁 Reliquary Yield claimed (${res.elapsedMinutes}m): +🪙 ${fmtNum(res.gold)} & +✨ ${fmtNum(res.xp)}!`, 'success');
+        showToast(`Vault Spoils claimed (${res.elapsedMinutes}m): +${fmtNum(res.gold)} Gold & +${fmtNum(res.xp)} XP!`, 'success');
         updateHeaderAndBadges();
         renderCampaignScreen({ preserveChapter: true });
       }
@@ -8198,7 +8198,7 @@
         const sRes = economy.salvageUnusedRares();
         if (sRes.ok) {
           SoundFX.levelUp();
-          showToast(`Salvaged ${sRes.count} Rare +0 for +⚗️ ${fmtNum(sRes.dustEarned)} Dust & +🪙 ${fmtNum(sRes.goldEarned)} Gold!`, 'success');
+          showToast(`Salvaged ${sRes.count} Rare +0 for +${fmtNum(sRes.dustEarned)} Dust & +${fmtNum(sRes.goldEarned)} Gold!`, 'success');
           btnSalvage.remove();
         }
       });
@@ -8428,12 +8428,12 @@
           SoundFX.playUiChime();
           if (res.droppedRelic) AppState.lastDailyBonusRelic = res.droppedRelic;
           const parts = [];
-          if (res.gold) parts.push(`+🪙 ${fmtNum(res.gold)}`);
-          if (res.xp) parts.push(`+✨ ${fmtNum(res.xp)}`);
-          if (res.gems) parts.push(`+💎 ${fmtNum(res.gems)}`);
-          if (res.universalShards) parts.push(`+🌟 ${res.universalShards}`);
+          if (res.gold) parts.push(`+${fmtNum(res.gold)} Gold`);
+          if (res.xp) parts.push(`+${fmtNum(res.xp)} XP`);
+          if (res.gems) parts.push(`+${fmtNum(res.gems)} Gems`);
+          if (res.universalShards) parts.push(`+${res.universalShards} Shards`);
           if (res.droppedRelic) parts.push(`+${res.droppedRelic.rarity} Relic!`);
-          showToast(`${res.chest.icon} ${res.chest.name}: ${parts.join(' ')}`, 'success');
+          showToast(`${res.chest.name}: ${parts.join(' • ')}`, 'success');
           renderDailiesModal();
           if (AppState.activeTab === 'summon') renderSummonScreen();
           if (AppState.activeTab === 'squad') renderSquadScreen();
@@ -8451,11 +8451,11 @@
             AppState.lastDailyBonusRelic = res.droppedRelic;
           }
           const parts = [];
-          if (res.gold) parts.push(`+🪙 ${fmtNum(res.gold)}`);
-          if (res.xp) parts.push(`+✨ ${fmtNum(res.xp)}`);
-          if (res.gems) parts.push(`+💎 ${fmtNum(res.gems)}`);
+          if (res.gold) parts.push(`+${fmtNum(res.gold)} Gold`);
+          if (res.xp) parts.push(`+${fmtNum(res.xp)} XP`);
+          if (res.gems) parts.push(`+${fmtNum(res.gems)} Gems`);
           if (res.droppedRelic) parts.push(`+${res.droppedRelic.rarity} Relic!`);
-          showToast(`Daily claimed: ${parts.join(' ')}`, 'success');
+          showToast(`Daily claimed: ${parts.join(' • ')}`, 'success');
           renderDailiesModal();
           if (AppState.activeTab === 'summon') renderSummonScreen();
           if (AppState.activeTab === 'squad') renderSquadScreen();
@@ -8966,7 +8966,7 @@
         syncIdleBattlePreviewIfMounted();
         renderSquadScreen();
         showToast(
-          `⚡ Auto-equipped ${res.totalChangedSlots} Relic${res.totalChangedSlots > 1 ? 's' : ''} across ${res.updatedUnits} guardian${res.updatedUnits > 1 ? 's' : ''}!`,
+          `Auto-equipped ${res.totalChangedSlots} Relic${res.totalChangedSlots > 1 ? 's' : ''} across ${res.updatedUnits} Guardian${res.updatedUnits > 1 ? 's' : ''}!`,
           'success'
         );
       } else {
@@ -9066,12 +9066,12 @@
           AppState.lastDailyBonusRelic = res.relicsDropped[0];
         }
         const parts = [];
-        if (res.totalGold) parts.push(`+🪙 ${fmtNum(res.totalGold)}`);
-        if (res.totalXp) parts.push(`+✨ ${fmtNum(res.totalXp)}`);
-        if (res.totalGems) parts.push(`+💎 ${fmtNum(res.totalGems)}`);
-        if (res.totalUniversalShards) parts.push(`+🌟 ${res.totalUniversalShards}`);
+        if (res.totalGold) parts.push(`+${fmtNum(res.totalGold)} Gold`);
+        if (res.totalXp) parts.push(`+${fmtNum(res.totalXp)} XP`);
+        if (res.totalGems) parts.push(`+${fmtNum(res.totalGems)} Gems`);
+        if (res.totalUniversalShards) parts.push(`+${res.totalUniversalShards} Shards`);
         if (res.relicsDropped.length > 0) parts.push(`+${res.relicsDropped[0].rarity} Relic!`);
-        showToast(`Claimed ${res.claimedCount} dailies: ${parts.join(' ')}`, 'success');
+        showToast(`Claimed ${res.claimedCount} dailies: ${parts.join(' • ')}`, 'success');
         renderDailiesModal();
         if (AppState.activeTab === 'summon') renderSummonScreen();
         if (AppState.activeTab === 'squad') renderSquadScreen();
@@ -9257,7 +9257,7 @@
         devModeUnlocked = true;
         syncDevToolsVisibility();
         SoundFX.levelUp();
-        showToast('🧪 Dev Mode Unlocked', 'success');
+        showToast('Dev Mode unlocked.', 'success');
       }
     });
 
@@ -9355,7 +9355,7 @@
       }
       refreshAllViewsAfterSaveChange();
       closeSettingsModal();
-      showToast(`📥 Save loaded! (${res.summary.rosterCount} guardians • 💎 ${fmtNum(res.summary.gems)})`, 'success');
+      showToast(`Save loaded! (${res.summary.rosterCount} Guardians • ${fmtNum(res.summary.gems)} Gems)`, 'success');
     };
 
     $('btn-open-reset-modal').addEventListener('click', () => {
@@ -9433,7 +9433,7 @@
           : `✓ Backup ready above — tap & copy manually.`;
         statusEl.className = 'text-[11px] text-sky-300 font-bold truncate';
       }
-      showToast(copied ? '📋 Copied! Save code copied to clipboard.' : '📋 Backup code ready — tap box to copy!', 'success');
+      showToast(copied ? 'Save code copied to clipboard.' : 'Backup code ready — tap box to copy!', 'success');
     });
 
     $('btn-download-save-json')?.addEventListener('click', () => {
@@ -9453,7 +9453,7 @@
         statusEl.textContent = `✓ Downloaded ${bundle.filename}`;
         statusEl.className = 'text-[11px] text-amber-300 font-bold truncate';
       }
-      showToast(`💾 Downloaded ${bundle.filename}`, 'success');
+      showToast(`Downloaded ${bundle.filename}`, 'success');
     });
 
     $('btn-upload-save-json')?.addEventListener('click', () => {

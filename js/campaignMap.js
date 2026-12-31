@@ -224,11 +224,11 @@
 
   function _formatChestRewardText(tier) {
     const parts = [];
-    if (tier.gold) parts.push(`🪙 ${tier.gold.toLocaleString()}`);
-    if (tier.xp) parts.push(`✨ ${tier.xp.toLocaleString()}`);
-    if (tier.gems) parts.push(`💎 ${tier.gems}`);
-    if (tier.universalShards) parts.push(`🌟 +${tier.universalShards} Univ.`);
-    if (tier.relicMinRarity) parts.push(`🎁 ${tier.relicMinRarity}+ Relic`);
+    if (tier.gold) parts.push(`${tier.gold.toLocaleString()} Gold`);
+    if (tier.xp) parts.push(`${tier.xp.toLocaleString()} XP`);
+    if (tier.gems) parts.push(`${tier.gems} Gems`);
+    if (tier.universalShards) parts.push(`+${tier.universalShards} Univ. Shards`);
+    if (tier.relicMinRarity) parts.push(`${tier.relicMinRarity}+ Relic`);
     return parts.join(' • ');
   }
 
@@ -380,7 +380,7 @@
           id="btn-claim-idle-chest"
           class="camp-idle-pill shrink-0 ${idleStatus.canClaim ? 'is-ready' : ''}"
           ${idleStatus.canClaim ? '' : 'disabled'}
-          title="Offline Reliquary Yield (${idleStatus.elapsedMinutes}m accrued • ${fmtNum(idleStatus.goldPerMin)} Gold/m)"
+          title="Vault Spoils (${idleStatus.elapsedMinutes}m accrued • ${fmtNum(idleStatus.goldPerMin)} Gold/m)"
         >
           <span class="camp-yield-chest-wrap shrink-0">
             ${idleStatus.canClaim
@@ -390,7 +390,7 @@
           </span>
           <div class="text-left leading-tight min-w-0">
             <div class="text-[9.5px] font-extrabold uppercase tracking-wider ${idleStatus.canClaim ? 'text-amber-200' : 'text-slate-400'}">
-              ${idleStatus.canClaim ? 'Claim Yield' : 'Yielding...'}
+              ${idleStatus.canClaim ? 'Claim Spoils' : 'Gathering...'}
             </div>
             <div class="text-[10px] font-bold text-slate-200 tabular-nums truncate inline-flex items-center gap-1">
               <span class="inline-flex items-center gap-0.5">${renderUiIcon('gold', 'rq-icon-xs text-amber-300')}${fmtNum(idleStatus.accruedGold)}</span>

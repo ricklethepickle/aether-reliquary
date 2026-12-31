@@ -843,7 +843,7 @@
     panel.innerHTML = `
       <div class="flex items-center justify-between gap-2">
         <div>
-          <div class="text-[10.5px] font-extrabold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('target', 'rq-icon-xs text-amber-300')} Conjuration Wishlist <span class="text-purple-300">(${wl.rateUpPct}% Rate-Up)</span></div>
+          <div class="text-[10.5px] font-extrabold text-amber-200 inline-flex items-center gap-1">${renderUiIcon('target', 'rq-icon-xs text-amber-300')} Summon Wishlist <span class="text-purple-300">(${wl.rateUpPct}% Rate-Up)</span></div>
           <div class="text-[9.5px] text-slate-400">Pick 1 Mythic &amp; up to 2 Epics • Universal Shards: <b class="text-amber-300 inline-flex items-center gap-0.5">${renderUiIcon('shard', 'rq-icon-xs')} ${economy.state.universalShards || 0}</b></div>
         </div>
       </div>
@@ -871,11 +871,11 @@
         const c = CREATURE_MAP[cid];
         if (kind === 'mythic') {
           const res = economy.setWishlistMythic(cid);
-          showToast(res.mythicId ? `🎯 Wishlisted Mythic: ${c?.name}` : 'Cleared Mythic wishlist.', 'info');
+          showToast(res.mythicId ? `Wishlisted Mythic: ${c?.name}` : 'Cleared Mythic wishlist.', 'info');
         } else {
           const res = economy.toggleWishlistEpic(cid);
           const picked = res.epicIds.includes(cid);
-          showToast(picked ? `🎯 Wishlisted Epic: ${c?.name}` : `Removed ${c?.name} from Epic wishlist.`, 'info');
+          showToast(picked ? `Wishlisted Epic: ${c?.name}` : `Removed ${c?.name} from Epic wishlist.`, 'info');
         }
         renderWishlistPanel(ctx);
       });
@@ -1181,7 +1181,7 @@
         const res = economy.claimElementBondReward(elId);
         if (res.ok) {
           SoundFX.playUiChime();
-          showToast(`📖 ${res.bond.name} Milestone: +💎 ${res.gems} Gems!`, 'success');
+          showToast(`${res.bond.name} Milestone: +${res.gems} Gems!`, 'success');
           renderCodexModal(ctx);
         }
       });
@@ -1338,11 +1338,11 @@
     const timeLabel = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
 
     return `
-      <div id="idle-chest-card" class="relative overflow-hidden rounded-xl border ${st.hasRedDot ? 'border-amber-400/65 bg-gradient-to-r from-[#282015] via-[#1c1813] to-[#141210] ready-chest-glow ui-sheen ui-sheen-slow' : 'rq-well-recessed'} px-2.5 py-1.5" title="Reliquary Yield Chest (${st.goldPerMin}g / ${st.xpPerMin}xp per min, caps at 12h)">
+      <div id="idle-chest-card" class="relative overflow-hidden rounded-xl border ${st.hasRedDot ? 'border-amber-400/65 bg-gradient-to-r from-[#282015] via-[#1c1813] to-[#141210] ready-chest-glow ui-sheen ui-sheen-slow' : 'rq-well-recessed'} px-2.5 py-1.5" title="Vault Spoils (${st.goldPerMin}g / ${st.xpPerMin}xp per min, caps at 12h)">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="inline-flex items-center text-amber-300 shrink-0">${renderUiIcon('chest', 'rq-icon-sm')}</span>
-            <span class="text-[11px] font-extrabold text-amber-200 shrink-0">Yield</span>
+            <span class="text-[11px] font-extrabold text-amber-200 shrink-0">Spoils</span>
             <span class="rq-well-pill px-1.5 py-[1px] rounded text-[9px] text-amber-200 font-bold tabular-nums shrink-0">${timeLabel}/12h</span>
             <span class="text-[10.5px] font-bold text-amber-100/80 truncate tabular-nums inline-flex items-center gap-1">
               <span class="text-amber-300 inline-flex items-center gap-0.5">+${renderUiIcon('gold', 'rq-icon-xs')}${fmtNum(st.accruedGold)}</span>
@@ -1353,7 +1353,7 @@
           <button id="btn-claim-idle-chest" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold shrink-0 transition ${
             st.canClaim ? 'btn-gold btn-cta-sheen' : 'rq-btn-disabled'
           }" ${st.canClaim ? '' : 'disabled'}>
-            ${st.canClaim ? 'Claim' : 'Accruing'}
+            ${st.canClaim ? 'Claim' : 'Gathering'}
           </button>
         </div>
         <div class="battle-bar-track absolute bottom-0 inset-x-0 h-[3px]">
@@ -1610,7 +1610,7 @@
           },
         });
         _balanceLabState.lastNightmareReport = report;
-        showToast(`🔥 NM & Spire F1–15: ${fmtNum(report.totalBattles)} battles (${report.flaggedCount} flagged)!`, 'success');
+        showToast(`NM & Spire F1–15: ${fmtNum(report.totalBattles)} battles (${report.flaggedCount} flagged)!`, 'success');
       } finally {
         _balanceLabState.running = false;
         renderBalanceLabModal(ctx);
@@ -1632,7 +1632,7 @@
           },
         });
         _balanceLabState.lastCampaignReport = report;
-        showToast(`🧪 Simulated ${fmtNum(report.totalBattles)} battles (${report.flaggedCount} flagged)!`, 'success');
+        showToast(`Simulated ${fmtNum(report.totalBattles)} battles (${report.flaggedCount} flagged)!`, 'success');
       } finally {
         _balanceLabState.running = false;
         renderBalanceLabModal(ctx);
@@ -1654,7 +1654,7 @@
           },
         });
         _balanceLabState.lastMetaReport = report;
-        showToast(`⚔️ Meta Bench complete: ${fmtNum(report.totalMatches)} 6v6 matches!`, 'success');
+        showToast(`Meta Bench complete: ${fmtNum(report.totalMatches)} 6v6 matches!`, 'success');
       } finally {
         _balanceLabState.running = false;
         renderBalanceLabModal(ctx);
@@ -1667,7 +1667,7 @@
       try {
         if (navigator.clipboard?.writeText) {
           await navigator.clipboard.writeText(payload);
-          showToast('📋 Balance Lab JSON copied to clipboard!', 'success');
+          showToast('Balance Lab JSON copied to clipboard!', 'success');
           return;
         }
       } catch {}

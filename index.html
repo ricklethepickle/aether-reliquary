@@ -8,15 +8,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Aether Reliquary" />
-  <meta name="description" content="Collect elemental guardians, forge Relics, conquer Colossal World Bosses, climb the Aether Spire, and battle in the 6v6 tactical Arena." />
+  <meta name="description" content="Command a 6v6 squad of elemental Guardians, craft Relic sets, break colossal World Bosses, and climb the Aether Spire." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ricklethepickle.github.io/aether-reliquary/" />
   <meta property="og:title" content="Aether Reliquary — Tactical Creature RPG" />
-  <meta property="og:description" content="Collect 30 elemental guardians, forge Relics, shatter Colossal World Bosses, and command 6v6 tactical battles right in your browser or iPhone Home Screen." />
+  <meta property="og:description" content="Recruit 30 elemental Guardians, forge Relic sets, shatter World Bosses, and command 6v6 tactical battles in your browser." />
   <meta property="og:image" content="https://ricklethepickle.github.io/aether-reliquary/assets/backdrops/hub_reliquary_sanctum.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Aether Reliquary — Tactical Creature RPG" />
-  <meta name="twitter:description" content="6v6 Tactical Creature RPG — play offline-ready on desktop or iPhone landscape." />
+  <meta name="twitter:description" content="6v6 Tactical Creature RPG playable in desktop or mobile landscape browsers." />
   <meta name="twitter:image" content="https://ricklethepickle.github.io/aether-reliquary/assets/backdrops/hub_reliquary_sanctum.webp" />
   <title>Aether Reliquary — Tactical Creature RPG</title>
   <link rel="manifest" href="manifest.json" />
@@ -378,7 +378,7 @@
                     <div class="summon-banner-kicker ui-sheen ui-sheen-slow inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-amber-200 text-[11px] font-extrabold tracking-widest uppercase shadow">
                       ★ Celestial Reliquary Banner ★
                     </div>
-                    <h2 class="font-display text-2xl font-extrabold text-white tracking-wide drop-shadow">AETHER CONJURATION</h2>
+                    <h2 class="font-display text-2xl font-extrabold text-white tracking-wide drop-shadow">AETHER SUMMON</h2>
                     <p id="summon-guarantee-hint" class="text-xs text-slate-200 drop-shadow">Summon elemental guardians • Every 10× Pull guarantees an Epic+!</p>
                   </div>
 
@@ -623,7 +623,7 @@
     <div id="summon-reveal-modal" class="hidden summon-reveal-overlay absolute inset-0 z-50 flex flex-col p-5">
       <div class="summon-reveal-head shrink-0 flex items-center justify-between pb-3 border-b border-amber-500/25">
         <div>
-          <h3 class="font-display text-lg font-extrabold text-amber-200 tracking-wider">CONJURATION REVEAL</h3>
+          <h3 class="font-display text-lg font-extrabold text-amber-200 tracking-wider">SUMMON REVEAL</h3>
           <p id="reveal-subtitle" class="text-xs text-amber-100/70">Channeling Aether...</p>
         </div>
         <button id="btn-skip-reveal" class="rq-btn-bronze px-3.5 py-1.5 rounded-lg text-xs font-extrabold inline-flex items-center gap-1">
@@ -767,7 +767,7 @@
         <div class="px-4 py-2.5 border-b border-amber-500/25 flex items-center justify-between gap-2 shrink-0">
           <div class="min-w-0">
             <h3 class="font-display text-sm font-bold text-amber-200 tracking-wide inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 9h16l-2.4 4.5H6.4L4 9Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 13.5 7 19.5h10l-1.5-6M9 5.5h6M12 5.5V9"/></svg>AETHER RELIC FORGE</h3>
-            <p class="text-[11px] text-amber-100/65 truncate">Transmute Salvage Dust into targeted Trait &amp; Classic Relic Sets</p>
+            <p class="text-[11px] text-amber-100/65 truncate">Spend Relic Dust to craft Epic and Mythic Relic Sets</p>
           </div>
           <button id="btn-close-relic-forge-modal" type="button" class="rq-modal-close rq-btn-bronze w-8 h-8 rounded-lg text-amber-200 hover:text-white flex items-center justify-center font-bold text-xs shrink-0">✕</button>
         </div>
@@ -783,7 +783,7 @@
         <div class="px-4 py-3 border-b border-amber-500/25 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h3 class="font-display text-sm font-bold text-amber-200 tracking-wide inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm text-amber-300" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 17.5 12 4.2l7.5 13.3H4.5Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M9.5 11.5 14.5 16.5M14.5 11.5 9.5 16.5"/></svg>OFFLINE FRIEND DUEL</h3>
-            <p class="text-xs text-amber-100/65">Share ARDUEL squad codes &amp; battle offline • 0 Tickets</p>
+            <p class="text-xs text-amber-100/65">Trade squad codes with friends and battle offline • Free</p>
           </div>
           <button id="btn-close-friend-duel-modal" class="rq-modal-close rq-btn-bronze w-8 h-8 rounded-lg text-amber-200 hover:text-white flex items-center justify-center font-bold text-xs">✕</button>
         </div>
@@ -927,7 +927,7 @@
               Close
             </button>
             <div id="settings-build-stamp" class="pt-1 text-center text-[10px] font-mono tracking-wide text-amber-100/50">
-              Aether Reliquary v1.9.6 • Cache v66
+              Aether Reliquary v1.9.7 • Cache v67
             </div>
           </div>
         </div>
@@ -1089,7 +1089,7 @@
       <button id="btn-title-audio-toggle" type="button" class="title-corner-audio" aria-label="Mute or unmute audio" aria-pressed="false" title="Mute / Unmute Audio">
         <span id="title-audio-icon" class="inline-flex items-center justify-center"><svg viewBox="0 0 24 24" class="rq-icon rq-icon-sm" aria-hidden="true" focusable="false"><path fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4.2 9.4h3.6l4.7-4v13.2l-4.7-4H4.2V9.4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.8 8.6a4.8 4.8 0 0 1 0 6.8M18.4 6.2a8 8 0 0 1 0 11.6"/></svg></span>
       </button>
-      <div id="title-build-stamp" class="title-corner-version">v1.9.6 • Cache v66</div>
+      <div id="title-build-stamp" class="title-corner-version">v1.9.7 • Cache v67</div>
     </section>
   </div>
 

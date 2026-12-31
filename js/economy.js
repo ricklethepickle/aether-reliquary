@@ -3418,9 +3418,9 @@
         this.state.currencies.xp += x;
         this.state.currencies.gems += dm;
         const parts = [];
-        if (g) parts.push(`+🪙 ${g.toLocaleString()} Gold`);
-        if (x) parts.push(`+✨ ${x.toLocaleString()} XP`);
-        if (dm) parts.push(`+💎 ${dm} Gems`);
+        if (g) parts.push(`+${g.toLocaleString()} Gold`);
+        if (x) parts.push(`+${x.toLocaleString()} XP`);
+        if (dm) parts.push(`+${dm} Gems`);
         rewardSummary = parts.join(' ');
       } else if (item.reward.type === 'relic') {
         const highestChapter = CAMPAIGN_STAGES[this.state.campaign.highestUnlockedIndex]?.chapter || 2;
@@ -4046,10 +4046,10 @@
       let summary = '';
       if (card.kind === 'gold') {
         this.state.currencies.gold += card.amount || 450;
-        summary = `+🪙 ${(card.amount || 450).toLocaleString()} Gold`;
+        summary = `+${(card.amount || 450).toLocaleString()} Gold`;
       } else if (card.kind === 'universal_shards') {
         this.state.universalShards = (this.state.universalShards || 0) + (card.amount || 8);
-        summary = `+🌟 ${card.amount || 8} Universal Shards`;
+        summary = `+${card.amount || 8} Universal Shards`;
       } else if (card.kind === 'relic') {
         droppedRelic = this.grantRandomRelic(card.chapter || 2, {
           minRarity: card.minRarity || RARITY.EPIC,
@@ -4640,8 +4640,8 @@
         {
           id: 'clear_1_1',
           stepNum: 1,
-          title: 'Clear Stage 1-1',
-          hint: 'Tap Fight to win your first battle!',
+          title: 'Win Stage 1-1',
+          hint: 'Tap Fight to play your first battle.',
           cta: 'Battle 1-1',
           action: 'battle_1_1',
           done: Boolean(cleared['1-1']),
@@ -4649,8 +4649,8 @@
         {
           id: 'first_summon',
           stepNum: 2,
-          title: 'Summon New Guardians',
-          hint: 'Visit Summon and do a 10× (or 1×) Pull!',
+          title: 'Summon a Guardian',
+          hint: 'Open Summon and claim your first pull.',
           cta: 'Summon →',
           action: 'summon',
           done: (this.state.totalPulls || 0) >= 1,
@@ -4659,7 +4659,7 @@
           id: 'equip_relic',
           stepNum: 3,
           title: 'Equip a Relic',
-          hint: 'Open any Guardian in Squad and tap Auto-Equip!',
+          hint: 'Pick any Guardian in Squad and tap Auto-Equip.',
           cta: 'Squad →',
           action: 'squad',
           done: hasEquippedRelic,
@@ -4667,8 +4667,8 @@
         {
           id: 'clear_1_3',
           stepNum: 4,
-          title: 'Challenge Boss 1-3',
-          hint: 'Defeat the Volcanic Sovereign on Stage 1-3!',
+          title: 'Defeat Boss 1-3',
+          hint: 'Clear Ignisaur at the end of Chapter 1.',
           cta: 'Boss 1-3 →',
           action: 'battle_1_3',
           done: Boolean(cleared['1-3']),

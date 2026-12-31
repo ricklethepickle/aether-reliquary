@@ -958,7 +958,7 @@
       id: 'shop_gem_cache',
       name: 'Aether Gem Cache',
       icon: '💎',
-      description: 'Grants +150 Aether Gems for Conjuration summons.',
+      description: 'Grants +150 Aether Gems for Summons.',
       cost: 180,
       period: 'weekly',
       limit: 2,
@@ -1588,7 +1588,7 @@
       mechanic: 'maelstrom',
       mechanicName: 'Raging Maelstrom',
       mechanicDesc: '3-Phase tidal escalation with AoE Slow. Electric strikers & debuff Controllers rapidly fill its Stagger Bar!',
-      tipText: '⚡ Electric Strikers (Sparkwing), DEF Shred (Riptide, Vespera) & Controllers fill Stagger fast for +35% Break Damage!',
+      tipText: 'Electric Strikers (Sparkwing), DEF Shred (Riptide, Vespera), and Controllers fill Stagger fast for +35% Break Damage.',
       level: 30,
       stars: 4,
       maxRounds: 10,
@@ -1666,7 +1666,7 @@
       mechanic: 'molten_cores',
       mechanicName: 'Molten Core Surge',
       mechanicDesc: 'Summons 2 Molten Core adds every 4 rounds. Destroy a Core within 2 turns for +25 Boss Stagger & +20 Squad Rage before it detonates!',
-      tipText: '💧 Water units (Riptide, Frostveil, Coralia) counter Pyroclast — burst Molten Cores early for +25 Stagger & +20 Team Rage!',
+      tipText: 'Water Guardians (Riptide, Frostveil, Coralia) counter Pyroclast. Burst Molten Cores early for +25 Stagger and +20 Team Rage.',
       level: 30,
       stars: 4,
       maxRounds: 10,
@@ -1743,8 +1743,8 @@
       weatherId: 'eclipse_veil',
       mechanic: 'polarity_shift',
       mechanicName: 'Astral ↔ Umbral Shift',
-      mechanicDesc: 'Flips element polarity (☀️ Light ↔ 🌙 Shadow) every 3 rounds and surges ATK — strip its surge or hit its opposite element for massive Stagger!',
-      tipText: '☀️/🌙 Pair Light & Shadow attackers (Solaris, Nyxblade) or Buff Strip (Frostveil) to break Aethel-Nyx after every polarity flip!',
+      mechanicDesc: 'Flips element polarity (Light ↔ Shadow) every 3 rounds and surges ATK. Strip its surge or hit its opposite element for heavy Stagger.',
+      tipText: 'Pair Light and Shadow attackers (Solaris, Nyxblade) or Buff Strip (Frostveil) to break Aethel-Nyx after every polarity flip.',
       level: 30,
       stars: 4,
       maxRounds: 10,
@@ -1777,7 +1777,7 @@
           phase: 1,
           startRound: 1,
           name: 'Phase 1: Astral Zenith',
-          summary: 'Begins in ☀️ Astral Light — Shadow hits deal +15 Stagger!',
+          summary: 'Begins in Astral Light — Shadow hits deal +15 Stagger!',
           atkMult: 1.0,
           spdMult: 1.0,
           rageGain: 0,
@@ -1787,7 +1787,7 @@
           phase: 2,
           startRound: 4,
           name: 'Phase 2: Umbral Eclipse',
-          summary: 'Flips to 🌙 Umbral Shadow (+25% ATK / +15% SPD) — Light hits shred Stagger!',
+          summary: 'Flips to Umbral Shadow (+25% ATK / +15% SPD) — Light hits shred Stagger!',
           atkMult: 1.25,
           spdMult: 1.15,
           rageGain: 15,
@@ -1797,7 +1797,7 @@
           phase: 3,
           startRound: 7,
           name: 'Phase 3: Radiant Singularity',
-          summary: 'Flips back to ☀️ Light (+55% ATK / +30% SPD & +25 Rage) — break & burst!',
+          summary: 'Flips back to Astral Light (+55% ATK / +30% SPD & +25 Rage) — break & burst!',
           atkMult: 1.55,
           spdMult: 1.30,
           rageGain: 25,
@@ -2197,7 +2197,7 @@
       tagline: 'Reset Executioner • Extra Turn on Ult KO',
       accentClass: 'from-[#3a1216] via-[#21132e] to-[#0d1022] border-orange-400/60',
       badgeClass: 'bg-orange-500/25 border-orange-400/60 text-orange-200',
-      interruptBadge: '🔥 EXTRA TURN',
+      interruptBadge: 'EXTRA TURN',
     }),
     Object.freeze({
       id: 'electric_controller_voltchimera',
@@ -2205,7 +2205,7 @@
       tagline: 'Follow-Up Conduit • Assists on Ally Ultimates',
       accentClass: 'from-[#101c42] via-[#1c173d] to-[#0c1022] border-cyan-400/60',
       badgeClass: 'bg-cyan-500/25 border-cyan-400/60 text-cyan-200',
-      interruptBadge: '⚡ ASSIST STRIKE',
+      interruptBadge: 'ASSIST STRIKE',
     }),
     Object.freeze({
       id: 'light_support_seraphael',
@@ -2213,7 +2213,7 @@
       tagline: 'Rebirth Guardian • Auto-Revives 1st Fallen Ally',
       accentClass: 'from-[#322410] via-[#1e1836] to-[#0d1022] border-amber-300/65',
       badgeClass: 'bg-amber-500/25 border-amber-300/65 text-amber-100',
-      interruptBadge: '☀️ AUTO-REVIVE',
+      interruptBadge: 'AUTO-REVIVE',
     }),
     Object.freeze({
       id: 'nature_tank_sylvaroth',
@@ -2221,7 +2221,7 @@
       tagline: 'Rooted Bastion • Intercepts with Taunt & Shield',
       accentClass: 'from-[#0d2b1f] via-[#152420] to-[#0b1210] border-emerald-400/60',
       badgeClass: 'bg-emerald-500/25 border-emerald-400/60 text-emerald-200',
-      interruptBadge: '🌿 BASTION GUARD',
+      interruptBadge: 'BASTION GUARD',
     }),
     Object.freeze({
       id: 'water_controller_thalassor',
@@ -2229,7 +2229,7 @@
       tagline: 'Riptide Surge • Punishes Enemy Ults with Strip & Slow',
       accentClass: 'from-[#0a2338] via-[#111e33] to-[#0a1018] border-sky-400/60',
       badgeClass: 'bg-sky-500/25 border-sky-400/60 text-sky-200',
-      interruptBadge: '💧 RIPTIDE SURGE',
+      interruptBadge: 'RIPTIDE SURGE',
     }),
     Object.freeze({
       id: 'shadow_striker_noctyss',
@@ -2237,7 +2237,7 @@
       tagline: 'Phantom Ambush • Strikes Debuffed Foes & Detonates DoTs',
       accentClass: 'from-[#28103a] via-[#1b1128] to-[#0e0b14] border-purple-400/60',
       badgeClass: 'bg-purple-500/25 border-purple-400/60 text-purple-200',
-      interruptBadge: '🌙 PHANTOM AMBUSH',
+      interruptBadge: 'PHANTOM AMBUSH',
     }),
   ]);
 
@@ -2438,7 +2438,7 @@
     1: Object.freeze({
       chapter: 1,
       name: 'Ashen Caldera',
-      tagline: 'Scorched ash-wastes beneath a sky of tarnished brass.',
+      tagline: 'Ash-choked ridges beneath a sky of hammered brass.',
       backdrop: 'assets/backdrops/chapter_1.webp',
       particleTheme: 'ember',
       accent: '#fb923c',
@@ -2452,7 +2452,7 @@
     2: Object.freeze({
       chapter: 2,
       name: 'Abyssal Trench',
-      tagline: 'Sunken vaults guarded by tidal leviathans and ancient wards.',
+      tagline: 'Flooded vaults where ancient tides reset the dead.',
       backdrop: 'assets/backdrops/chapter_2.webp',
       particleTheme: 'abyss',
       accent: '#38bdf8',
@@ -2466,7 +2466,7 @@
     3: Object.freeze({
       chapter: 3,
       name: 'Verdant Storm',
-      tagline: 'Sky-canopy citadels crackling with living lightning.',
+      tagline: 'Storm-lit canopy towers sealed beneath seamless glass.',
       backdrop: 'assets/backdrops/chapter_3.webp',
       particleTheme: 'storm',
       accent: '#facc15',
@@ -2480,7 +2480,7 @@
     4: Object.freeze({
       chapter: 4,
       name: 'Eclipse Reliquary',
-      tagline: 'The astral spire where Light and Shadow converge.',
+      tagline: 'The outer latch where Light and Shadow keep watch.',
       backdrop: 'assets/backdrops/chapter_4.webp',
       particleTheme: 'eclipse',
       accent: '#c084fc',
@@ -2494,7 +2494,7 @@
     5: Object.freeze({
       chapter: 5,
       name: 'Sovereign Citadel',
-      tagline: 'Gilded sky-coliseum housing the Reliquary\'s prized Apex specimens.',
+      tagline: 'Gilded high hall where the Reliquary keeps its deadliest trophies.',
       backdrop: 'assets/backdrops/realm_tempest_citadel.webp',
       particleTheme: 'citadel',
       accent: '#f2cf7e',
@@ -2567,7 +2567,7 @@
   const CAMPAIGN_STORY_BEATS = Object.freeze({
     '1-1': Object.freeze({
       chapter: 1,
-      title: 'Waking Under Brass Skies',
+      title: 'Ash & Brass',
       beats: Object.freeze([
         Object.freeze({
           speakerId: 'fire_striker_pyrolynx',
@@ -2575,7 +2575,7 @@
           speakerTitle: 'Cinder Fang',
           side: 'left',
           mood: 'ally',
-          line: 'My hunting grounds are gone—just ash-stone under a sky of tarnished brass. The air is splitting open ahead, and whatever\'s crawling out smells like blood.',
+          line: 'Where\'s the ridge? Everything\'s ash, and the sky looks like hammered brass.',
         }),
         Object.freeze({
           speakerId: 'nature_tank_ironbark',
@@ -2583,13 +2583,13 @@
           speakerTitle: 'Ancient Sentinel',
           side: 'left',
           mood: 'ally',
-          line: 'Save your questions until we\'re still breathing, cat. Hold behind my roots—tear through them or get ground to splinters.',
+          line: 'Look ahead, not up. Something\'s tearing through the smoke. Stay behind my bark.',
         }),
       ]),
     }),
     '1-3': Object.freeze({
       chapter: 1,
-      title: 'The Molten Throne',
+      title: 'The Molten Pass',
       beats: Object.freeze([
         Object.freeze({
           speakerId: 'fire_tank_ignisaur',
@@ -2597,7 +2597,7 @@
           speakerTitle: 'Molten Bastion',
           side: 'right',
           mood: 'boss',
-          line: 'I don\'t know what dragged me out of the deep vents, and I don\'t care. This scorched ridge is mine now, and every stranger climbing it burns.',
+          line: 'Don\'t care what hauled me up from the vents. This ridge is mine. Turn back or burn.',
         }),
         Object.freeze({
           speakerId: 'fire_striker_pyrolynx',
@@ -2605,13 +2605,13 @@
           speakerTitle: 'Cinder Fang',
           side: 'left',
           mood: 'ally',
-          line: 'Big fossil\'s trapped here same as us, and he\'s blocking the only ridge out of this furnace. Break his footing and take the pass.',
+          line: 'He\'s stuck here same as us, and he\'s sitting on the only way out. Crack his stance.',
         }),
       ]),
     }),
     '2-1': Object.freeze({
       chapter: 2,
-      title: 'Clockwork Tides',
+      title: 'Salt on the Clock',
       beats: Object.freeze([
         Object.freeze({
           speakerId: 'light_support_lumina',
@@ -2619,7 +2619,7 @@
           speakerTitle: 'Starlight Oracle',
           side: 'left',
           mood: 'ally',
-          line: 'One ridge past the ash and the air flipped straight to crushing sea-salt on a clock. Look closer—those hunters still wear the claw-marks we carved into them an hour ago.',
+          line: 'Ten paces past the ash and the air turned to cold brine. Look at their hides. Those are our claw marks from an hour ago.',
         }),
         Object.freeze({
           speakerId: 'water_striker_riptide',
@@ -2627,13 +2627,13 @@
           speakerTitle: 'Razor Current',
           side: 'right',
           mood: 'boss',
-          line: 'I drowned with ash in my gills an hour ago and woke up cold in this trench. If killing you is what stops the loop, I\'ll take your throats first.',
+          line: 'I choked on soot an hour back and woke up in this trench. If gutting you breaks whatever\'s doing this, I\'ll start now.',
         }),
       ]),
     }),
     '2-3': Object.freeze({
       chapter: 2,
-      title: 'The Frozen Vault',
+      title: 'The Sunken Gate',
       beats: Object.freeze([
         Object.freeze({
           speakerId: 'water_tank_glacishell',
@@ -2641,7 +2641,7 @@
           speakerTitle: 'Abyssal Bulwark',
           side: 'right',
           mood: 'boss',
-          line: 'Three times the tide has dragged me back to guard this same stone arch. Crack my shell if you must—the waters will only stitch me whole before the next turn of the brass sky.',
+          line: 'Three times the tide has dragged me back to this arch. Break my shell if you like. By the next chime I\'ll be standing here again.',
         }),
         Object.freeze({
           speakerId: 'electric_controller_voltpulse',
@@ -2649,13 +2649,13 @@
           speakerTitle: 'Aegis Breaker',
           side: 'left',
           mood: 'ally',
-          line: 'Something\'s resetting these trenches like clockwork, and it hates anyone peeking past the gate. Stand back—I\'m splitting that frost-plate open.',
+          line: 'Somebody\'s winding this whole place like a clock. Step back. Let\'s see how that shell likes lightning.',
         }),
       ]),
     }),
     '3-1': Object.freeze({
       chapter: 3,
-      title: 'Bones of Extinct Ages',
+      title: 'Borrowed Soil',
       beats: Object.freeze([
         Object.freeze({
           speakerId: 'nature_support_sylphbud',
@@ -2663,7 +2663,7 @@
           speakerTitle: 'Spore Weaver',
           side: 'left',
           mood: 'ally',
-          line: 'These roots are tangled around bronze fangs, sunken crowns, and fossil horns from ages that never shared a sky. None of us belong to the same century.',
+          line: 'My roots hit rusted crowns and bones that don\'t match anything alive. None of us came from the same age.',
         }),
         Object.freeze({
           speakerId: 'nature_striker_thornmaw',
@@ -2671,13 +2671,13 @@
           speakerTitle: 'Venom Stalker',
           side: 'right',
           mood: 'boss',
-          line: 'Took you long enough to smell the glass, little sprout. This isn\'t a jungle—it\'s a trophy case, and only the sharpest fangs stay on the shelf.',
+          line: 'Slow little sprout, aren\'t you? Smell the ceiling. We\'re bugs in a collector\'s box, and I\'m keeping the top branch.',
         }),
       ]),
     }),
     '3-3': Object.freeze({
       chapter: 3,
-      title: 'Glass Above the Storm',
+      title: 'The Glass Sky',
       beats: Object.freeze([
         Object.freeze({
           speakerId: 'electric_striker_sparkwing',
@@ -2685,7 +2685,7 @@
           speakerTitle: 'Thunder Talon',
           side: 'right',
           mood: 'boss',
-          line: 'I climbed straight past the thunderheads until my beak slammed into cold, seamless glass. If we\'re caged up here to bleed, I\'d rather be the one holding the sky.',
+          line: 'I flew straight through the storm clouds and slammed beak-first into cold glass. If we\'re caged up here, I\'m taking the high perch.',
         }),
         Object.freeze({
           speakerId: 'light_support_lumina',
@@ -2693,13 +2693,13 @@
           speakerTitle: 'Starlight Oracle',
           side: 'left',
           mood: 'ally',
-          line: 'A display vault built to pit extinct kings against each other in endless sport. Clip her wings—the seal beyond this storm is the only seam we haven\'t tested.',
+          line: 'A vault built to keep old kings fighting forever. Bring her down. The seal past this ridge is the only crack in the wall.',
         }),
       ]),
     }),
     '4-1': Object.freeze({
       chapter: 4,
-      title: 'Keepers of the Seal',
+      title: 'The Outer Seal',
       beats: Object.freeze([
         Object.freeze({
           speakerId: 'shadow_support_vespera',
@@ -2707,7 +2707,7 @@
           speakerTitle: 'Hex Weaver',
           side: 'right',
           mood: 'boss',
-          line: 'Turn back while you still remember what a real horizon looked like. Every scar on my wings came from clawing past this arch.',
+          line: 'Turn back while you still remember open sky. I tore my wings to ribbons trying to reach what\'s past this arch.',
         }),
         Object.freeze({
           speakerId: 'light_striker_solaris',
@@ -2715,13 +2715,13 @@
           speakerTitle: 'Dawnblade',
           side: 'left',
           mood: 'ally',
-          line: 'If something caged us beneath this glass, it waits on the far side of your seal. I would rather burn at its throat than spend eternity in a jar.',
+          line: 'If our keeper sits behind your seal, then I\'m going through you to reach it.',
         }),
       ]),
     }),
     '4-3': Object.freeze({
       chapter: 4,
-      title: 'No Way Out',
+      title: 'Behind the Latch',
       beats: Object.freeze([
         Object.freeze({
           speakerId: 'shadow_striker_nyxblade',
@@ -2729,7 +2729,7 @@
           speakerTitle: 'Phantom Reaper',
           side: 'right',
           mood: 'boss',
-          line: 'We broke this seal twice before your pack ever woke up, radiant fool. There is no exit behind it—only a grander coliseum floating above the dark.',
+          line: 'We broke this seal twice before you ever woke up, sun-chaser. There\'s no sky back there. Just a taller cage.',
         }),
         Object.freeze({
           speakerId: 'light_striker_solaris',
@@ -2737,13 +2737,13 @@
           speakerTitle: 'Dawnblade',
           side: 'left',
           mood: 'ally',
-          line: 'Then we climb into that grander coliseum. Every cage has a latch, and we\'re tearing this one off its hinges.',
+          line: 'Good. Every cage has a door, and we\'re done knocking.',
         }),
       ]),
     }),
     '5-1': Object.freeze({
       chapter: 5,
-      title: 'The Sky-Vault',
+      title: 'The Gilded Hall',
       beats: Object.freeze([
         Object.freeze({
           speakerId: 'light_support_seraphael',
@@ -2751,7 +2751,7 @@
           speakerTitle: 'Dawn Seraph',
           side: 'left',
           mood: 'ally',
-          line: 'These gilded pillars were never built to house a god. Look at the frost-forged shackles bolted into the stonework—they were cast to display giants.',
+          line: 'Look at the iron bolted into these pillars. Nobody built a temple here. They built a showroom.',
         }),
         Object.freeze({
           speakerId: 'water_controller_frostveil',
@@ -2759,13 +2759,13 @@
           speakerTitle: 'Glacial Arbiter',
           side: 'right',
           mood: 'boss',
-          line: 'We were plucked from dead eras before your kind even had a name. Cross this floor only if you can bear what sits in the throne room.',
+          line: 'We were taken from dead worlds before your kind drew breath. Walk further only if you want to meet what\'s chained at the end.',
         }),
       ]),
     }),
     '5-3': Object.freeze({
       chapter: 5,
-      title: 'Throne of the Apex',
+      title: 'The Last Trophy',
       beats: Object.freeze([
         Object.freeze({
           speakerId: 'electric_controller_voltchimera',
@@ -2773,7 +2773,7 @@
           speakerTitle: 'Storm Conduit',
           side: 'right',
           mood: 'boss',
-          line: 'You tore through four realms expecting a jailer, didn\'t you? Look at the storm-chains welded to my ribs—I\'m just the prized trophy they saved for last!',
+          line: 'Four realms of blood and you still expected a master? Look at the chains welded to my ribs! I\'m just the prize they saved for last!',
         }),
         Object.freeze({
           speakerId: 'light_support_seraphael',
@@ -2781,7 +2781,7 @@
           speakerTitle: 'Dawn Seraph',
           side: 'left',
           mood: 'ally',
-          line: 'Another sovereign crowned to bleed for unseen eyes. Bring it down cleanly, or the vault will leave us all in chains.',
+          line: 'Even the crown beast is a prisoner. Strike clean, or this hall claims all of us.',
         }),
       ]),
     }),
@@ -2798,7 +2798,7 @@
           speakerTitle: 'Storm Conduit',
           side: 'right',
           mood: 'boss',
-          line: 'Heh... look up. You finally gave them a fight worth leaning in for.',
+          line: 'Look up, little pack. You finally gave them a fight worth watching.',
         }),
         Object.freeze({
           speakerId: 'light_support_seraphael',
@@ -2807,7 +2807,7 @@
           side: 'left',
           mood: 'ally',
           cueElement: 'void',
-          line: 'The brass sky is cracking like thin glass. Something vast is peering down through the rift... and it\'s smiling.',
+          line: 'The brass overhead is spiderwebbing like thin glass. Something huge is leaning down through the crack... and it\'s watching us.',
         }),
         Object.freeze({
           speakerId: 'fire_striker_pyrolynx',
@@ -2815,7 +2815,7 @@
           speakerTitle: 'Cinder Fang',
           side: 'left',
           mood: 'ally',
-          line: 'Let it grin. The floor\'s already folding back into darker, crueler halls—bare your fangs, because the real hunt just started.',
+          line: 'Let it watch. Feel the floor shifting? Deeper halls are opening up. Come on. The real hunt starts now.',
         }),
       ]),
     }),

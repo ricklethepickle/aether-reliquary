@@ -2878,7 +2878,7 @@
           });
         }
         if (ev.shieldAbsorbed > 0 && ev.value === 0) {
-          spawnFloatingPopup(ev.targetId, '🛡️ ABSORBED', 'floating-popup-pill text-sky-200 text-[12px]');
+          spawnFloatingPopup(ev.targetId, 'ABSORBED', 'floating-popup-pill text-sky-200 text-[12px]');
         }
         const tagNote = ev.isCrit ? ' (CRIT!)' : ev.elementMultiplier > 1 ? ' (Weak)' : ev.elementMultiplier < 1 ? ' (Resist)' : '';
         const shieldNote = ev.shieldAbsorbed > 0 ? ` [${ev.shieldAbsorbed} shielded]` : '';
@@ -2902,30 +2902,30 @@
         playSfx('shield');
         flashUnitFocus(ev.targetId, 440);
         spawnUnitAuraVfx(ev.targetId, 'shield');
-        spawnFloatingPopup(ev.targetId, `🛡️ +${ev.value}`, 'floating-popup-pill text-sky-200 text-[13px]');
-        _hooks.appendBattleLog(`${targetName} gained 🛡️ ${ev.value} Shield`, '🛡️', 'shield');
+        spawnFloatingPopup(ev.targetId, `SHIELD +${ev.value}`, 'floating-popup-pill text-sky-200 text-[13px]');
+        _hooks.appendBattleLog(`${targetName} gained ${ev.value} Shield`, '🛡️', 'shield');
         _hooks.refreshAllUnitVisuals();
         await waitScaled(55);
       } else if (ev.type === 'STATUS_APPLIED') {
         const targetName = ev.targetName || findUnitName(ev.targetId);
         const statusMeta = {
-          [STATUS_TYPES.STUN]:       { label: '⚡ STUN!',     cls: 'floating-popup-pill text-yellow-200 text-[13px]', buff: false },
-          [STATUS_TYPES.BURN]:       { label: '🔥 BURN',      cls: 'floating-popup-pill text-orange-200 text-[12.5px]', buff: false },
-          [STATUS_TYPES.POISON]:     { label: '☠️ POISON',    cls: 'floating-popup-pill text-lime-200 text-[12.5px]',   buff: false },
-          [STATUS_TYPES.SHOCK]:      { label: '🌩️ SHOCK',     cls: 'floating-popup-pill text-yellow-200 text-[12.5px]', buff: false },
-          [STATUS_TYPES.HEAL]:       { label: '💚 REGEN',     cls: 'floating-popup-pill text-emerald-200 text-[12.5px]', buff: true },
-          [STATUS_TYPES.ATK_UP]:     { label: '⚔️ ATK ↑',     cls: 'floating-popup-pill text-rose-200 text-[12.5px]',   buff: true },
-          [STATUS_TYPES.ATK_DOWN]:   { label: '⚔️ ATK ↓',     cls: 'floating-popup-pill text-rose-300 text-[12.5px]',   buff: false },
-          [STATUS_TYPES.DEF_UP]:     { label: '🛡️ DEF ↑',     cls: 'floating-popup-pill text-sky-200 text-[12.5px]',    buff: true },
-          [STATUS_TYPES.DEF_DOWN]:   { label: '💔 DEF ↓',     cls: 'floating-popup-pill text-purple-200 text-[12.5px]', buff: false },
-          [STATUS_TYPES.SPD_UP]:     { label: '💨 SPD ↑',     cls: 'floating-popup-pill text-cyan-200 text-[12.5px]',   buff: true },
-          [STATUS_TYPES.SLOW]:       { label: '🐌 SLOW',      cls: 'floating-popup-pill text-indigo-200 text-[12.5px]', buff: false },
-          [STATUS_TYPES.TAUNT]:      { label: '🎯 TAUNT!',    cls: 'floating-popup-taunt',                              buff: true },
-          [STATUS_TYPES.DMG_REDUCE]: { label: '🌿 DMG ↓',     cls: 'floating-popup-pill text-emerald-200 text-[12.5px]', buff: true },
-          [STATUS_TYPES.THORNS]:     { label: '✴️ THORNS',    cls: 'floating-popup-pill text-amber-200 text-[12.5px]',  buff: true },
-          [STATUS_TYPES.COUNTER]:    { label: '🤺 COUNTER',   cls: 'floating-popup-pill text-emerald-200 text-[12.5px]', buff: true },
-          [STATUS_TYPES.HEAL_BLOCK]: { label: '🚫 HEAL BLK',  cls: 'floating-popup-pill text-fuchsia-200 text-[12.5px]', buff: false },
-          [STATUS_TYPES.IMMUNITY]:   { label: '✨ IMMUNE',    cls: 'floating-popup-pill text-amber-100 text-[12.5px]',  buff: true },
+          [STATUS_TYPES.STUN]:       { label: 'STUN!',     cls: 'floating-popup-pill text-yellow-200 text-[13px]', buff: false },
+          [STATUS_TYPES.BURN]:       { label: 'BURN',      cls: 'floating-popup-pill text-orange-200 text-[12.5px]', buff: false },
+          [STATUS_TYPES.POISON]:     { label: 'POISON',    cls: 'floating-popup-pill text-lime-200 text-[12.5px]',   buff: false },
+          [STATUS_TYPES.SHOCK]:      { label: 'SHOCK',     cls: 'floating-popup-pill text-yellow-200 text-[12.5px]', buff: false },
+          [STATUS_TYPES.HEAL]:       { label: 'REGEN',     cls: 'floating-popup-pill text-emerald-200 text-[12.5px]', buff: true },
+          [STATUS_TYPES.ATK_UP]:     { label: 'ATK ↑',     cls: 'floating-popup-pill text-rose-200 text-[12.5px]',   buff: true },
+          [STATUS_TYPES.ATK_DOWN]:   { label: 'ATK ↓',     cls: 'floating-popup-pill text-rose-300 text-[12.5px]',   buff: false },
+          [STATUS_TYPES.DEF_UP]:     { label: 'DEF ↑',     cls: 'floating-popup-pill text-sky-200 text-[12.5px]',    buff: true },
+          [STATUS_TYPES.DEF_DOWN]:   { label: 'DEF ↓',     cls: 'floating-popup-pill text-purple-200 text-[12.5px]', buff: false },
+          [STATUS_TYPES.SPD_UP]:     { label: 'SPD ↑',     cls: 'floating-popup-pill text-cyan-200 text-[12.5px]',   buff: true },
+          [STATUS_TYPES.SLOW]:       { label: 'SLOW',      cls: 'floating-popup-pill text-indigo-200 text-[12.5px]', buff: false },
+          [STATUS_TYPES.TAUNT]:      { label: 'TAUNT!',    cls: 'floating-popup-taunt',                              buff: true },
+          [STATUS_TYPES.DMG_REDUCE]: { label: 'DMG ↓',     cls: 'floating-popup-pill text-emerald-200 text-[12.5px]', buff: true },
+          [STATUS_TYPES.THORNS]:     { label: 'THORNS',    cls: 'floating-popup-pill text-amber-200 text-[12.5px]',  buff: true },
+          [STATUS_TYPES.COUNTER]:    { label: 'COUNTER',   cls: 'floating-popup-pill text-emerald-200 text-[12.5px]', buff: true },
+          [STATUS_TYPES.HEAL_BLOCK]: { label: 'HEAL BLK',  cls: 'floating-popup-pill text-fuchsia-200 text-[12.5px]', buff: false },
+          [STATUS_TYPES.IMMUNITY]:   { label: 'IMMUNE',    cls: 'floating-popup-pill text-amber-100 text-[12.5px]',  buff: true },
         };
         const meta = statusMeta[ev.status] || { label: ev.status, cls: 'floating-popup-pill text-amber-200 text-[12.5px]', buff: false };
         flashUnitFocus(ev.targetId, ev.status === STATUS_TYPES.TAUNT ? 700 : 420);
@@ -2935,7 +2935,7 @@
         }
         spawnFloatingPopup(ev.targetId, meta.label, meta.cls);
         if (ev.status === STATUS_TYPES.TAUNT) {
-          _hooks.setBattleTicker(`🎯 ${targetName} activates TAUNT — drawing all attacks!`);
+          _hooks.setBattleTicker(`${targetName} activates TAUNT, drawing all attacks!`);
           _hooks.appendBattleLog(`${targetName} activates TAUNT (forces single-target focus!)`, '🎯', 'taunt');
         } else {
           _hooks.appendBattleLog(`${targetName} gains ${meta.label}`, meta.buff ? '✨' : '🌀', 'status');
@@ -2950,7 +2950,7 @@
         playSfx('shield');
         flashUnitFocus(ev.targetId, 400);
         spawnUnitAuraVfx(ev.targetId, 'shield');
-        spawnFloatingPopup(ev.targetId, '✨ IMMUNE!', 'floating-popup-pill text-amber-100 text-[13px]');
+        spawnFloatingPopup(ev.targetId, 'IMMUNE!', 'floating-popup-pill text-amber-100 text-[13px]');
         _hooks.appendBattleLog(`${targetName} blocked debuff with Immunity`, '✨', 'shield');
         await waitScaled(60);
       } else if (ev.type === 'STATUS_CLEANSED') {
@@ -2958,7 +2958,7 @@
         playSfx('heal');
         flashUnitFocus(ev.targetId, 400);
         spawnUnitAuraVfx(ev.targetId, 'cleanse');
-        spawnFloatingPopup(ev.targetId, '💧 CLEANSE', 'floating-popup-pill text-sky-200 text-[13px]');
+        spawnFloatingPopup(ev.targetId, 'CLEANSE', 'floating-popup-pill text-sky-200 text-[13px]');
         _hooks.appendBattleLog(`${targetName} cleansed debuffs`, '💧', 'heal');
         _hooks.refreshAllUnitVisuals();
         if (Array.isArray(ev.removed) && ev.removed.includes(STATUS_TYPES.SLOW)) {
@@ -2972,23 +2972,23 @@
         if (ev.status === STATUS_TYPES.BURN) {
           playSfx('hit', false);
           triggerUnitAnimation(ev.targetId, 'anim-hit');
-          spawnPooledDamageNumber(ev.targetId, `🔥 -${totalTickDmg}`, { variant: 'weak', inlineStyle: { color: '#fdba74' } });
+          spawnPooledDamageNumber(ev.targetId, `-${totalTickDmg}`, { variant: 'weak', inlineStyle: { color: '#fdba74' } });
           _hooks.appendBattleLog(`${targetName} takes ${totalTickDmg} Burn dmg`, '🔥', 'damage');
         } else if (ev.status === STATUS_TYPES.POISON) {
           playSfx('hit', false);
           triggerUnitAnimation(ev.targetId, 'anim-hit');
-          spawnPooledDamageNumber(ev.targetId, `☠️ -${totalTickDmg}`, { variant: 'weak', inlineStyle: { color: '#bef264' } });
+          spawnPooledDamageNumber(ev.targetId, `-${totalTickDmg}`, { variant: 'weak', inlineStyle: { color: '#bef264' } });
           _hooks.appendBattleLog(`${targetName} takes ${totalTickDmg} Poison dmg`, '☠️', 'damage');
         } else if (ev.status === STATUS_TYPES.SHOCK) {
           playSfx('hit', false);
           triggerUnitAnimation(ev.targetId, 'anim-hit');
-          const rageTag = ev.rageDrained > 0 ? ` -${ev.rageDrained}⚡` : '';
-          spawnPooledDamageNumber(ev.targetId, `🌩️ -${totalTickDmg}${rageTag}`, { variant: 'weak', inlineStyle: { color: '#fde047' } });
+          const rageTag = ev.rageDrained > 0 ? ` -${ev.rageDrained} Rage` : '';
+          spawnPooledDamageNumber(ev.targetId, `-${totalTickDmg}${ev.rageDrained > 0 ? ` -${ev.rageDrained}R` : ''}`, { variant: 'weak', inlineStyle: { color: '#fde047' } });
           _hooks.appendBattleLog(`${targetName} takes ${totalTickDmg} Shock dmg${rageTag}`, '🌩️', 'damage');
         } else if (ev.status === STATUS_TYPES.HEAL && ev.value > 0) {
           playSfx('heal');
           spawnUnitAuraVfx(ev.targetId, 'heal');
-          spawnPooledDamageNumber(ev.targetId, `💚 +${ev.value}`, { variant: 'heal' });
+          spawnPooledDamageNumber(ev.targetId, `+${ev.value}`, { variant: 'heal' });
           _hooks.appendBattleLog(`${targetName} regenerates +${ev.value} HP`, '💚', 'heal');
         }
         _hooks.refreshAllUnitVisuals();
@@ -3000,7 +3000,7 @@
         spawnUltFlash('#38bdf8');
         flashUnitFocus(ev.targetId, 480);
         triggerUnitAnimation(ev.targetId, 'anim-hit');
-        spawnFloatingPopup(ev.targetId, `⚡ SHATTER -${ev.value}!`, 'floating-popup-pill text-cyan-200 text-[14px] font-black');
+        spawnFloatingPopup(ev.targetId, `SHATTER -${ev.value}!`, 'floating-popup-pill text-cyan-200 text-[14px] font-black');
         _hooks.appendBattleLog(`${targetName}'s shield shattered for ${ev.value} bonus dmg!`, '⚡', 'crit');
         _hooks.refreshAllUnitVisuals();
         await waitScaled(160);
@@ -3014,7 +3014,7 @@
         flashUnitFocus(ev.targetId, 520);
         triggerHitFlash(ev.targetId, 115, 'fire');
         triggerUnitAnimation(ev.targetId, 'anim-hit');
-        spawnFloatingPopup(ev.targetId, `💥 DETONATE -${detTotal}!`, 'text-orange-200 text-[16px] font-black');
+        spawnFloatingPopup(ev.targetId, `DETONATE -${detTotal}!`, 'text-orange-200 text-[16px] font-black');
         _hooks.appendBattleLog(`DoT Detonate blasted ${targetName} for ${detTotal} dmg!`, '💥', 'crit');
         _hooks.refreshAllUnitVisuals();
         await waitScaled(220);
@@ -3023,7 +3023,7 @@
         playSfx('shield');
         flashUnitFocus(ev.targetId, 420);
         triggerUnitAnimation(ev.targetId, 'anim-hit');
-        spawnFloatingPopup(ev.targetId, `❄️ STRIPPED ×${ev.value}`, 'floating-popup-pill text-sky-200 text-[13px] font-extrabold');
+        spawnFloatingPopup(ev.targetId, `STRIPPED ×${ev.value}`, 'floating-popup-pill text-sky-200 text-[13px] font-extrabold');
         _hooks.appendBattleLog(`Stripped ${ev.value} buff(s) from ${targetName}`, '❄️', 'status');
         _hooks.refreshAllUnitVisuals();
         if (Array.isArray(ev.removed) && ev.removed.includes(STATUS_TYPES.SPD_UP)) {
@@ -3052,7 +3052,7 @@
         }
         flashUnitFocus(ev.targetId, 450);
         triggerKnockback(ev.targetId, cFromLeft, counterElem);
-        spawnFloatingPopup(ev.targetId, `🤺 COUNTER -${cTotal}${ev.isCrit ? '!' : ''}`, 'floating-popup-pill text-emerald-200 text-[14px] font-black');
+        spawnFloatingPopup(ev.targetId, `COUNTER -${cTotal}${ev.isCrit ? '!' : ''}`, 'floating-popup-pill text-emerald-200 text-[14px] font-black');
         _hooks.appendBattleLog(`${responder?.name || 'Guardian'} countered ${targetName} for ${cTotal} dmg!`, '🤺', 'damage');
         _hooks.refreshAllUnitVisuals();
         await waitScaled(180);
@@ -3064,7 +3064,7 @@
           flashUnitFocus(ev.targetId, 400);
           triggerHitFlash(ev.targetId, 95, 'nature');
           triggerUnitAnimation(ev.targetId, 'anim-hit');
-          spawnPooledDamageNumber(ev.targetId, `✴️ -${totalReflect}`, { variant: 'weak', inlineStyle: { color: '#fcd34d' } });
+          spawnPooledDamageNumber(ev.targetId, `-${totalReflect}`, { variant: 'weak', inlineStyle: { color: '#fcd34d' } });
           _hooks.appendBattleLog(`Thorns reflected ${totalReflect} dmg onto ${targetName}`, '✴️', 'damage');
           _hooks.refreshAllUnitVisuals();
           await waitScaled(75);
@@ -3072,14 +3072,14 @@
       } else if (ev.type === 'STUN_SKIP') {
         _hooks.setBattleTicker(`${ev.actorName} is stunned and skips turn!`);
         flashUnitFocus(ev.targetId, 520);
-        spawnFloatingPopup(ev.targetId, '⚡ STUNNED', 'floating-popup-pill text-yellow-200 text-[13.5px]');
+        spawnFloatingPopup(ev.targetId, 'STUNNED', 'floating-popup-pill text-yellow-200 text-[13.5px]');
         _hooks.appendBattleLog(`${ev.actorName} is Stunned and skips turn!`, '⚡', 'status');
         await waitScaled(420);
       } else if (ev.type === 'UNIT_DEFEATED') {
         const session = getSession();
         const state = getState();
         const defeatedUnit = session?.units.find((u) => u.id === ev.targetId);
-        _hooks.setBattleTicker(`💀 ${ev.targetName} defeated!`);
+        _hooks.setBattleTicker(`${ev.targetName} defeated!`);
         _hooks.appendBattleLog(`${ev.targetName} was defeated!`, '💀', 'ko');
         if (defeatedUnit?.isWorldBossAdd) {
           if (state?.selectedEnemyTargetId === ev.targetId) {
@@ -3126,7 +3126,7 @@
         triggerUnitAnimation(ev.targetId, 'anim-hit');
         await triggerHitStop(50);
         if (isStale()) return;
-        _hooks.setBattleTicker(`💥 ${ev.targetName} BROKEN! Stunned 1 turn & takes +${ev.bonusDmgPct || 35}% DMG!`);
+        _hooks.setBattleTicker(`${ev.targetName} BROKEN! Stunned 1 turn & takes +${ev.bonusDmgPct || 35}% DMG!`);
         _hooks.appendBattleLog(`${ev.targetName} STAGGER BROKEN! Skips 1 turn & takes +${ev.bonusDmgPct || 35}% DMG!`, '💥', 'crit');
         spawnCombatCallout({
           icon: '💥',
@@ -3139,9 +3139,9 @@
         _hooks.renderTurnOrderBar();
         await waitScaled(500);
       } else if (ev.type === 'BOSS_BREAK_SKIP') {
-        _hooks.setBattleTicker(`💥 ${ev.actorName} is Broken and misses its turn! (Next Stagger: ${ev.nextStaggerMax})`);
+        _hooks.setBattleTicker(`${ev.actorName} is Broken and misses its turn! (Next Stagger: ${ev.nextStaggerMax})`);
         flashUnitFocus(ev.targetId, 500);
-        spawnFloatingPopup(ev.targetId, '💥 RECOVERING', 'floating-popup-pill text-amber-200 text-[13.5px] font-black');
+        spawnFloatingPopup(ev.targetId, 'RECOVERING', 'floating-popup-pill text-amber-200 text-[13.5px] font-black');
         _hooks.appendBattleLog(`${ev.actorName} missed its turn while Broken (Stagger bar reset to ${ev.nextStaggerMax}).`, '💥', 'boss');
         _hooks.refreshAllUnitVisuals();
         await waitScaled(420);
@@ -3153,7 +3153,7 @@
         }
         _hooks.renderTurnOrderBar();
         spawnUnitAuraVfx(ev.addId, 'boss');
-        _hooks.setBattleTicker(`🔥 ${ev.actorName} summons ${ev.addName} (💣 ${ev.countdown}T)!`);
+        _hooks.setBattleTicker(`${ev.actorName} summons ${ev.addName} (${ev.countdown}T)!`);
         _hooks.appendBattleLog(`${ev.actorName} summoned ${ev.addName} (detonates in ${ev.countdown} turns)!`, '🔥', 'boss');
         if (!coreSummonBannerShown) {
           coreSummonBannerShown = true;
@@ -3185,7 +3185,7 @@
         triggerArenaShake({ tier: 'colossal' });
         spawnUltFlash('#ff5722');
         spawnAoeShockwave('A', '#ff5722');
-        _hooks.setBattleTicker(`💥 ${ev.actorName} DETONATED across your squad!`);
+        _hooks.setBattleTicker(`${ev.actorName} DETONATED across your squad!`);
         _hooks.appendBattleLog(`${ev.actorName} detonated in a fiery AoE blast!`, '💥', 'boss');
         if (typeof _hooks.syncWorldBossFlankSlots === 'function') {
           _hooks.syncWorldBossFlankSlots();
@@ -3199,14 +3199,14 @@
         const isLight = ev.element === 'light';
         spawnUltFlash(isLight ? '#fde047' : '#a855f7');
         spawnUnitAuraVfx(ev.actorId, 'boss');
-        _hooks.setBattleTicker(`☯️ ${ev.actorName} shifts to ${ev.polarityLabel} (+15% ATK)!`);
+        _hooks.setBattleTicker(`${ev.actorName} shifts to ${ev.polarityLabel} (+15% ATK)!`);
         _hooks.appendBattleLog(`${ev.actorName} shifted polarity to ${ev.polarityLabel} (+15% ATK, strippable)!`, '☯️', 'boss');
         triggerBossPhaseTransition({
           kicker: `${renderUiIcon('polarity', 'rq-icon-xs text-amber-200')} POLARITY SHIFT`,
           title: `${ev.actorName} → ${ev.polarityLabel}`,
           subtitle: isLight
-            ? '+15% ATK Surge • Strike with 🌙 Shadow for +15 Stagger!'
-            : '+15% ATK Surge • Strike with ☀️ Light for +15 Stagger!',
+            ? '+15% ATK Surge • Strike with Shadow for +15 Stagger!'
+            : '+15% ATK Surge • Strike with Light for +15 Stagger!',
           color: isLight ? '#facc15' : '#a855f7',
           intenseShake: false,
           soundMode: isLight ? 'polarity_light' : 'polarity_shadow',
@@ -3284,7 +3284,7 @@
         _hooks.triggerHaptic(25);
         spawnUltFlash('#ff6f00');
         spawnUnitAuraVfx(ev.actorId, 'buff');
-        _hooks.setBattleTicker(`🔥 ${ev.actorName} triggers EXTRA TURN!`);
+        _hooks.setBattleTicker(`${ev.actorName} triggers EXTRA TURN!`);
         _hooks.appendBattleLog(`${ev.actorName} triggered EXTRA TURN on KO!${ev.rageBonus > 0 ? ` (+${ev.rageBonus} Rage)` : ''}`, '🔥', 'crit');
         spawnCombatCallout({
           icon: '🔥',
@@ -3309,7 +3309,7 @@
           }
         }
         spawnUnitAuraVfx(ev.actorId, 'buff');
-        _hooks.setBattleTicker(`⚡ ${ev.actorName} follows up ${ev.sourceAllyName}'s Ultimate!`);
+        _hooks.setBattleTicker(`${ev.actorName} follows up ${ev.sourceAllyName}'s Ultimate!`);
         _hooks.appendBattleLog(`${ev.actorName} launched Synaptic Assist after ${ev.sourceAllyName}'s Ultimate!`, '⚡', 'crit');
         spawnCombatCallout({
           icon: '⚡',
@@ -3331,7 +3331,7 @@
         spawnUnitAuraVfx(ev.targetId, 'heal');
         triggerUnitAnimation(ev.targetId, 'anim-heal');
         const fmtVal = _hooks.fmtNum(ev.value);
-        _hooks.setBattleTicker(`☀️ ${ev.actorName} revives ${ev.targetName} (+${fmtVal} HP, +${ev.rageGranted || 0} Rage)!`);
+        _hooks.setBattleTicker(`${ev.actorName} revives ${ev.targetName} (+${fmtVal} HP, +${ev.rageGranted || 0} Rage)!`);
         _hooks.appendBattleLog(`Celestial Rebirth: ${ev.actorName} revived ${ev.targetName} with ${fmtVal} HP & +${ev.rageGranted || 0} Rage!`, '☀️', 'heal');
         spawnCombatCallout({
           icon: '☀️',
@@ -3350,7 +3350,7 @@
         triggerUnitAnimation(ev.actorId, 'anim-cast-lift');
         spawnUnitAuraVfx(ev.actorId, 'buff');
         spawnUnitAuraVfx(ev.targetId, 'shield');
-        _hooks.setBattleTicker(`🌿 ${ev.actorName} intercepts with Rooted Bastion to shield ${ev.targetName}!`);
+        _hooks.setBattleTicker(`${ev.actorName} intercepts with Rooted Bastion to shield ${ev.targetName}!`);
         _hooks.appendBattleLog(`Rooted Bastion: ${ev.actorName} intercepted with Taunt & shielded ${ev.targetName}!`, '🌿', 'shield');
         spawnCombatCallout({
           icon: '🌿',
@@ -3374,7 +3374,7 @@
           }
         }
         spawnUnitAuraVfx(ev.actorId, 'buff');
-        _hooks.setBattleTicker(`💧 ${ev.actorName} punishes ${ev.sourceEnemyName}'s Ultimate with Riptide Surge!`);
+        _hooks.setBattleTicker(`${ev.actorName} punishes ${ev.sourceEnemyName}'s Ultimate with Riptide Surge!`);
         _hooks.appendBattleLog(`Riptide Surge: ${ev.actorName} interrupted ${ev.sourceEnemyName} with a Tidal Riposte!`, '💧', 'crit');
         spawnCombatCallout({
           icon: '💧',
@@ -3396,7 +3396,7 @@
           }
         }
         spawnUnitAuraVfx(ev.actorId, 'buff');
-        _hooks.setBattleTicker(`🌙 ${ev.actorName} ambushes ${ev.targetName} after ${ev.sourceAllyName}'s debuff!`);
+        _hooks.setBattleTicker(`${ev.actorName} ambushes ${ev.targetName} after ${ev.sourceAllyName}'s debuff!`);
         _hooks.appendBattleLog(`Phantom Ambush: ${ev.actorName} struck ${ev.targetName} following ${ev.sourceAllyName}!`, '🌙', 'crit');
         spawnCombatCallout({
           icon: '🌙',
@@ -3426,7 +3426,7 @@
         _hooks.triggerHaptic(30);
         spawnUltFlash(phaseColor);
         spawnUnitAuraVfx(ev.actorId, 'boss');
-        _hooks.setBattleTicker(`🐉 ${ev.name} — ${ev.summary}`);
+        _hooks.setBattleTicker(`${ev.name} — ${ev.summary}`);
         _hooks.appendBattleLog(`World Boss enters Phase ${ev.phase}: ${ev.name} (${ev.summary})`, '🐉', 'boss');
         triggerBossPhaseTransition({
           kicker: `${renderUiIcon('dragon', 'rq-icon-xs text-amber-300')} WORLD BOSS • PHASE ${ev.phase}`,
@@ -3445,10 +3445,10 @@
         triggerArenaShake();
         spawnUltFlash('#f43f5e');
         spawnUnitAuraVfx(ev.actorId, 'boss');
-        _hooks.setBattleTicker(`👑 ${ev.actorName}'s ${ev.passiveName} triggers (${ev.summary})!`);
+        _hooks.setBattleTicker(`${ev.actorName}'s ${ev.passiveName} triggers (${ev.summary})!`);
         _hooks.appendBattleLog(`Boss Passive: ${ev.actorName}'s ${ev.passiveName} (${ev.summary})`, '👑', 'boss');
-        showSkillBanner(`👑 ${ev.actorName}`, `${ev.passiveName} • ${ev.summary}`, true, ev.element);
-        spawnFloatingPopup(ev.actorId, `👑 ${ev.passiveName.toUpperCase()}!`, 'floating-popup-pill text-amber-200 text-[13.5px]');
+        showSkillBanner(ev.actorName, `${ev.passiveName} • ${ev.summary}`, true, ev.element);
+        spawnFloatingPopup(ev.actorId, `${ev.passiveName.toUpperCase()}!`, 'floating-popup-pill text-amber-200 text-[13.5px]');
         _hooks.refreshAllUnitVisuals();
         _hooks.renderTurnOrderBar();
         await waitScaled(500);
@@ -3457,18 +3457,18 @@
           const targetName = ev.targetName || findUnitName(ev.targetId);
           playSfx('shield');
           spawnUnitAuraVfx(ev.targetId, 'buff');
-          spawnFloatingPopup(ev.targetId, `⚡ +${ev.value} KILL RAGE`, 'floating-popup-pill text-amber-200 text-[13px] font-black');
+          spawnFloatingPopup(ev.targetId, `+${ev.value} KILL RAGE`, 'floating-popup-pill text-amber-200 text-[13px] font-black');
           _hooks.appendBattleLog(`${targetName} surged +${ev.value} Rage on KO!`, '⚡', 'crit');
         } else if (ev.source === 'CORE_SHATTER' && ev.value > 0) {
           const targetName = ev.targetName || findUnitName(ev.targetId);
           spawnUnitAuraVfx(ev.targetId, 'buff');
-          spawnFloatingPopup(ev.targetId, `⚡ +${ev.value} CORE RAGE`, 'floating-popup-pill text-orange-200 text-[12.5px] font-black');
+          spawnFloatingPopup(ev.targetId, `+${ev.value} CORE RAGE`, 'floating-popup-pill text-orange-200 text-[12.5px] font-black');
           _hooks.appendBattleLog(`${targetName} gained +${ev.value} Rage from shattering Molten Core!`, '🔥', 'crit');
         } else if ((ev.source === 'ALLY_RAGE' || ev.source === 'BOSS_PASSIVE') && ev.value > 0) {
           const targetName = ev.targetName || findUnitName(ev.targetId);
           playSfx('shield');
           spawnUnitAuraVfx(ev.targetId, 'buff');
-          spawnFloatingPopup(ev.targetId, `⚡ +${ev.value} RAGE`, 'floating-popup-pill text-amber-200 text-[12.5px]');
+          spawnFloatingPopup(ev.targetId, `+${ev.value} RAGE`, 'floating-popup-pill text-amber-200 text-[12.5px]');
           _hooks.appendBattleLog(`${targetName} gained +${ev.value} Rage`, '⚡', 'status');
         }
         _hooks.refreshAllUnitVisuals();
