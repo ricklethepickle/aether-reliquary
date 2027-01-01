@@ -4500,9 +4500,7 @@
 
       const forgeUnlocked =
         hasCleared('2-1') ||
-        highestIdx >= 4 ||
-        (this.state.relicDust || 0) > 0 ||
-        (this.state.relics?.length || 0) > 4;
+        highestIdx >= 4;
 
       const arenaUnlocked =
         hasCleared('2-2') ||

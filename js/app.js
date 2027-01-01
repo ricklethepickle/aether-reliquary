@@ -5635,8 +5635,9 @@
       const starsEarned = casualties === 0 ? 3 : casualties === 1 ? 2 : 1;
       const isFirstClear = economy.recordStageClear(AppState.selectedStageIndex, stage.id, starsEarned);
       if (isFirstClear) {
-        if (stage.id === '1-3') showToast('Aether Arena unlocked in Realms!', 'success');
-        else if (stage.id === '2-2') showToast('Aether Spire unlocked in Realms!', 'success');
+        if (stage.id === '1-3') showToast('Aether Spire unlocked in Realms!', 'success');
+        else if (stage.id === '2-1') showToast('Aether Relic Forge unlocked!', 'success');
+        else if (stage.id === '2-2') showToast('Aether Arena unlocked in Realms!', 'success');
         else if (stage.id === '3-1') showToast('World Boss Trial unlocked in Realms!', 'success');
       }
       const totalGems = stage.rewards.gems + (isFirstClear ? stage.firstClearGems : 0);
