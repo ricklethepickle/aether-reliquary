@@ -32,6 +32,7 @@
     height: 0,
     lightningTimer: 0,
     lightningFlash: 0,
+    onViewportResize: null,
   };
 
   function _spawnParticle(p, w, h, theme, randomY = false) {
@@ -73,6 +74,13 @@
       cancelAnimationFrame(_particleState.rafId);
       _particleState.rafId = null;
     }
+    if (_particleState.onViewportResize && typeof window !== 'undefined') {
+      window.removeEventListener('resize', _particleState.onViewportResize);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', _particleState.onViewportResize);
+      }
+      _particleState.onViewportResize = null;
+    }
     _particleState.canvas = null;
     _particleState.ctx = null;
   }
@@ -94,19 +102,32 @@
     const syncSize = () => {
       if (!canvas.isConnected) return false;
       const rect = canvas.getBoundingClientRect();
-      if (rect.width < 10 || rect.height < 10) return true;
+      const logicalW = canvas.clientWidth || rect.width;
+      const logicalH = canvas.clientHeight || rect.height;
+      if (logicalW < 10 || logicalH < 10) return true;
       const dpr = Math.min(1.5, window.devicePixelRatio || 1);
-      const targetW = Math.round(rect.width * dpr);
-      const targetH = Math.round(rect.height * dpr);
+      const targetW = Math.round(logicalW * dpr);
+      const targetH = Math.round(logicalH * dpr);
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
         canvas.height = targetH;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      _particleState.width = rect.width;
-      _particleState.height = rect.height;
+      _particleState.width = logicalW;
+      _particleState.height = logicalH;
       return true;
     };
+
+    const onViewportResize = () => {
+      syncSize();
+    };
+    _particleState.onViewportResize = onViewportResize;
+    if (typeof window !== 'undefined') {
+      window.addEventListener('resize', onViewportResize, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', onViewportResize, { passive: true });
+      }
+    }
 
     syncSize();
     const count = 34;

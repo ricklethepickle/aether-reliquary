@@ -125,6 +125,7 @@
 
   const AppState = {
     activeTab: 'campaign',
+    viewportScale: 1,
     selectedStageIndex: Math.min(economy.state.campaign.highestUnlockedIndex, CAMPAIGN_STAGES.length - 1),
     elemQuickRefDismissed: readElemQuickRefDismissed(),
     // Battle runtime
@@ -627,62 +628,120 @@
     return null;
   }
 
+  // ========================================================================
+  // ULTRA-SHORT MOBILE BROWSER VIEWPORT SCALE FLOOR (v1.9.9)
+  // ========================================================================
+
+  const SHORT_VP_THRESHOLD_H = 375;
+  const SHORT_VP_LOGICAL_H = 393;
+  const SHORT_VP_MIN_SCALE = 0.62;
+
+  function getUsableViewportSize() {
+    const vv = typeof window !== 'undefined' && window.visualViewport
+      && Math.abs((window.visualViewport.scale || 1) - 1) < 0.05
+      ? window.visualViewport
+      : null;
+    const w = Math.round((vv && vv.width > 0 ? vv.width : window.innerWidth) || 1280);
+    const h = Math.round((vv && vv.height > 0 ? vv.height : window.innerHeight) || 720);
+    return { w, h };
+  }
+
+  function syncViewportScaleFloor() {
+    const shell = $('app-shell');
+    const root = document.documentElement;
+    if (!shell || !root) return;
+
+    const prevScale = AppState.viewportScale || 1;
+    const { w, h } = getUsableViewportSize();
+    const isShort = w > h && h > 0 && h < SHORT_VP_THRESHOLD_H;
+
+    if (!isShort) {
+      root.classList.remove('is-short-viewport');
+      shell.classList.remove('is-short-viewport');
+      root.style.setProperty('--vp-scale', '1');
+      root.style.removeProperty('--app-h');
+      root.style.removeProperty('--app-w');
+      AppState.viewportScale = 1;
+    } else {
+      const scale = Math.max(SHORT_VP_MIN_SCALE, Math.min(1, h / SHORT_VP_LOGICAL_H));
+      // Floor logicalW so logicalW * scale never exceeds viewport width or clips the right border
+      const logicalW = Math.floor(w / scale);
+      root.style.setProperty('--vp-scale', scale.toFixed(4));
+      root.style.setProperty('--app-h', `${SHORT_VP_LOGICAL_H}px`);
+      root.style.setProperty('--app-w', `${logicalW}px`);
+      root.classList.add('is-short-viewport');
+      shell.classList.add('is-short-viewport');
+      AppState.viewportScale = scale;
+    }
+
+    if (Math.abs((AppState.viewportScale || 1) - prevScale) > 0.001 && _explainState.open) {
+      closeExplainPopover();
+    }
+  }
+
   function positionExplainPopover(anchorEl, align = 'anchor') {
     const pop = $('rq-explain-popover');
     const shell = $('app-shell');
     if (!pop || !shell) return;
 
     const shellRect = shell.getBoundingClientRect();
+    const scale = shell.clientWidth > 0 && shellRect.width > 0
+      ? (shellRect.width / shell.clientWidth)
+      : (AppState.viewportScale || 1);
+    const shellW = shell.clientWidth || (shellRect.width / scale);
+    const shellH = shell.clientHeight || (shellRect.height / scale);
     const shellStyle = window.getComputedStyle(shell);
     const safeL = parseFloat(shellStyle.getPropertyValue('--safe-l')) || 0;
     const safeR = parseFloat(shellStyle.getPropertyValue('--safe-r')) || 0;
     const padX = 10;
     const padY = 8;
     const minLeft = safeL + padX;
-    const maxRight = shellRect.width - safeR - padX;
+    const maxRight = shellW - safeR - padX;
 
     const popW = pop.offsetWidth || 260;
     const popH = pop.offsetHeight || 76;
 
-    let left = (shellRect.width - popW) / 2;
+    let left = (shellW - popW) / 2;
     let top = 52;
 
     if (align === 'modal-top' && anchorEl && anchorEl.getBoundingClientRect) {
       const r = anchorEl.getBoundingClientRect();
-      const relLeft = r.left - shellRect.left;
-      const relTop = r.top - shellRect.top;
-      left = relLeft + (r.width - popW) / 2;
+      const relLeft = (r.left - shellRect.left) / scale;
+      const relTop = (r.top - shellRect.top) / scale;
+      const relW = r.width / scale;
+      left = relLeft + (relW - popW) / 2;
       top = relTop + 44;
     } else if (align === 'top-center') {
       const workspace = $('app-workspace');
       if (workspace) {
         const wr = workspace.getBoundingClientRect();
-        left = (wr.left - shellRect.left) + (wr.width - popW) / 2;
-        top = (wr.top - shellRect.top) + 52;
+        left = ((wr.left - shellRect.left) / scale) + ((wr.width / scale) - popW) / 2;
+        top = ((wr.top - shellRect.top) / scale) + 52;
       } else {
-        left = (shellRect.width - popW) / 2;
+        left = (shellW - popW) / 2;
         top = 52;
       }
     } else if (anchorEl && anchorEl.getBoundingClientRect) {
       const r = anchorEl.getBoundingClientRect();
-      const relLeft = r.left - shellRect.left;
-      const relTop = r.top - shellRect.top;
-      const relBottom = r.bottom - shellRect.top;
+      const relLeft = (r.left - shellRect.left) / scale;
+      const relTop = (r.top - shellRect.top) / scale;
+      const relBottom = (r.bottom - shellRect.top) / scale;
+      const relW = r.width / scale;
 
-      left = relLeft + (r.width - popW) / 2;
+      left = relLeft + (relW - popW) / 2;
       const belowTop = relBottom + 7;
       const aboveTop = relTop - popH - 7;
-      if (belowTop + popH <= shellRect.height - padY) {
+      if (belowTop + popH <= shellH - padY) {
         top = belowTop;
       } else if (aboveTop >= padY) {
         top = aboveTop;
       } else {
-        top = Math.max(padY, shellRect.height - popH - padY);
+        top = Math.max(padY, shellH - popH - padY);
       }
     }
 
     const clampedLeft = Math.max(minLeft, Math.min(left, maxRight - popW));
-    const clampedTop = Math.max(padY, Math.min(top, shellRect.height - popH - padY));
+    const clampedTop = Math.max(padY, Math.min(top, shellH - popH - padY));
     pop.style.left = `${Math.round(clampedLeft)}px`;
     pop.style.top = `${Math.round(clampedTop)}px`;
   }
@@ -9521,17 +9580,35 @@
       updateHeaderAndBadges();
     });
 
-    // Re-evaluate responsive turn-order cap on viewport resize/orientation changes
-    window.addEventListener('resize', () => {
+    // Re-evaluate short-viewport scale floor and responsive turn-order cap on resize/orientation/toolbar changes
+    const handleViewportChange = () => {
+      syncViewportScaleFloor();
       if (AppState.battleSession && AppState.activeTab === 'battle') {
         renderTurnOrderBar();
       }
-    });
+    };
+    window.addEventListener('resize', handleViewportChange, { passive: true });
+    window.addEventListener('orientationchange', () => {
+      handleViewportChange();
+      setTimeout(handleViewportChange, 120);
+    }, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', handleViewportChange, { passive: true });
+    }
   }
 
+  // Apply short-viewport scale floor and hydrate the Title Screen synchronously on defer boot
+  // so the vault backdrop and flanking guardians never wait behind external fonts / window.load
+  syncViewportScaleFloor();
+  hydrateShrineBackdrops();
+  renderTitleScreen();
+
   window.addEventListener('load', () => {
+    syncViewportScaleFloor();
     wireGlobalHandlers();
-    hydrateShrineBackdrops();
+    if ($('app-shell')?.dataset?.hasTitleVault !== '1') {
+      hydrateShrineBackdrops();
+    }
     updateHeaderAndBadges();
     renderSquadScreen();
     renderSummonScreen();
@@ -9539,7 +9616,9 @@
     switchRealmsSubTab('campaign');
     resetBattleLog();
     updateBattleLiveChrome();
-    renderTitleScreen();
+    if (!AppState.titleDismissed && !$('title-flank-left')?.children.length) {
+      renderTitleScreen();
+    }
 
     // Auto-open Dev Balance Lab when ?dev=1 is present in URL
     try {

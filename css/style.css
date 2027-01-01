@@ -34,6 +34,9 @@
   --wb-hud-w: clamp(276px, 46cqw, 470px);
   --safe-l: 0px;
   --safe-r: 0px;
+  --vp-scale: 1;
+  --app-h: 100dvh;
+  --app-w: 100vw;
   /* Black Velvet Obsidian & Luminous Gold Material System */
   --frame-border-w: 4px;
   --bronze-bright: #f6dc97;
@@ -5968,8 +5971,8 @@ html, body {
 }
 
 .story-portrait-frame {
-  width: min(260px, 44vh);
-  height: min(260px, 44vh);
+  width: min(260px, calc(var(--app-h) * 0.44));
+  height: min(260px, calc(var(--app-h) * 0.44));
   margin-bottom: -14px;
   padding: 0;
   background: transparent;
@@ -12274,8 +12277,8 @@ html, body {
   }
 
   .summon-reveal-card.is-single .summon-reveal-portrait {
-    width: clamp(134px, 36dvh, 152px);
-    height: clamp(134px, 36dvh, 152px);
+    width: clamp(134px, calc(var(--app-h) * 0.36), 152px);
+    height: clamp(134px, calc(var(--app-h) * 0.36), 152px);
   }
 
   .summon-reveal-card.is-single .summon-reveal-meta {
@@ -13009,7 +13012,7 @@ html, body {
 
   /* Slide-over Utility Drawer sits inside #app-workspace which already clears --safe-r */
   #utility-drawer.rq-panel-basalt {
-    width: min(320px, 44vw);
+    width: min(320px, calc(var(--app-w) * 0.44));
     padding-right: 0;
   }
 
@@ -15731,7 +15734,7 @@ html, body {
   }
 
   .title-wordmark {
-    font-size: clamp(20px, 5.8dvh, 25px);
+    font-size: clamp(20px, calc(var(--app-h) * 0.058), 25px);
     letter-spacing: 0.09em;
   }
 
@@ -15747,8 +15750,8 @@ html, body {
   }
 
   .title-reliquary-core {
-    width: clamp(96px, 26.5dvh, 112px);
-    height: clamp(96px, 26.5dvh, 112px);
+    width: clamp(96px, calc(var(--app-h) * 0.265), 112px);
+    height: clamp(96px, calc(var(--app-h) * 0.265), 112px);
   }
 
   .title-cta-block {
@@ -15774,14 +15777,14 @@ html, body {
   }
 
   .title-guardian.is-inner {
-    width: clamp(110px, 34dvh, 142px);
-    height: clamp(110px, 34dvh, 142px);
+    width: clamp(110px, calc(var(--app-h) * 0.34), 142px);
+    height: clamp(110px, calc(var(--app-h) * 0.34), 142px);
     bottom: 7%;
   }
 
   .title-guardian.is-outer {
-    width: clamp(90px, 28dvh, 116px);
-    height: clamp(90px, 28dvh, 116px);
+    width: clamp(90px, calc(var(--app-h) * 0.28), 116px);
+    height: clamp(90px, calc(var(--app-h) * 0.28), 116px);
     bottom: 15%;
   }
 
@@ -15826,6 +15829,36 @@ html, body {
   .reliquary-sparks {
     display: none;
   }
+}
+
+/* ========================================================================
+   v1.9.9 • Cache v69 — Ultra-Short Mobile Browser Landscape Scale Floor
+   Activates strictly in landscape when usable viewport height < 375px
+   (e.g., iPhone Safari / Chrome or itch.io iframe with URL + tab bars).
+   Desktop (1280x720) and iPhone PWA (852x393) never receive this class.
+   ======================================================================== */
+html.is-short-viewport,
+html.is-short-viewport body {
+  background: #050404;
+  display: block;
+  overflow: hidden;
+}
+
+#app-shell.is-short-viewport {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  margin: 0;
+  aspect-ratio: auto;
+  width: var(--app-w);
+  height: var(--app-h);
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform-origin: top left;
+  transform: scale(var(--vp-scale));
 }
 
 

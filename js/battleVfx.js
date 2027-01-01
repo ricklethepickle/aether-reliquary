@@ -216,6 +216,9 @@
       // iOS WebKit settles visual viewport geometry 1-2 frames after orientationchange
       setTimeout(scheduleSlotCoordRefresh, 120);
     }, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', scheduleSlotCoordRefresh, { passive: true });
+    }
   }
 
   function cacheBattleSlotCoords() {
@@ -227,9 +230,12 @@
       return false;
     }
 
+    const scaleX = arena.clientWidth > 0 ? (arenaRect.width / arena.clientWidth) : 1;
+    const scaleY = arena.clientHeight > 0 ? (arenaRect.height / arena.clientHeight) : 1;
+
     const prevUnits = new Map(_slotCoordCache.units);
-    _slotCoordCache.arenaW = arenaRect.width;
-    _slotCoordCache.arenaH = arenaRect.height;
+    _slotCoordCache.arenaW = arena.clientWidth || (arenaRect.width / scaleX);
+    _slotCoordCache.arenaH = arena.clientHeight || (arenaRect.height / scaleY);
     _slotCoordCache.units.clear();
 
     const pGrid = $('player-grid');
@@ -237,7 +243,12 @@
     if (pGrid) {
       const r = pGrid.getBoundingClientRect();
       _slotCoordCache.teamCenters.A = r.width > 0
-        ? { x: r.left + r.width / 2 - arenaRect.left, y: r.top + r.height / 2 - arenaRect.top, width: r.width, height: r.height }
+        ? {
+            x: (r.left + r.width / 2 - arenaRect.left) / scaleX,
+            y: (r.top + r.height / 2 - arenaRect.top) / scaleY,
+            width: r.width / scaleX,
+            height: r.height / scaleY,
+          }
         : null;
     } else {
       _slotCoordCache.teamCenters.A = null;
@@ -245,7 +256,12 @@
     if (eGrid) {
       const r = eGrid.getBoundingClientRect();
       _slotCoordCache.teamCenters.B = r.width > 0
-        ? { x: r.left + r.width / 2 - arenaRect.left, y: r.top + r.height / 2 - arenaRect.top, width: r.width, height: r.height }
+        ? {
+            x: (r.left + r.width / 2 - arenaRect.left) / scaleX,
+            y: (r.top + r.height / 2 - arenaRect.top) / scaleY,
+            width: r.width / scaleX,
+            height: r.height / scaleY,
+          }
         : null;
     } else {
       _slotCoordCache.teamCenters.B = null;
@@ -266,10 +282,10 @@
       const rect = anchorEl.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
         _slotCoordCache.units.set(uid, {
-          x: rect.left + rect.width / 2 - arenaRect.left,
-          y: rect.top + rect.height / 2 - arenaRect.top,
-          width: rect.width,
-          height: rect.height,
+          x: (rect.left + rect.width / 2 - arenaRect.left) / scaleX,
+          y: (rect.top + rect.height / 2 - arenaRect.top) / scaleY,
+          width: rect.width / scaleX,
+          height: rect.height / scaleY,
         });
       }
     }
@@ -1650,10 +1666,12 @@
       const shadowRect = shadow ? shadow.getBoundingClientRect() : null;
       if (shadowRect && shadowRect.width > 0 && shadowRect.height > 0) {
         const arenaRect = arena.getBoundingClientRect();
+        const scaleX = arena.clientWidth > 0 ? (arenaRect.width / arena.clientWidth) : 1;
+        const scaleY = arena.clientHeight > 0 ? (arenaRect.height / arena.clientHeight) : 1;
         return {
-          x: shadowRect.left + shadowRect.width / 2 - arenaRect.left,
-          y: shadowRect.top + shadowRect.height / 2 - arenaRect.top,
-          shadowWidth: shadowRect.width,
+          x: (shadowRect.left + shadowRect.width / 2 - arenaRect.left) / scaleX,
+          y: (shadowRect.top + shadowRect.height / 2 - arenaRect.top) / scaleY,
+          shadowWidth: shadowRect.width / scaleX,
         };
       }
     }
