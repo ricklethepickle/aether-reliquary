@@ -98,7 +98,7 @@
     const container = document.getElementById('spire-view');
     if (!container) return;
 
-    const { economy, SoundFX, fmtNum, showToast, switchTab, startSpireFloor } = ctx;
+    const { economy, SoundFX, fmtNum, showToast, switchTab, startSpireFloor, closeExplainPopover } = ctx;
     const status = economy.getSpireStatus();
     const squad = economy.getActiveSquad().filter((s) => !s.empty && s.creature);
     const squadPower = economy.getSquadPower();
@@ -113,31 +113,41 @@
             </span>
           `;
         }).join('')
-      : `<span class="text-[10px] text-amber-100/65">Clear floors to collect stackable Run Blessings (1 of 3 per floor).</span>`;
+      : `<span class="text-[10px] text-amber-100/65">Clear floors to draft 1 of 3 Run Blessings.</span>`;
 
     const vitalityStripHTML = squad.length > 0
       ? squad.map((s) => {
           const c = s.creature;
           const carry = status.unitCarry[c.id];
           const alive = !carry || (carry.alive !== false && carry.hpPct > 0);
-          const hpPct = carry ? Math.round((carry.hpPct || 0) * 100) : 100;
-          const rage = carry ? (carry.rage || 0) : 0;
+          const rawHpPct = carry ? Math.round((carry.hpPct || 0) * 100) : 100;
+          const clampedHp = alive ? Math.max(1, Math.min(100, rawHpPct)) : 0;
+          const rawRage = carry ? Math.max(0, Math.min(100, Math.round(carry.rage || 0))) : 0;
+          const clampedRage = alive ? rawRage : 0;
+          const hpTone = clampedHp > 55 ? 'is-high' : clampedHp > 25 ? 'is-mid' : 'is-low';
+          const rageFull = alive && clampedRage >= 100;
           return `
-            <div class="spire-vitality-tile rq-well-recessed rounded-xl p-1.5 flex flex-col items-center gap-1 ${alive ? '' : 'is-ko'}">
-              <div class="rq-portrait-stage relative w-9 h-9 rounded-lg overflow-hidden ${alive ? '' : 'grayscale'}" data-element="${c.element || 'light'}">
+            <button
+              type="button"
+              data-explain="spire_unit:${c.id}"
+              aria-haspopup="dialog"
+              aria-label="${c.name}, ${alive ? `${clampedHp}% HP, ${clampedRage} Rage` : 'KO'}"
+              title="${c.name} — ${alive ? `HP ${clampedHp}% • Rage ${clampedRage}/100` : 'KO'} (Tap for details)"
+              class="spire-vitality-tile rq-well-recessed is-explain-trigger ${alive ? '' : 'is-ko'} ${rageFull ? 'is-ult-ready' : ''}"
+            >
+              <div class="spire-vitality-portrait rq-portrait-stage relative rounded-lg overflow-hidden ${alive ? '' : 'grayscale'}" data-element="${c.element || 'light'}">
                 ${renderCreatureSVG(c.id, c.stars, { bare: true })}
                 ${!alive ? '<span class="spire-ko-veil absolute inset-0 flex items-center justify-center text-[8px] font-extrabold text-rose-300 z-10">KO</span>' : ''}
               </div>
-              <div class="w-full space-y-0.5">
-                <div class="spire-hp-track w-full h-1 rounded-full overflow-hidden">
-                  <div class="h-full ${hpPct > 55 ? 'bg-emerald-400' : hpPct > 25 ? 'bg-amber-400' : 'bg-rose-500'}" style="width: ${alive ? hpPct : 0}%"></div>
+              <div class="spire-micro-bars w-full" aria-hidden="true">
+                <div class="spire-hp-track">
+                  <div class="spire-hp-fill ${hpTone} ${clampedHp > 0 ? 'has-fill' : ''}" style="width: ${clampedHp}%"></div>
                 </div>
-                <div class="flex items-center justify-between text-[7.5px] font-bold text-amber-100/70 leading-none">
-                  <span>${alive ? `${hpPct}%` : 'KO'}</span>
-                  <span class="text-amber-300 inline-flex items-center gap-0.5">${renderUiIcon('spark', 'rq-icon-xs')}${rage}</span>
+                <div class="spire-rage-track">
+                  <div class="spire-rage-fill ${clampedRage > 0 ? 'has-fill' : ''} ${rageFull ? 'is-full' : ''}" style="width: ${clampedRage}%"></div>
                 </div>
               </div>
-            </div>
+            </button>
           `;
         }).join('')
       : `<div class="col-span-6 text-center text-[10px] text-amber-100/65 py-2">Assign guardians in the Squad tab first.</div>`;
@@ -169,7 +179,11 @@
       `
       : '';
 
-    const floorsHTML = (SPIRE_FLOORS || []).map((fl) => {
+    const clearedFloorCards = [];
+    const currentFloorCards = [];
+    const upcomingFloorCards = [];
+
+    (SPIRE_FLOORS || []).forEach((fl) => {
       const clearedThisRun = fl.floor < status.currentFloor;
       const isCurrent = fl.floor === status.currentFloor && !status.runComplete;
       const claimedWeekly = Boolean(status.claimedFloors[String(fl.floor)]);
@@ -179,7 +193,7 @@
       const canClimb = isCurrent && status.pendingBuffs.length === 0 && status.livingSquadCount > 0;
       const stateCls = isCurrent ? 'is-current' : clearedThisRun ? 'is-cleared' : 'is-locked';
 
-      return `
+      const cardHTML = `
         <div class="spire-floor-card ${stateCls} rounded-2xl p-3 transition">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0 space-y-1">
@@ -221,7 +235,34 @@
           </div>
         </div>
       `;
-    }).join('');
+
+      if (clearedThisRun) clearedFloorCards.push(cardHTML);
+      else if (isCurrent) currentFloorCards.push(cardHTML);
+      else upcomingFloorCards.push(cardHTML);
+    });
+
+    const clearedFloorsDrawerHTML = clearedFloorCards.length > 0
+      ? `
+        <div class="spire-cleared-group">
+          <button
+            type="button"
+            id="btn-spire-cleared-toggle"
+            class="spire-cleared-toggle"
+            aria-expanded="false"
+            aria-controls="spire-cleared-floors-list"
+          >
+            <span class="inline-flex items-center gap-1.5 min-w-0">
+              <span class="spire-cleared-check" aria-hidden="true">✓</span>
+              <span class="truncate">Cleared Floors (${clearedFloorCards.length})</span>
+            </span>
+            <span class="spire-cleared-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="spire-cleared-floors-list" class="hidden spire-cleared-list space-y-2">
+            ${clearedFloorCards.join('')}
+          </div>
+        </div>
+      `
+      : '';
 
     const endlessCardHTML = status.isEndlessActive && status.currentFloorDef
       ? (() => {
@@ -240,6 +281,14 @@
                     <span class="font-display text-xs font-extrabold text-amber-200 truncate">${ef.name}</span>
                     ${ef.isBoss ? '<span class="spire-boss-tag px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase">Endless Boss</span>' : ''}
                     ${ef.archetypeTag ? `<span class="spire-floor-badge px-1.5 py-0.2 rounded text-[8px] font-bold">${ef.archetypeTag}</span>` : ''}
+                    <button
+                      type="button"
+                      data-explain="spire_endless_info"
+                      aria-haspopup="dialog"
+                      aria-label="Endless Mirror Spire scaling info"
+                      title="Endless scaling & Relic drops (Tap to explain)"
+                      class="spire-info-btn is-explain-trigger"
+                    >i</button>
                   </div>
                   <div class="flex items-center gap-2 text-[10px] text-amber-100/75 mt-1 flex-wrap">
                     <span class="inline-flex items-center gap-1">Foes: ${ef.enemies.length} (${enemyIcons})</span>
@@ -263,9 +312,6 @@
                 }" ${canClimb ? '' : 'disabled'}>
                   ${status.pendingBuffs.length > 0 ? 'Pick Buff' : status.livingSquadCount === 0 ? 'Squad KO' : `${renderUiIcon('swords', 'rq-icon-xs')} F${ef.floor}`}
                 </button>
-              </div>
-              <div class="text-[9px] text-amber-100/65 border-t border-amber-500/20 pt-1.5 inline-flex items-center gap-1">
-                ${renderUiIcon('infinity', 'rq-icon-xs text-amber-300')} Scales to your Top-6 Squad Power (${fmtNum(status.top6Power)}) • Every 5th floor drops an Epic/Mythic Relic!
               </div>
             </div>
           `;
@@ -294,7 +340,9 @@
           <div class="spire-ladder-shell rq-well-recessed flex-1 min-h-0 rounded-2xl p-2 flex flex-col overflow-hidden">
             <div class="flex-1 min-h-0 scroll-area space-y-2 pr-1">
               ${endlessCardHTML}
-              ${floorsHTML}
+              ${currentFloorCards.join('')}
+              ${clearedFloorsDrawerHTML}
+              ${upcomingFloorCards.join('')}
               ${!status.isEndlessActive ? `
                 <div class="spire-endless-teaser rq-panel-basalt rounded-2xl p-3 flex items-center justify-between gap-2.5">
                   <div class="min-w-0">
@@ -322,12 +370,14 @@
               <div class="banner-scrim-layer"></div>
               <div class="banner-fx-layer banner-fx-brass"></div>
               <div class="banner-content min-w-0">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 drop-shadow truncate inline-flex items-center gap-1">
-                  ${status.isEndlessActive ? `${renderUiIcon('infinity', 'rq-icon-xs')} Endless Mirror Spire` : `${renderUiIcon('spire', 'rq-icon-xs')} Trial Tower • HP & Rage Persist`}
+                <div class="spire-banner-kicker text-[10px] font-extrabold uppercase tracking-wider text-amber-300 drop-shadow flex items-center gap-1 min-w-0 max-w-full overflow-hidden">
+                  ${status.isEndlessActive
+                    ? `${renderUiIcon('infinity', 'rq-icon-xs shrink-0')}<span class="truncate">Endless Mirror Spire</span>`
+                    : `${renderUiIcon('spire', 'rq-icon-xs shrink-0')}<span class="truncate">Trial Tower</span>`}
                 </div>
-                <div class="font-display text-base font-extrabold text-amber-100 flex items-center gap-2 flex-wrap drop-shadow">
-                  <span>${status.isEndlessActive ? `Endless Floor ${status.currentFloor}` : `Floor ${status.currentFloor} / ${status.totalFloors}`}</span>
-                  <span class="text-xs font-sans font-bold text-amber-200/80">Best: F${status.bestFloor}</span>
+                <div class="spire-banner-heading drop-shadow">
+                  <div class="spire-banner-floor-title font-display font-extrabold text-amber-100">${status.isEndlessActive ? `Floor ${status.currentFloor}` : `Floor ${status.currentFloor} / ${status.totalFloors}`}</div>
+                  <div class="spire-banner-best font-sans font-bold text-amber-200/80">Best: F${status.bestFloor}</div>
                 </div>
               </div>
               <div class="banner-content flex items-center gap-1.5 shrink-0">
@@ -352,7 +402,7 @@
                   <span class="font-bold text-amber-100">Squad Vitality (${status.livingSquadCount}/${status.totalSquadCount} Ready)</span>
                   <button id="btn-spire-swap-squad" class="text-amber-300 hover:text-amber-200 font-extrabold">Swap Bench →</button>
                 </div>
-                <div class="grid grid-cols-6 gap-1.5">
+                <div class="spire-vitality-grid">
                   ${vitalityStripHTML}
                 </div>
               </div>
@@ -403,7 +453,21 @@
 
     bindWeeklyAnomalyToggle(container, SoundFX);
 
+    document.getElementById('btn-spire-cleared-toggle')?.addEventListener('click', (ev) => {
+      closeExplainPopover?.();
+      SoundFX.playUiTab();
+      const btn = ev.currentTarget;
+      const list = document.getElementById('spire-cleared-floors-list');
+      if (!list) return;
+      const willOpen = list.classList.contains('hidden');
+      list.classList.toggle('hidden', !willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      const caret = btn.querySelector('.spire-cleared-caret');
+      if (caret) caret.textContent = willOpen ? '▴' : '▾';
+    });
+
     document.getElementById('btn-spire-sanctuary')?.addEventListener('click', () => {
+      closeExplainPopover?.();
       const res = economy.useSpireSanctuaryRest();
       if (res.ok) {
         SoundFX.heal();
@@ -413,6 +477,7 @@
     });
 
     document.getElementById('btn-spire-reset-run')?.addEventListener('click', () => {
+      closeExplainPopover?.();
       SoundFX.click();
       economy.resetSpireRun();
       showToast('Fresh Aether Spire run started at Floor 1!', 'info');
@@ -420,6 +485,7 @@
     });
 
     document.getElementById('btn-spire-weekly-fresh')?.addEventListener('click', () => {
+      closeExplainPopover?.();
       SoundFX.click();
       economy.resetSpireRun();
       showToast('New Weekly Spire Run started at Floor 1 — rewards ready!', 'success');
@@ -427,6 +493,7 @@
     });
 
     document.getElementById('btn-spire-floor-jump')?.addEventListener('click', () => {
+      closeExplainPopover?.();
       const res = economy.executeSpireFloorJump();
       if (res.ok) {
         SoundFX.victory();
@@ -604,9 +671,8 @@
         <!-- Left Pane: Seeded Challengers Dossier List -->
         <div class="split-col gap-2">
           <div class="shrink-0 flex items-center justify-between gap-2 px-1 min-w-0">
-            <div class="min-w-0 flex items-center gap-2 flex-wrap">
+            <div class="min-w-0 flex items-center gap-2">
               <span class="font-display text-xs font-extrabold text-amber-300 tracking-wider uppercase whitespace-nowrap">Arena Challengers</span>
-              <span class="rq-well-pill px-2 py-0.5 rounded-full text-[10.5px] font-bold text-amber-200 whitespace-nowrap tabular-nums">Your PWR ${fmtNum(squadPower)}</span>
             </div>
             <button id="btn-arena-refresh" class="rq-btn-bronze px-2.5 py-1.5 rounded-lg text-xs font-extrabold shrink-0 whitespace-nowrap">
               ↻ Refresh
@@ -689,8 +755,8 @@
                   <span class="rq-well-pill px-2 py-0.5 rounded-md text-[10.5px] text-amber-200 inline-flex items-center gap-1 tabular-nums shrink-0">${renderUiIcon('token', 'rq-icon-xs text-amber-300')} ${fmtNum(status.tokens)}</span>
                 </button>
                 <button id="btn-arena-friend-duel" class="rq-btn-bronze w-full py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1.5">${renderUiIcon('duel', 'rq-icon-sm text-amber-300')} Offline Friend Duel (ARDUEL Codes)</span>
-                  <span class="rq-well-pill px-2 py-0.5 rounded-md text-[10px] text-amber-200 shrink-0">0 Tickets</span>
+                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap">${renderUiIcon('duel', 'rq-icon-sm text-amber-300 shrink-0')} Friend Duel</span>
+                  <span class="rq-well-pill px-2 py-0.5 rounded-md text-[10px] text-amber-200 shrink-0 whitespace-nowrap">0 Tickets</span>
                 </button>
               </div>
             </div>
@@ -1842,9 +1908,7 @@
           <div class="wb-switcher-well rq-well-recessed shrink-0 rounded-2xl p-2 space-y-1.5">
             <div class="flex items-center justify-between gap-2 px-1 text-[9.5px] font-extrabold uppercase tracking-wider">
               <span class="text-amber-200/85 truncate inline-flex items-center gap-1">${renderUiIcon('calendar', 'rq-icon-xs text-amber-300')} 3-Boss Rotation</span>
-              <span class="${status.isPracticeOverride ? 'text-amber-300' : 'text-emerald-300'} truncate">
-                ${status.isPracticeOverride ? 'Practice Switch' : `Weekly: ${weeklyBoss.name}`}
-              </span>
+              ${status.isPracticeOverride ? '<span class="text-amber-300 truncate">Practice Switch</span>' : ''}
             </div>
             <div class="grid grid-cols-3 gap-1.5">
               ${switcherHTML}

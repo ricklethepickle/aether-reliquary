@@ -257,6 +257,7 @@
     economy,
     isNightmare,
     nmUnlocked,
+    showDiffToggle = false,
     activeStages,
     cleared,
     highestUnlockedIndex,
@@ -313,9 +314,9 @@
               ? 'is-unlocked'
               : 'is-locked opacity-70'
         }" title="Ch.${c}: ${cGroup.name} (★ ${cStars}/9)">
-          <span class="shrink-0 inline-flex items-center">${cUnlocked ? renderIconGlyph(cWeather?.icon || 'map', 'rq-icon-xs') : renderUiIcon('lock', 'rq-icon-xs')}</span>
-          <span class="truncate">Ch.${c}</span>
-          <span class="text-[10px] ${cStars >= 9 ? 'text-amber-300' : 'text-slate-400'} tabular-nums shrink-0">★${cStars}</span>
+          <span class="camp-ch-tab-icon ${cUnlocked ? 'is-weather-icon' : 'is-lock-icon'} shrink-0 inline-flex items-center">${cUnlocked ? renderIconGlyph(cWeather?.icon || 'map', 'rq-icon-xs') : renderUiIcon('lock', 'rq-icon-xs')}</span>
+          <span class="camp-ch-tab-label truncate">Ch.${c}</span>
+          <span class="camp-ch-tab-stars text-[10px] ${cStars >= 9 ? 'text-amber-300' : 'text-slate-400'} tabular-nums shrink-0">★${cStars}</span>
           ${cChests.claimableCount > 0 ? '<span class="camp-ch-tab-dot notif-dot-alive" aria-hidden="true"></span>' : ''}
         </button>
       `;
@@ -474,22 +475,24 @@
 
     return `
       <div class="split-col gap-1.5 min-h-0" data-map-chapter-active="${chNum}" data-map-diff-active="${isNightmare ? 'nightmare' : 'normal'}">
-        <!-- Difficulty Toggle + 5 Chapter Realm Switcher -->
-        <div class="shrink-0 flex flex-col gap-1.5">
-          <div class="campaign-diff-wrap rq-well-recessed grid grid-cols-2 gap-1.5 p-1 rounded-xl">
-            <button data-camp-diff="normal" class="btn-camp-diff rq-tab-forged py-1 rounded-lg text-[11px] font-extrabold transition inline-flex items-center justify-center gap-1 ${
-              !isNightmare ? 'is-active' : ''
-            }">
-              ${renderUiIcon('map', 'rq-icon-xs')} Normal (Ch. 1–5)
-            </button>
-            <button data-camp-diff="nightmare" class="btn-camp-diff rq-tab-forged py-1 rounded-lg text-[11px] font-extrabold transition inline-flex items-center justify-center gap-1 ${
-              isNightmare ? 'is-active is-nightmare' : ''
-            }">
-              ${nmUnlocked ? `${renderUiIcon('flame', 'rq-icon-xs')} Nightmare (Lv.28–50)` : `${renderUiIcon('lock', 'rq-icon-xs')} Nightmare (Clear 4-3)`}
-            </button>
-          </div>
-
-          <div class="camp-ch-tabs-row rq-well-recessed p-1 rounded-xl">
+        <!-- Single-Row Difficulty Toggle (Ch.4+) + 5 Chapter Realm Switcher -->
+        <div class="camp-nav-strip shrink-0 rq-well-recessed p-1 rounded-xl ${showDiffToggle ? 'has-diff-toggle' : ''}">
+          ${showDiffToggle ? `
+            <div class="camp-diff-pill" role="group" aria-label="Campaign Difficulty">
+              <button type="button" data-camp-diff="normal" class="btn-camp-diff rq-tab-forged rounded-lg font-extrabold transition inline-flex items-center justify-center gap-0.5 ${
+                !isNightmare ? 'is-active' : ''
+              }" title="Normal Realms (Ch. 1–5)">
+                <span class="camp-diff-label-full">Norm</span><span class="camp-diff-label-short">N</span>
+              </button>
+              <button type="button" data-camp-diff="nightmare" class="btn-camp-diff rq-tab-forged rounded-lg font-extrabold transition inline-flex items-center justify-center gap-0.5 ${
+                isNightmare ? 'is-active is-nightmare' : ''
+              } ${!nmUnlocked ? 'is-mode-locked' : ''}" aria-disabled="${nmUnlocked ? 'false' : 'true'}" title="${nmUnlocked ? 'Nightmare Realms (Lv.28–50)' : 'Clear Stage 4-3 to unlock Nightmare Realms'}">
+                ${nmUnlocked ? renderUiIcon('flame', 'rq-icon-2xs shrink-0') : renderUiIcon('lock', 'rq-icon-2xs shrink-0')}
+                <span>NM</span>
+              </button>
+            </div>
+          ` : ''}
+          <div class="camp-ch-tabs-row">
             ${chapterTabsHTML}
           </div>
         </div>
@@ -500,16 +503,14 @@
           <div class="camp-map-vignette"></div>
           <canvas class="camp-map-canvas" aria-hidden="true"></canvas>
 
-          <!-- Top-Left Chapter Emblem & Weather -->
+          <!-- Top-Left Chapter Emblem & Vault Spoils -->
           <div class="camp-map-hud-top">
             <div class="camp-chapter-plaque">
               <div class="camp-chapter-header-row">
                 <span class="camp-chapter-title font-display text-xs font-extrabold tracking-wider ${isNightmare ? 'text-rose-200' : 'text-amber-200'} uppercase">
                   Ch.${chNum} • ${mapMeta.name}
                 </span>
-                ${chWeather ? `<span data-explain="weather:${chWeather.id}" role="button" tabindex="0" aria-haspopup="dialog" class="camp-chapter-buff-pill is-explain-trigger px-1.5 py-0.5 rounded border text-[9px] font-bold inline-flex items-center gap-1 ${chWeather.badgeClass}" title="${chWeather.name} (Tap for effect)">${renderIconGlyph(chWeather.icon, 'rq-icon-xs')} ${chWeather.name}</span>` : ''}
               </div>
-              <div class="camp-chapter-tagline text-[10px] text-slate-300/90 truncate hidden sm:block">${mapMeta.tagline}</div>
             </div>
             ${idlePillHTML}
           </div>

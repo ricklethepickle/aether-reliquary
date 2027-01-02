@@ -616,6 +616,22 @@
     }
   }
 
+  const ENEMY_COUNTER_LABEL = Object.freeze({
+    fire: 'Water',
+    water: 'Electric',
+    electric: 'Nature',
+    nature: 'Fire',
+    light: 'Shadow',
+    shadow: 'Light',
+  });
+
+  const ENEMY_ROLE_TIP = Object.freeze({
+    Tank: 'High-DEF frontline protector',
+    Striker: 'High-burst attacker — focus early',
+    Support: 'Heals or buffs allies — disrupt early',
+    Controller: 'Applies debuffs or control — bring Cleanse or Speed',
+  });
+
   function resolveExplainEntry(key) {
     if (!key) return null;
     if (EXPLAIN_COPY[key]) return EXPLAIN_COPY[key];
@@ -624,6 +640,72 @@
       if (WEATHER_EXPLAIN_COPY[wid]) return WEATHER_EXPLAIN_COPY[wid];
       const w = getFieldWeatherById?.(wid);
       if (w) return { title: w.name, body: w.description };
+    }
+    if (key.startsWith('enemy:')) {
+      const parts = key.split(':');
+      const templateId = parts[1];
+      const level = Number(parts[2]) || 1;
+      const stars = Number(parts[3]) || 3;
+      const isBoss = parts[4] === '1';
+      const tpl = CREATURE_MAP[templateId];
+      if (tpl) {
+        const elName = ELEMENTS?.[tpl.element]?.name || tpl.element;
+        const weakTo = ENEMY_COUNTER_LABEL[tpl.element] || 'Element advantage';
+        const roleTip = ENEMY_ROLE_TIP[tpl.role] || 'Tactical enemy Guardian';
+        const sigText = tpl.apexTrait?.name
+          ? `Apex: ${tpl.apexTrait.name}.`
+          : `${roleTip}. Ult: ${tpl.ultimate?.name || 'Special'}.`;
+        return {
+          title: `${tpl.name}${isBoss ? ' (Boss)' : ''} • ${stars}★`,
+          body: `${elName} ${tpl.role} (Lv.${level}) — ${sigText} Weak to ${weakTo} (+30% DMG).`,
+          iconHtml: renderElementIcon(tpl.element, 'rq-icon-xs shrink-0'),
+        };
+      }
+    }
+    if (key.startsWith('rec_pwr:')) {
+      const recPwr = Number(key.slice('rec_pwr:'.length)) || 0;
+      const squadPwr = economy.getSquadPower();
+      const diff = squadPwr - recPwr;
+      return {
+        title: 'Recommended Power',
+        body: diff >= 0
+          ? `Your Squad (${fmtNum(squadPwr)}) meets the ${fmtNum(recPwr)} target (+${fmtNum(diff)}). Ready for battle.`
+          : `Your Squad (${fmtNum(squadPwr)}) is ${fmtNum(Math.abs(diff))} below the ${fmtNum(recPwr)} target. Level up Guardians or equip Relics in Squad.`,
+        iconHtml: renderUiIcon('swords', 'rq-icon-xs text-amber-300 shrink-0'),
+      };
+    }
+    if (key.startsWith('spire_unit:')) {
+      const unitId = key.slice('spire_unit:'.length);
+      const tpl = CREATURE_MAP[unitId];
+      if (tpl) {
+        const spireStatus = economy.getSpireStatus();
+        const carry = spireStatus?.unitCarry?.[unitId];
+        const alive = !carry || (carry.alive !== false && carry.hpPct > 0);
+        const rawHp = carry ? Math.round((carry.hpPct || 0) * 100) : 100;
+        const hpPct = alive ? Math.max(1, Math.min(100, rawHp)) : 0;
+        const rage = carry ? Math.max(0, Math.min(100, Math.round(carry.rage || 0))) : 0;
+        const statusTag = !alive ? 'KO' : rage >= 100 ? 'Ult Ready' : 'Ready';
+        const hint = !alive
+          ? 'Fallen this run. Swap Bench in Squad or start a New Run.'
+          : hpPct < 100
+            ? 'HP & Rage persist across floors. Use Rest +35% to heal.'
+            : rage >= 100
+              ? 'Full HP with Ultimate charged for the next floor.'
+              : 'Full HP — ready to climb.';
+        return {
+          title: `${tpl.name} • ${statusTag}`,
+          body: `HP: ${alive ? `${hpPct}%` : '0% (KO)'} • Rage: ${rage}/100 — ${hint}`,
+          iconHtml: renderElementIcon(tpl.element, 'rq-icon-xs shrink-0'),
+        };
+      }
+    }
+    if (key === 'spire_endless_info') {
+      const top6 = economy.getTop6RosterPower ? economy.getTop6RosterPower() : economy.getSquadPower();
+      return {
+        title: 'Endless Mirror Spire',
+        body: `Scales to your Top-6 Squad Power (${fmtNum(top6)}). Every 5th floor drops a guaranteed Epic or Mythic Relic!`,
+        iconHtml: renderUiIcon('infinity', 'rq-icon-xs text-amber-300 shrink-0'),
+      };
     }
     return null;
   }
@@ -7768,22 +7850,32 @@
     const hasTickets = sweepStatus.remaining > 0;
     const multiCount = Math.min(5, Math.max(2, sweepStatus.remaining));
     const stWeather = st ? (isNightmare ? getNightmareWeatherByChapter(st.chapter) : getFieldWeatherByChapter(st.chapter)) : null;
-    const stPowerRatio = st && squadPower >= st.recPower ? 'text-emerald-300' : 'text-amber-300';
+    const stPowerMet = Boolean(st) && squadPower >= st.recPower;
     const stHasStory = Boolean(stUnlocked && !isNightmare && st && CampaignMap?.getStoryBeatForStage?.(st.id));
     const stHasFinale = Boolean(stUnlocked && !isNightmare && st && st.id === '5-3' && stStars > 0 && CampaignMap?.getStoryBeatForStage?.('5-3-finale'));
     const stEnemyPreviews = st ? st.enemies.slice(0, 6).map((e) => {
       const tpl = CREATURE_MAP[e.templateId];
       const enemyStars = e.stars || 3;
+      const enemyLevel = e.level || 1;
+      const elKey = tpl?.element || 'fire';
+      const elName = ELEMENTS?.[elKey]?.name || elKey;
+      const isBossUnit = Boolean(e.isBossUnit);
       return `
-        <div class="camp-enemy-tile rq-well-recessed rounded-xl p-1.5 flex flex-col items-center gap-1" title="${tpl?.name || e.templateId} Lv.${e.level} (${enemyStars}★)">
-          <div class="camp-enemy-avatar rq-portrait-stage svg-box rounded-lg" data-element="${tpl?.element || 'fire'}">
+        <button
+          type="button"
+          data-explain="enemy:${e.templateId}:${enemyLevel}:${enemyStars}:${isBossUnit ? '1' : '0'}"
+          aria-haspopup="dialog"
+          aria-label="${tpl?.name || e.templateId}, ${elName} ${tpl?.role || ''}, ${enemyStars} stars${isBossUnit ? ', Boss' : ''}"
+          title="${tpl?.name || e.templateId} Lv.${enemyLevel} (${enemyStars}★) — Tap to inspect"
+          class="camp-enemy-tile rq-well-recessed is-explain-trigger ${isBossUnit ? 'is-boss-unit' : ''}"
+        >
+          <div class="camp-enemy-avatar rq-portrait-stage svg-box" data-element="${elKey}">
             ${renderCreatureSVG(e.templateId, enemyStars, { bare: true })}
           </div>
-          <div class="camp-enemy-meta">
-            <div class="camp-enemy-name text-[9.5px] font-bold text-slate-200 truncate inline-flex items-center gap-0.5">${renderElementIcon(tpl?.element || 'fire', 'rq-icon-2xs shrink-0')} <span class="truncate">${tpl?.name || ''}</span></div>
-            <span class="camp-enemy-star-chip">${enemyStars}★</span>
-          </div>
-        </div>
+          <span class="camp-enemy-el-chip" aria-hidden="true">${renderElementIcon(elKey, 'rq-icon-2xs')}</span>
+          ${isBossUnit ? `<span class="camp-enemy-boss-pip" aria-hidden="true">${renderUiIcon('crown', 'rq-icon-2xs')}</span>` : ''}
+          <span class="camp-enemy-star-chip" aria-hidden="true">${enemyStars}★</span>
+        </button>
       `;
     }).join('') : '';
 
@@ -7835,13 +7927,25 @@
                 </div>
               </div>
             </div>
-            ${stWeather ? `
-              <div data-explain="weather:${stWeather.id}" role="button" tabindex="0" aria-haspopup="dialog" class="camp-weather-pill is-explain-trigger banner-content mt-1.5 px-2 py-0.5 rounded-lg border text-[10.5px] font-bold ${stWeather.badgeClass}" title="${stWeather.name} (Tap for effect)">
-                <span class="whitespace-nowrap inline-flex items-center gap-1">${renderIconGlyph(stWeather.icon, 'rq-icon-xs')} ${stWeather.name}</span>
-                <span class="camp-weather-cue-text">• Tap for effect</span>
-                <span class="camp-weather-info-mark" aria-hidden="true">i</span>
-              </div>
-            ` : ''}
+            <div class="camp-banner-pills-row banner-content mt-1.5">
+              ${stWeather ? `
+                <div data-explain="weather:${stWeather.id}" role="button" tabindex="0" aria-haspopup="dialog" class="camp-weather-pill is-explain-trigger px-2 py-0.5 rounded-lg border text-[10.5px] font-bold ${stWeather.badgeClass}" title="${stWeather.name} (Tap for effect)">
+                  <span class="camp-weather-name-wrap inline-flex items-center gap-1 min-w-0">${renderIconGlyph(stWeather.icon, 'rq-icon-xs shrink-0')} <span class="truncate">${stWeather.name}</span></span>
+                  <span class="camp-weather-cue-text">• Tap for effect</span>
+                  <span class="camp-weather-info-mark" aria-hidden="true">i</span>
+                </div>
+              ` : '<span></span>'}
+              <button
+                type="button"
+                data-explain="rec_pwr:${st.recPower}"
+                aria-haspopup="dialog"
+                class="camp-rec-pwr-pill is-explain-trigger ${stPowerMet ? 'is-met' : 'is-under'}"
+                title="Recommended Power ${fmtNum(st.recPower)} vs Your Squad ${fmtNum(squadPower)} (Tap for details)"
+              >
+                <span class="camp-rec-pwr-label">Rec. PWR</span>
+                <span class="camp-rec-pwr-val tabular-nums">${fmtNum(st.recPower)}</span>
+              </button>
+            </div>
           </div>
 
           <div class="inspector-body p-3.5 space-y-2.5">
@@ -7855,26 +7959,13 @@
               </div>
             ` : ''}
 
-            <!-- Power Comparison -->
-            <div class="camp-power-card rq-well-recessed rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
-              <div class="min-w-0">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Your Squad Power</div>
-                <div class="font-extrabold text-sky-300 text-sm tabular-nums">${fmtNum(squadPower)}</div>
-              </div>
-              <div class="camp-vs-crest shrink-0" aria-label="versus">
-                <img src="assets/ui/crest_vs_swords.webp" alt="VS" class="camp-vs-crest-img" width="38" height="38" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-                <span class="hidden camp-vs-pill px-1.5 text-amber-400/85 font-black">VS</span>
-              </div>
-              <div class="text-right min-w-0">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Recommended Power</div>
-                <div class="font-extrabold ${stPowerRatio} text-sm tabular-nums">${fmtNum(st.recPower)}</div>
-              </div>
-            </div>
-
-            <!-- Enemy Lineup Preview -->
+            <!-- Enemy Lineup Preview (Portrait-First 6-Tile Strip) -->
             <div class="camp-enemies-block space-y-1.5">
-              <div class="camp-enemies-label text-[11px] font-extrabold uppercase tracking-wider text-amber-200/80">Enemy Formation (${st.enemies.length})</div>
-              <div class="camp-enemies-grid grid grid-cols-3 gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="camp-enemies-label text-[11px] font-extrabold uppercase tracking-wider text-amber-200/80">Enemy Formation (${st.enemies.length})</div>
+                <span class="camp-enemies-hint text-[9.5px] font-semibold text-amber-100/50">Tap unit to inspect</span>
+              </div>
+              <div class="camp-enemies-grid">
                 ${stEnemyPreviews}
               </div>
             </div>
@@ -8047,11 +8138,15 @@
       return;
     }
 
+    const normalHighestUnlocked = economy.state.campaign?.highestUnlockedIndex || 0;
+    const showDiffToggle = Boolean(nmUnlocked || normalHighestUnlocked >= 9 || isNightmare);
+
     const leftPaneHTML = CampaignMap?.renderCampaignMapLeftPaneHTML
       ? CampaignMap.renderCampaignMapLeftPaneHTML({
           economy,
           isNightmare,
           nmUnlocked,
+          showDiffToggle,
           activeStages,
           cleared,
           highestUnlockedIndex,
@@ -8076,15 +8171,24 @@
     bindInspectorEvents();
 
     listEl.querySelectorAll('.btn-camp-diff').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (ev) => {
+        const wantNm = btn.dataset.campDiff === 'nightmare';
+        if (wantNm && !economy.isNightmareUnlocked()) {
+          ev.stopPropagation();
+          SoundFX.playUiLatch();
+          showModeLockedPopover('nightmare', btn);
+          return;
+        }
+        closeExplainPopover();
         SoundFX.playUiTab();
-        AppState.campaignDifficulty = btn.dataset.campDiff === 'nightmare' ? 'nightmare' : 'normal';
+        AppState.campaignDifficulty = wantNm ? 'nightmare' : 'normal';
         renderCampaignScreen();
       });
     });
 
     listEl.querySelectorAll('.camp-ch-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
+        closeExplainPopover();
         SoundFX.playUiTab();
         const ch = Number(btn.dataset.mapChapter) || 1;
         AppState.campaignMapChapter = ch;
@@ -8108,6 +8212,7 @@
 
     listEl.querySelectorAll('.campaign-select-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
+        closeExplainPopover();
         SoundFX.playUiLatch();
         const idx = Number(btn.dataset.selectStage);
         if (isNightmare) AppState.selectedNightmareIndex = idx;
@@ -8954,6 +9059,7 @@
         variant: 'explain',
         title: entry.title,
         body: entry.body,
+        iconHtml: entry.iconHtml || '',
         anchorEl: triggerEl,
       });
     };
