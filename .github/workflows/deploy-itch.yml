@@ -1,0 +1,64 @@
+name: Deploy Aether Reliquary to itch.io
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "index.html"
+      - "manifest.json"
+      - "sw.js"
+      - "css/**"
+      - "js/**"
+      - "assets/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "deploy-itch"
+  cancel-in-progress: false
+
+jobs:
+  deploy-itch:
+    name: Stage & Push HTML5 Build to itch.io
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stage clean HTML5 runtime bundle
+        run: |
+          rm -rf _itch_dist
+          mkdir -p _itch_dist
+          cp index.html sw.js _itch_dist/
+          if [ -f manifest.json ]; then
+            cp manifest.json _itch_dist/
+          fi
+          cp -r css js assets _itch_dist/
+          test -f _itch_dist/index.html
+          echo "Staged $(find _itch_dist -type f | wc -l) files ($(du -sh _itch_dist | cut -f1))"
+
+      - name: Extract app version from index.html
+        id: version
+        run: |
+          APP_VERSION=$(grep -oP 'id="title-build-stamp"[^>]*>\s*\K(v[0-9]+(?:\.[0-9]+)*)' index.html | head -n 1 || true)
+          if [ -z "$APP_VERSION" ]; then
+            APP_VERSION="${GITHUB_SHA::7}"
+          fi
+          echo "Resolved itch.io userversion: $APP_VERSION"
+          echo "app_version=$APP_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Butler CLI
+        uses: remarkablegames/setup-butler@v3
+
+      - name: Push HTML5 build to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          APP_VERSION: ${{ steps.version.outputs.app_version }}
+        run: |
+          if [ -z "${BUTLER_API_KEY:-}" ]; then
+            echo "::error::BUTLER_API_KEY secret is not configured in repository Actions secrets."
+            exit 1
+          fi
+          butler push _itch_dist ricklethepickle/aether-reliquary:html5 --userversion "$APP_VERSION"
